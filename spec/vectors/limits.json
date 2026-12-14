@@ -1,0 +1,1076 @@
+{
+ "about": "Limits in stored form: the name each running total is kept under, the limit in words, what a call adds to each (in millionths), and how the totals move. In \"flow\" every step starts from the totals the step before left.",
+ "limits": [
+  {
+   "limit": {
+    "action": [
+     "*"
+    ],
+    "max": 100,
+    "per": "day"
+   },
+   "id": "54338deb2d8b4ce9",
+   "description": "at most 100 actions per day (UTC)"
+  },
+  {
+   "limit": {
+    "action": [
+     "payments.create"
+    ],
+    "max": 5,
+    "per": "hour"
+   },
+   "id": "e275239aa1f4e4e9",
+   "description": "at most 5 actions matching \"payments.create\" per hour"
+  },
+  {
+   "limit": {
+    "action": [
+     "payments.create",
+     "invoices.pay"
+    ],
+    "max": 2000.5,
+    "per": "month",
+    "sum": "amount"
+   },
+   "id": "d20abf8f4057a748",
+   "description": "a total \"amount\" of at most 2000.5 per month (UTC) for actions matching \"payments.create\", \"invoices.pay\""
+  },
+  {
+   "limit": {
+    "action": [
+     "invoices.pay",
+     "payments.create",
+     "payments.create"
+    ],
+    "max": 1500,
+    "per": "month",
+    "sum": "amount"
+   },
+   "id": "d20abf8f4057a748",
+   "description": "a total \"amount\" of at most 1500 per month (UTC) for actions matching \"invoices.pay\", \"payments.create\", \"payments.create\""
+  },
+  {
+   "limit": {
+    "action": [
+     "*"
+    ],
+    "max": 3,
+    "per": "minute"
+   },
+   "id": "a4232e5ed5d1d4ac",
+   "description": "at most 3 actions per minute"
+  },
+  {
+   "limit": {
+    "action": [
+     "exports.*"
+    ],
+    "max": 10,
+    "per": "grant",
+    "sum": "cost.total"
+   },
+   "id": "c2dfc6b806822eb4",
+   "description": "a total \"cost.total\" of at most 10 over the life of the grant for actions matching \"exports.*\""
+  },
+  {
+   "limit": {
+    "action": [
+     "*"
+    ],
+    "max": 50,
+    "per": "day",
+    "note": "A second daily cap, stricter than the first."
+   },
+   "id": "54338deb2d8b4ce9",
+   "description": "at most 50 actions per day (UTC)"
+  },
+  {
+   "limit": {
+    "action": [
+     "*",
+     "payments.create"
+    ],
+    "max": 0.5,
+    "per": "grant",
+    "sum": "risk"
+   },
+   "id": "9660f6241adba509",
+   "description": "a total \"risk\" of at most 0.5 over the life of the grant"
+  }
+ ],
+ "time": "2026-12-11T09:05:59.999Z",
+ "plans": [
+  {
+   "action": "invoices.read",
+   "args": {
+    "risk": 0
+   },
+   "plan": {
+    "ok": true,
+    "charges": [
+     {
+      "limit": 7,
+      "id": "54338deb2d8b4ce9",
+      "window": "2026-12-11",
+      "add": "1000000",
+      "max": "50000000"
+     },
+     {
+      "limit": 5,
+      "id": "a4232e5ed5d1d4ac",
+      "window": "2026-12-11T09:05",
+      "add": "1000000",
+      "max": "3000000"
+     },
+     {
+      "limit": 8,
+      "id": "9660f6241adba509",
+      "window": "all",
+      "add": "0",
+      "max": "500000"
+     }
+    ]
+   }
+  },
+  {
+   "action": "payments.create",
+   "args": {
+    "amount": 199.99,
+    "risk": 0.1
+   },
+   "plan": {
+    "ok": true,
+    "charges": [
+     {
+      "limit": 7,
+      "id": "54338deb2d8b4ce9",
+      "window": "2026-12-11",
+      "add": "1000000",
+      "max": "50000000"
+     },
+     {
+      "limit": 2,
+      "id": "e275239aa1f4e4e9",
+      "window": "2026-12-11T09",
+      "add": "1000000",
+      "max": "5000000"
+     },
+     {
+      "limit": 4,
+      "id": "d20abf8f4057a748",
+      "window": "2026-12",
+      "add": "199990000",
+      "max": "1500000000"
+     },
+     {
+      "limit": 5,
+      "id": "a4232e5ed5d1d4ac",
+      "window": "2026-12-11T09:05",
+      "add": "1000000",
+      "max": "3000000"
+     },
+     {
+      "limit": 8,
+      "id": "9660f6241adba509",
+      "window": "all",
+      "add": "100000",
+      "max": "500000"
+     }
+    ]
+   }
+  },
+  {
+   "action": "payments.create",
+   "args": {
+    "amount": 0,
+    "risk": 0
+   },
+   "plan": {
+    "ok": true,
+    "charges": [
+     {
+      "limit": 7,
+      "id": "54338deb2d8b4ce9",
+      "window": "2026-12-11",
+      "add": "1000000",
+      "max": "50000000"
+     },
+     {
+      "limit": 2,
+      "id": "e275239aa1f4e4e9",
+      "window": "2026-12-11T09",
+      "add": "1000000",
+      "max": "5000000"
+     },
+     {
+      "limit": 4,
+      "id": "d20abf8f4057a748",
+      "window": "2026-12",
+      "add": "0",
+      "max": "1500000000"
+     },
+     {
+      "limit": 5,
+      "id": "a4232e5ed5d1d4ac",
+      "window": "2026-12-11T09:05",
+      "add": "1000000",
+      "max": "3000000"
+     },
+     {
+      "limit": 8,
+      "id": "9660f6241adba509",
+      "window": "all",
+      "add": "0",
+      "max": "500000"
+     }
+    ]
+   }
+  },
+  {
+   "action": "payments.create",
+   "args": {
+    "amount": 1e-7,
+    "risk": 0
+   },
+   "plan": {
+    "ok": true,
+    "charges": [
+     {
+      "limit": 7,
+      "id": "54338deb2d8b4ce9",
+      "window": "2026-12-11",
+      "add": "1000000",
+      "max": "50000000"
+     },
+     {
+      "limit": 2,
+      "id": "e275239aa1f4e4e9",
+      "window": "2026-12-11T09",
+      "add": "1000000",
+      "max": "5000000"
+     },
+     {
+      "limit": 4,
+      "id": "d20abf8f4057a748",
+      "window": "2026-12",
+      "add": "1",
+      "max": "1500000000"
+     },
+     {
+      "limit": 5,
+      "id": "a4232e5ed5d1d4ac",
+      "window": "2026-12-11T09:05",
+      "add": "1000000",
+      "max": "3000000"
+     },
+     {
+      "limit": 8,
+      "id": "9660f6241adba509",
+      "window": "all",
+      "add": "0",
+      "max": "500000"
+     }
+    ]
+   }
+  },
+  {
+   "action": "payments.create",
+   "args": {
+    "amount": 1e+21,
+    "risk": 0
+   },
+   "plan": {
+    "ok": true,
+    "charges": [
+     {
+      "limit": 7,
+      "id": "54338deb2d8b4ce9",
+      "window": "2026-12-11",
+      "add": "1000000",
+      "max": "50000000"
+     },
+     {
+      "limit": 2,
+      "id": "e275239aa1f4e4e9",
+      "window": "2026-12-11T09",
+      "add": "1000000",
+      "max": "5000000"
+     },
+     {
+      "limit": 4,
+      "id": "d20abf8f4057a748",
+      "window": "2026-12",
+      "add": "1000000000000000000000000000",
+      "max": "1500000000"
+     },
+     {
+      "limit": 5,
+      "id": "a4232e5ed5d1d4ac",
+      "window": "2026-12-11T09:05",
+      "add": "1000000",
+      "max": "3000000"
+     },
+     {
+      "limit": 8,
+      "id": "9660f6241adba509",
+      "window": "all",
+      "add": "0",
+      "max": "500000"
+     }
+    ]
+   }
+  },
+  {
+   "action": "payments.create",
+   "args": {
+    "risk": 0
+   },
+   "plan": {
+    "ok": false,
+    "limit": 3,
+    "message": "Limit 3 of the grant adds up \"amount\", which must be a number that is zero or more. It is missing or not such a number, so the call was refused."
+   }
+  },
+  {
+   "action": "payments.create",
+   "args": {
+    "amount": "5",
+    "risk": 0
+   },
+   "plan": {
+    "ok": false,
+    "limit": 3,
+    "message": "Limit 3 of the grant adds up \"amount\", which must be a number that is zero or more. It is missing or not such a number, so the call was refused."
+   }
+  },
+  {
+   "action": "payments.create",
+   "args": {
+    "amount": -1,
+    "risk": 0
+   },
+   "plan": {
+    "ok": false,
+    "limit": 3,
+    "message": "Limit 3 of the grant adds up \"amount\", which must be a number that is zero or more. It is missing or not such a number, so the call was refused."
+   }
+  },
+  {
+   "action": "payments.create",
+   "args": {
+    "amount": true,
+    "risk": 0
+   },
+   "plan": {
+    "ok": false,
+    "limit": 3,
+    "message": "Limit 3 of the grant adds up \"amount\", which must be a number that is zero or more. It is missing or not such a number, so the call was refused."
+   }
+  },
+  {
+   "action": "payments.create",
+   "args": {
+    "amount": 5
+   },
+   "plan": {
+    "ok": false,
+    "limit": 8,
+    "message": "Limit 8 of the grant adds up \"risk\", which must be a number that is zero or more. It is missing or not such a number, so the call was refused."
+   }
+  },
+  {
+   "action": "invoices.pay",
+   "args": {
+    "amount": 0.1,
+    "risk": 0.000001
+   },
+   "plan": {
+    "ok": true,
+    "charges": [
+     {
+      "limit": 7,
+      "id": "54338deb2d8b4ce9",
+      "window": "2026-12-11",
+      "add": "1000000",
+      "max": "50000000"
+     },
+     {
+      "limit": 4,
+      "id": "d20abf8f4057a748",
+      "window": "2026-12",
+      "add": "100000",
+      "max": "1500000000"
+     },
+     {
+      "limit": 5,
+      "id": "a4232e5ed5d1d4ac",
+      "window": "2026-12-11T09:05",
+      "add": "1000000",
+      "max": "3000000"
+     },
+     {
+      "limit": 8,
+      "id": "9660f6241adba509",
+      "window": "all",
+      "add": "1",
+      "max": "500000"
+     }
+    ]
+   }
+  },
+  {
+   "action": "exports.run",
+   "args": {
+    "cost": {
+     "total": 2.5
+    },
+    "risk": 0
+   },
+   "plan": {
+    "ok": true,
+    "charges": [
+     {
+      "limit": 7,
+      "id": "54338deb2d8b4ce9",
+      "window": "2026-12-11",
+      "add": "1000000",
+      "max": "50000000"
+     },
+     {
+      "limit": 5,
+      "id": "a4232e5ed5d1d4ac",
+      "window": "2026-12-11T09:05",
+      "add": "1000000",
+      "max": "3000000"
+     },
+     {
+      "limit": 6,
+      "id": "c2dfc6b806822eb4",
+      "window": "all",
+      "add": "2500000",
+      "max": "10000000"
+     },
+     {
+      "limit": 8,
+      "id": "9660f6241adba509",
+      "window": "all",
+      "add": "0",
+      "max": "500000"
+     }
+    ]
+   }
+  },
+  {
+   "action": "exports.run",
+   "args": {
+    "cost": 2.5,
+    "risk": 0
+   },
+   "plan": {
+    "ok": false,
+    "limit": 6,
+    "message": "Limit 6 of the grant adds up \"cost.total\", which must be a number that is zero or more. It is missing or not such a number, so the call was refused."
+   }
+  },
+  {
+   "action": "exports.run",
+   "args": {
+    "cost.total": 2.5,
+    "risk": 0
+   },
+   "plan": {
+    "ok": false,
+    "limit": 6,
+    "message": "Limit 6 of the grant adds up \"cost.total\", which must be a number that is zero or more. It is missing or not such a number, so the call was refused."
+   }
+  }
+ ],
+ "flow": [
+  {
+   "time": "2026-12-11T09:05:59.999Z",
+   "action": "payments.create",
+   "args": {
+    "amount": 1000,
+    "risk": 0.2
+   },
+   "what": "add",
+   "before": {
+    "0123456789abcdef": {
+     "window": "2026-11",
+     "used": "7000000"
+    }
+   },
+   "exceeded": null,
+   "after": {
+    "54338deb2d8b4ce9": {
+     "window": "2026-12-11",
+     "used": "1000000"
+    },
+    "e275239aa1f4e4e9": {
+     "window": "2026-12-11T09",
+     "used": "1000000"
+    },
+    "d20abf8f4057a748": {
+     "window": "2026-12",
+     "used": "1000000000"
+    },
+    "a4232e5ed5d1d4ac": {
+     "window": "2026-12-11T09:05",
+     "used": "1000000"
+    },
+    "9660f6241adba509": {
+     "window": "all",
+     "used": "200000"
+    }
+   }
+  },
+  {
+   "time": "2026-12-11T09:05:59.999Z",
+   "action": "payments.create",
+   "args": {
+    "amount": 400.25,
+    "risk": 0.2
+   },
+   "what": "add",
+   "before": {
+    "54338deb2d8b4ce9": {
+     "window": "2026-12-11",
+     "used": "1000000"
+    },
+    "e275239aa1f4e4e9": {
+     "window": "2026-12-11T09",
+     "used": "1000000"
+    },
+    "d20abf8f4057a748": {
+     "window": "2026-12",
+     "used": "1000000000"
+    },
+    "a4232e5ed5d1d4ac": {
+     "window": "2026-12-11T09:05",
+     "used": "1000000"
+    },
+    "9660f6241adba509": {
+     "window": "all",
+     "used": "200000"
+    }
+   },
+   "exceeded": null,
+   "after": {
+    "54338deb2d8b4ce9": {
+     "window": "2026-12-11",
+     "used": "2000000"
+    },
+    "e275239aa1f4e4e9": {
+     "window": "2026-12-11T09",
+     "used": "2000000"
+    },
+    "d20abf8f4057a748": {
+     "window": "2026-12",
+     "used": "1400250000"
+    },
+    "a4232e5ed5d1d4ac": {
+     "window": "2026-12-11T09:05",
+     "used": "2000000"
+    },
+    "9660f6241adba509": {
+     "window": "all",
+     "used": "400000"
+    }
+   }
+  },
+  {
+   "time": "2026-12-11T09:05:59.999Z",
+   "action": "payments.create",
+   "args": {
+    "amount": 100,
+    "risk": 0.1
+   },
+   "what": "add",
+   "before": {
+    "54338deb2d8b4ce9": {
+     "window": "2026-12-11",
+     "used": "2000000"
+    },
+    "e275239aa1f4e4e9": {
+     "window": "2026-12-11T09",
+     "used": "2000000"
+    },
+    "d20abf8f4057a748": {
+     "window": "2026-12",
+     "used": "1400250000"
+    },
+    "a4232e5ed5d1d4ac": {
+     "window": "2026-12-11T09:05",
+     "used": "2000000"
+    },
+    "9660f6241adba509": {
+     "window": "all",
+     "used": "400000"
+    }
+   },
+   "exceeded": {
+    "limit": 4,
+    "used": "1400250000",
+    "message": "Limit 4 of the grant is reached: a total \"amount\" of at most 1500 per month (UTC) for actions matching \"invoices.pay\", \"payments.create\", \"payments.create\". Used so far: 1400.25. This call needs 100."
+   },
+   "after": {
+    "54338deb2d8b4ce9": {
+     "window": "2026-12-11",
+     "used": "2000000"
+    },
+    "e275239aa1f4e4e9": {
+     "window": "2026-12-11T09",
+     "used": "2000000"
+    },
+    "d20abf8f4057a748": {
+     "window": "2026-12",
+     "used": "1400250000"
+    },
+    "a4232e5ed5d1d4ac": {
+     "window": "2026-12-11T09:05",
+     "used": "2000000"
+    },
+    "9660f6241adba509": {
+     "window": "all",
+     "used": "400000"
+    }
+   }
+  },
+  {
+   "time": "2026-12-11T09:05:59.999Z",
+   "action": "payments.create",
+   "args": {
+    "amount": 400.25,
+    "risk": 0.2
+   },
+   "what": "subtract",
+   "before": {
+    "54338deb2d8b4ce9": {
+     "window": "2026-12-11",
+     "used": "2000000"
+    },
+    "e275239aa1f4e4e9": {
+     "window": "2026-12-11T09",
+     "used": "2000000"
+    },
+    "d20abf8f4057a748": {
+     "window": "2026-12",
+     "used": "1400250000"
+    },
+    "a4232e5ed5d1d4ac": {
+     "window": "2026-12-11T09:05",
+     "used": "2000000"
+    },
+    "9660f6241adba509": {
+     "window": "all",
+     "used": "400000"
+    }
+   },
+   "exceeded": null,
+   "after": {
+    "54338deb2d8b4ce9": {
+     "window": "2026-12-11",
+     "used": "1000000"
+    },
+    "e275239aa1f4e4e9": {
+     "window": "2026-12-11T09",
+     "used": "1000000"
+    },
+    "d20abf8f4057a748": {
+     "window": "2026-12",
+     "used": "1000000000"
+    },
+    "a4232e5ed5d1d4ac": {
+     "window": "2026-12-11T09:05",
+     "used": "1000000"
+    },
+    "9660f6241adba509": {
+     "window": "all",
+     "used": "200000"
+    }
+   }
+  },
+  {
+   "time": "2026-12-11T09:05:59.999Z",
+   "action": "payments.create",
+   "args": {
+    "amount": 100,
+    "risk": 0.1
+   },
+   "what": "add",
+   "before": {
+    "54338deb2d8b4ce9": {
+     "window": "2026-12-11",
+     "used": "1000000"
+    },
+    "e275239aa1f4e4e9": {
+     "window": "2026-12-11T09",
+     "used": "1000000"
+    },
+    "d20abf8f4057a748": {
+     "window": "2026-12",
+     "used": "1000000000"
+    },
+    "a4232e5ed5d1d4ac": {
+     "window": "2026-12-11T09:05",
+     "used": "1000000"
+    },
+    "9660f6241adba509": {
+     "window": "all",
+     "used": "200000"
+    }
+   },
+   "exceeded": null,
+   "after": {
+    "54338deb2d8b4ce9": {
+     "window": "2026-12-11",
+     "used": "2000000"
+    },
+    "e275239aa1f4e4e9": {
+     "window": "2026-12-11T09",
+     "used": "2000000"
+    },
+    "d20abf8f4057a748": {
+     "window": "2026-12",
+     "used": "1100000000"
+    },
+    "a4232e5ed5d1d4ac": {
+     "window": "2026-12-11T09:05",
+     "used": "2000000"
+    },
+    "9660f6241adba509": {
+     "window": "all",
+     "used": "300000"
+    }
+   }
+  },
+  {
+   "time": "2026-12-11T09:05:59.999Z",
+   "action": "payments.create",
+   "args": {
+    "amount": 1,
+    "risk": 0.000001
+   },
+   "what": "add",
+   "before": {
+    "54338deb2d8b4ce9": {
+     "window": "2026-12-11",
+     "used": "2000000"
+    },
+    "e275239aa1f4e4e9": {
+     "window": "2026-12-11T09",
+     "used": "2000000"
+    },
+    "d20abf8f4057a748": {
+     "window": "2026-12",
+     "used": "1100000000"
+    },
+    "a4232e5ed5d1d4ac": {
+     "window": "2026-12-11T09:05",
+     "used": "2000000"
+    },
+    "9660f6241adba509": {
+     "window": "all",
+     "used": "300000"
+    }
+   },
+   "exceeded": null,
+   "after": {
+    "54338deb2d8b4ce9": {
+     "window": "2026-12-11",
+     "used": "3000000"
+    },
+    "e275239aa1f4e4e9": {
+     "window": "2026-12-11T09",
+     "used": "3000000"
+    },
+    "d20abf8f4057a748": {
+     "window": "2026-12",
+     "used": "1101000000"
+    },
+    "a4232e5ed5d1d4ac": {
+     "window": "2026-12-11T09:05",
+     "used": "3000000"
+    },
+    "9660f6241adba509": {
+     "window": "all",
+     "used": "300001"
+    }
+   }
+  },
+  {
+   "time": "2026-12-11T09:06:00.000Z",
+   "action": "invoices.read",
+   "args": {
+    "risk": 0
+   },
+   "what": "add",
+   "before": {
+    "54338deb2d8b4ce9": {
+     "window": "2026-12-11",
+     "used": "3000000"
+    },
+    "e275239aa1f4e4e9": {
+     "window": "2026-12-11T09",
+     "used": "3000000"
+    },
+    "d20abf8f4057a748": {
+     "window": "2026-12",
+     "used": "1101000000"
+    },
+    "a4232e5ed5d1d4ac": {
+     "window": "2026-12-11T09:05",
+     "used": "3000000"
+    },
+    "9660f6241adba509": {
+     "window": "all",
+     "used": "300001"
+    }
+   },
+   "exceeded": null,
+   "after": {
+    "54338deb2d8b4ce9": {
+     "window": "2026-12-11",
+     "used": "4000000"
+    },
+    "e275239aa1f4e4e9": {
+     "window": "2026-12-11T09",
+     "used": "3000000"
+    },
+    "d20abf8f4057a748": {
+     "window": "2026-12",
+     "used": "1101000000"
+    },
+    "a4232e5ed5d1d4ac": {
+     "window": "2026-12-11T09:06",
+     "used": "1000000"
+    },
+    "9660f6241adba509": {
+     "window": "all",
+     "used": "300001"
+    }
+   }
+  },
+  {
+   "time": "2026-12-11T10:00:00.000Z",
+   "action": "payments.create",
+   "args": {
+    "amount": 399.000001,
+    "risk": 0
+   },
+   "what": "add",
+   "before": {
+    "54338deb2d8b4ce9": {
+     "window": "2026-12-11",
+     "used": "4000000"
+    },
+    "e275239aa1f4e4e9": {
+     "window": "2026-12-11T09",
+     "used": "3000000"
+    },
+    "d20abf8f4057a748": {
+     "window": "2026-12",
+     "used": "1101000000"
+    },
+    "a4232e5ed5d1d4ac": {
+     "window": "2026-12-11T09:06",
+     "used": "1000000"
+    },
+    "9660f6241adba509": {
+     "window": "all",
+     "used": "300001"
+    }
+   },
+   "exceeded": {
+    "limit": 4,
+    "used": "1101000000",
+    "message": "Limit 4 of the grant is reached: a total \"amount\" of at most 1500 per month (UTC) for actions matching \"invoices.pay\", \"payments.create\", \"payments.create\". Used so far: 1101. This call needs 399.000001."
+   },
+   "after": {
+    "54338deb2d8b4ce9": {
+     "window": "2026-12-11",
+     "used": "4000000"
+    },
+    "e275239aa1f4e4e9": {
+     "window": "2026-12-11T09",
+     "used": "3000000"
+    },
+    "d20abf8f4057a748": {
+     "window": "2026-12",
+     "used": "1101000000"
+    },
+    "a4232e5ed5d1d4ac": {
+     "window": "2026-12-11T09:06",
+     "used": "1000000"
+    },
+    "9660f6241adba509": {
+     "window": "all",
+     "used": "300001"
+    }
+   }
+  },
+  {
+   "time": "2026-12-11T10:00:00.000Z",
+   "action": "payments.create",
+   "args": {
+    "amount": 399,
+    "risk": 0
+   },
+   "what": "add",
+   "before": {
+    "54338deb2d8b4ce9": {
+     "window": "2026-12-11",
+     "used": "4000000"
+    },
+    "e275239aa1f4e4e9": {
+     "window": "2026-12-11T09",
+     "used": "3000000"
+    },
+    "d20abf8f4057a748": {
+     "window": "2026-12",
+     "used": "1101000000"
+    },
+    "a4232e5ed5d1d4ac": {
+     "window": "2026-12-11T09:06",
+     "used": "1000000"
+    },
+    "9660f6241adba509": {
+     "window": "all",
+     "used": "300001"
+    }
+   },
+   "exceeded": null,
+   "after": {
+    "54338deb2d8b4ce9": {
+     "window": "2026-12-11",
+     "used": "5000000"
+    },
+    "e275239aa1f4e4e9": {
+     "window": "2026-12-11T10",
+     "used": "1000000"
+    },
+    "d20abf8f4057a748": {
+     "window": "2026-12",
+     "used": "1500000000"
+    },
+    "a4232e5ed5d1d4ac": {
+     "window": "2026-12-11T10:00",
+     "used": "1000000"
+    },
+    "9660f6241adba509": {
+     "window": "all",
+     "used": "300001"
+    }
+   }
+  },
+  {
+   "time": "2027-01-01T00:00:00.000Z",
+   "action": "payments.create",
+   "args": {
+    "amount": 1500,
+    "risk": 0
+   },
+   "what": "add",
+   "before": {
+    "54338deb2d8b4ce9": {
+     "window": "2026-12-11",
+     "used": "5000000"
+    },
+    "e275239aa1f4e4e9": {
+     "window": "2026-12-11T10",
+     "used": "1000000"
+    },
+    "d20abf8f4057a748": {
+     "window": "2026-12",
+     "used": "1500000000"
+    },
+    "a4232e5ed5d1d4ac": {
+     "window": "2026-12-11T10:00",
+     "used": "1000000"
+    },
+    "9660f6241adba509": {
+     "window": "all",
+     "used": "300001"
+    }
+   },
+   "exceeded": null,
+   "after": {
+    "54338deb2d8b4ce9": {
+     "window": "2027-01-01",
+     "used": "1000000"
+    },
+    "e275239aa1f4e4e9": {
+     "window": "2027-01-01T00",
+     "used": "1000000"
+    },
+    "d20abf8f4057a748": {
+     "window": "2027-01",
+     "used": "1500000000"
+    },
+    "a4232e5ed5d1d4ac": {
+     "window": "2027-01-01T00:00",
+     "used": "1000000"
+    },
+    "9660f6241adba509": {
+     "window": "all",
+     "used": "300001"
+    }
+   }
+  },
+  {
+   "time": "2027-01-01T00:00:00.000Z",
+   "action": "payments.create",
+   "args": {
+    "amount": 2000,
+    "risk": 0
+   },
+   "what": "subtract",
+   "before": {
+    "54338deb2d8b4ce9": {
+     "window": "2027-01-01",
+     "used": "1000000"
+    },
+    "e275239aa1f4e4e9": {
+     "window": "2027-01-01T00",
+     "used": "1000000"
+    },
+    "d20abf8f4057a748": {
+     "window": "2027-01",
+     "used": "1500000000"
+    },
+    "a4232e5ed5d1d4ac": {
+     "window": "2027-01-01T00:00",
+     "used": "1000000"
+    },
+    "9660f6241adba509": {
+     "window": "all",
+     "used": "300001"
+    }
+   },
+   "exceeded": null,
+   "after": {
+    "54338deb2d8b4ce9": {
+     "window": "2027-01-01",
+     "used": "0"
+    },
+    "e275239aa1f4e4e9": {
+     "window": "2027-01-01T00",
+     "used": "0"
+    },
+    "d20abf8f4057a748": {
+     "window": "2027-01",
+     "used": "0"
+    },
+    "a4232e5ed5d1d4ac": {
+     "window": "2027-01-01T00:00",
+     "used": "0"
+    },
+    "9660f6241adba509": {
+     "window": "all",
+     "used": "300001"
+    }
+   }
+  }
+ ]
+}

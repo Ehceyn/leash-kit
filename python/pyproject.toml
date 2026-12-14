@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "leash-kit"
+version = "0.1.0"
+description = "Let your customers' AI agents work inside your product: limits, approvals, a record of every action, and an off switch."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+keywords = ["ai-agents", "authorization", "mcp", "audit-log", "approval", "oauth"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Security",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=2,<3"]
+dev = ["pytest>=8", "mcp>=2,<3", "trio>=0.25"]
+
+[project.scripts]
+leash-kit = "leash_kit.cli:run"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/leash_kit"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+# A coroutine nobody awaited, an error lost in a thread or in a finalizer: each is a bug, so each fails the run.
+filterwarnings = [
+  "error::RuntimeWarning",
+  "error::pytest.PytestUnraisableExceptionWarning",
+  "error::pytest.PytestUnhandledThreadExceptionWarning",
+]

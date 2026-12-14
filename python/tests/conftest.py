@@ -1,0 +1,38 @@
+"""Shared by the tests: where the vectors are, and how to compare with them."""
+
+from __future__ import annotations
+
+import json
+import pathlib
+from typing import Any
+
+import pytest
+
+from leash_kit.canonical import canonicalize
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+VECTORS = ROOT / "spec" / "vectors"
+
+
+def load(name: str) -> Any:
+    return json.loads((VECTORS / name).read_text(encoding="utf-8"))
+
+
+def same(actual: Any, expected: Any) -> None:
+    """Asserts that two JSON values are the same, comparing them in canonical form.
+
+    Half a surrogate pair cannot be written in canonical form; such values are compared as they are.
+    """
+    try:
+        left, right = canonicalize(actual), canonicalize(expected)
+    except TypeError:
+        assert actual == expected
+        return
+    if left != right:
+        assert actual == expected  # shows where the two differ
+        assert left == right
+
+
+@pytest.fixture
+def vectors():
+    return load

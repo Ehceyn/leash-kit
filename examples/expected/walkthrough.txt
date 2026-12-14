@@ -1,0 +1,77 @@
+Ada lets her bookkeeping assistant work in her books, with limits.
+
+  Grant gr_... for agent "books-assistant", acting for "ada":
+    rule 1: allow   invoices.read, transactions.categorise
+    rule 2: allow   payments.create
+    rule 3: approve payments.create when amount gt 500
+    rule 4: deny    invoices.delete
+    limit 1: at most 50 actions per day (UTC)
+    limit 2: a total "amount" of at most 3000 per day (UTC) for actions matching "payments.create"
+
+The agent goes to work.
+
+  invoices.read {}
+    -> done: 3 open invoices
+  invoices.delete {"id":"INV-1042"}
+    -> refused (rule_denied): Rule 4 of the grant refuses "invoices.delete". Note on the rule: Agents never delete invoices.
+  payments.create {"amount":120,"supplier":"Hartmann GmbH"}
+    -> done: paid 120 to Hartmann GmbH
+  payments.create {"amount":1200,"supplier":"Nordwind Logistik"}
+    -> waiting for a person (request ap_...)
+
+Ada is asked, and says yes.
+
+  Request ap_... from "books-assistant": Pay 1200 EUR to Nordwind Logistik
+  approved by ada
+
+The agent sends the same call again. The approval is good for one payment.
+
+  payments.create {"amount":1200,"supplier":"Nordwind Logistik"}
+    -> done: paid 1200 to Nordwind Logistik
+  payments.create {"amount":1200,"supplier":"Nordwind Logistik"}
+    -> waiting for a person (request ap_...)
+
+One more payment would take the day over its cap of 3000. Nobody is asked to approve it.
+
+  payments.create {"amount":1900,"supplier":"Hartmann GmbH"}
+    -> refused (limit_exceeded): Limit 2 of the grant is reached: a total "amount" of at most 3000 per day (UTC) for actions matching "payments.create". Used so far: 1320. This call needs 1900.
+
+  limit 1: used 3 of 50
+  limit 2: used 1320 of 3000
+  Payments made: 120 + 1200
+
+Ada switches the agent off. Her own account is untouched.
+
+  Grant gr_... is revoked.
+  invoices.read {}
+    -> refused (grant_revoked): The grant of agent "books-assistant" was revoked.
+
+Everything that happened is on record.
+
+   1  grant.created       by ada
+   2  action.allowed      invoices.read
+   3  action.completed    invoices.read
+   4  action.denied       invoices.delete  rule_denied
+   5  action.allowed      payments.create
+   6  action.completed    payments.create
+   7  approval.requested  payments.create  approval_required
+   8  approval.approved   payments.create  by ada
+   9  action.allowed      payments.create
+  10  action.completed    payments.create
+  11  approval.requested  payments.create  approval_required
+  12  action.denied       payments.create  limit_exceeded
+  13  grant.revoked       by ada
+  14  approval.cancelled  payments.create  by ada
+  15  action.denied       invoices.read  grant_revoked
+
+  Checked: intact, 15 entries
+  Checkpoint: position 15, hash ...................
+
+Someone edits the exported file: the payment of 1200 becomes 12.
+
+  Checked: NOT intact: entry 9: the hash does not match the content: the entry was changed
+
+Someone cuts the last three entries off instead.
+
+  Checked without the checkpoint: intact, 12 entries
+  Checked with the checkpoint:    NOT intact: the record ends at position 12, before the checkpoint at 15: entries were removed from the end

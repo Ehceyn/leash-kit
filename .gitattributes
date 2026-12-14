@@ -1,0 +1,4 @@
+# Text files are stored and checked out with LF line endings on every system.
+# The tests compare what the libraries write with files in spec/vectors/ and
+# examples/expected/, byte for byte.
+* text=auto eol=lf

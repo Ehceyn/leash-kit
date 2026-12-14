@@ -1,0 +1,3414 @@
+{
+ "about": "Rules and limits as people write them, the form they are stored in or the message they are refused with, and what a set of rules says about a call. \"known\" lists the actions the product has defined.",
+ "rules": [
+  {
+   "input": [],
+   "ok": []
+  },
+  {
+   "input": [
+    {
+     "action": "invoices.read",
+     "effect": "allow"
+    }
+   ],
+   "ok": [
+    {
+     "action": [
+      "invoices.read"
+     ],
+     "effect": "allow"
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "action": [
+      "invoices.read",
+      "payments.*"
+     ],
+     "effect": "approve",
+     "when": [],
+     "note": "Ask first."
+    }
+   ],
+   "ok": [
+    {
+     "action": [
+      "invoices.read",
+      "payments.*"
+     ],
+     "effect": "approve",
+     "note": "Ask first."
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "action": "*",
+     "effect": "deny",
+     "when": null,
+     "note": null
+    }
+   ],
+   "ok": [
+    {
+     "action": [
+      "*"
+     ],
+     "effect": "deny"
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "note": "n",
+     "when": [
+      {
+       "value": 500,
+       "op": "gt",
+       "arg": "amount"
+      }
+     ],
+     "effect": "allow",
+     "action": "payments.create"
+    }
+   ],
+   "ok": [
+    {
+     "action": [
+      "payments.create"
+     ],
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "amount",
+       "op": "gt",
+       "value": 500
+      }
+     ],
+     "note": "n"
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "supplier.country",
+       "op": "in",
+       "value": [
+        "NL",
+        "DE"
+       ]
+      }
+     ]
+    }
+   ],
+   "ok": [
+    {
+     "action": [
+      "a"
+     ],
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "supplier.country",
+       "op": "in",
+       "value": [
+        "NL",
+        "DE"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "n",
+       "op": "nin",
+       "value": [
+        1,
+        2.5,
+        -3
+       ]
+      }
+     ]
+    }
+   ],
+   "ok": [
+    {
+     "action": [
+      "a"
+     ],
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "n",
+       "op": "nin",
+       "value": [
+        1,
+        2.5,
+        -3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "ok",
+       "op": "eq",
+       "value": true
+      }
+     ]
+    }
+   ],
+   "ok": [
+    {
+     "action": [
+      "a"
+     ],
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "ok",
+       "op": "eq",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "ok",
+       "op": "ne",
+       "value": "no"
+      }
+     ]
+    }
+   ],
+   "ok": [
+    {
+     "action": [
+      "a"
+     ],
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "ok",
+       "op": "ne",
+       "value": "no"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "n",
+       "op": "lte",
+       "value": 0
+      }
+     ]
+    }
+   ],
+   "ok": [
+    {
+     "action": [
+      "a"
+     ],
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "n",
+       "op": "lte",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "n",
+       "op": "exists",
+       "value": false
+      }
+     ]
+    }
+   ],
+   "ok": [
+    {
+     "action": [
+      "a"
+     ],
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "n",
+       "op": "exists",
+       "value": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "caf\u00e9.\ud83d\ude00",
+       "op": "eq",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "ok": [
+    {
+     "action": [
+      "a"
+     ],
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "caf\u00e9.\ud83d\ude00",
+       "op": "eq",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "action": "pay*",
+     "effect": "allow"
+    }
+   ],
+   "known": [
+    "invoices.read",
+    "payments.create",
+    "payments.refund",
+    "payroll.run"
+   ],
+   "ok": [
+    {
+     "action": [
+      "pay*"
+     ],
+     "effect": "allow"
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "action": [
+      "invoices.read",
+      "payroll.*"
+     ],
+     "effect": "allow"
+    }
+   ],
+   "known": [
+    "invoices.read",
+    "payments.create",
+    "payments.refund",
+    "payroll.run"
+   ],
+   "ok": [
+    {
+     "action": [
+      "invoices.read",
+      "payroll.*"
+     ],
+     "effect": "allow"
+    }
+   ]
+  },
+  {
+   "input": null,
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules: must be a list"
+   }
+  },
+  {
+   "input": {},
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules: must be a list"
+   }
+  },
+  {
+   "input": "allow everything",
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules: must be a list"
+   }
+  },
+  {
+   "input": [
+    null
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0]: must be an object"
+   }
+  },
+  {
+   "input": [
+    "allow"
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0]: must be an object"
+   }
+  },
+  {
+   "input": [
+    []
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0]: must be an object"
+   }
+  },
+  {
+   "input": [
+    {}
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].action: is required"
+   }
+  },
+  {
+   "input": [
+    {
+     "effect": "allow"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].action: is required"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].effect: must be one of allow, approve, deny"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "permit"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].effect: must be one of allow, approve, deny"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "Allow"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].effect: must be one of allow, approve, deny"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "whne": []
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0]: has an unknown field \"whne\" (known fields: action, effect, when, note)"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "zeta": 1,
+     "alpha": 2
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0]: has an unknown field \"alpha\" (known fields: action, effect, when, note)"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "",
+     "effect": "allow"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].action: is not an action name or a pattern such as \"payments.*\" (got \"\")"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": [],
+     "effect": "allow"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].action: must name at least one action"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": [
+      "a",
+      7
+     ],
+     "effect": "allow"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].action[1]: must be a string"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a*b",
+     "effect": "allow"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].action: may contain * only as its last character"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a b",
+     "effect": "allow"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].action: is not an action name or a pattern such as \"payments.*\" (got \"a b\")"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "**",
+     "effect": "allow"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].action: may contain * only as its last character"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "b",
+     "effect": "allow",
+     "when": "amount > 5"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[1].when: must be a list of conditions"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "note": 7
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].note: must be a string"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "note": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].note: must be at most 500 characters"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "note": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+    }
+   ],
+   "ok": [
+    {
+     "action": [
+      "a"
+     ],
+     "effect": "allow",
+     "note": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      null
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0]: must be an object"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "n",
+       "op": "gt"
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].value: must be a number for \"gt\""
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": "5"
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].value: must be a number for \"gt\""
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "n",
+       "op": ">",
+       "value": 5
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].op: must be one of eq, ne, in, nin, lt, lte, gt, gte, exists"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": 5,
+       "unless": true
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0]: has an unknown field \"unless\" (known fields: arg, op, value)"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "op": "gt",
+       "value": 5
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].arg: must name an argument, such as \"amount\" or \"supplier.country\""
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "",
+       "op": "eq",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].arg: must name an argument, such as \"amount\" or \"supplier.country\""
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "a..b",
+       "op": "eq",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].arg: must name an argument, such as \"amount\" or \"supplier.country\""
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": ".a",
+       "op": "eq",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].arg: must name an argument, such as \"amount\" or \"supplier.country\""
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "a b",
+       "op": "eq",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].arg: must name an argument, such as \"amount\" or \"supplier.country\""
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "a\u00a0b",
+       "op": "eq",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].arg: must name an argument, such as \"amount\" or \"supplier.country\""
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "a\u0085b",
+       "op": "eq",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].arg: must name an argument, such as \"amount\" or \"supplier.country\""
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "a\ufeffb",
+       "op": "eq",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].arg: must name an argument, such as \"amount\" or \"supplier.country\""
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "a\u001cb",
+       "op": "eq",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].arg: must name an argument, such as \"amount\" or \"supplier.country\""
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "a\nb",
+       "op": "eq",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].arg: must name an argument, such as \"amount\" or \"supplier.country\""
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "op": "eq",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].arg: must name an argument, such as \"amount\" or \"supplier.country\""
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+       "op": "eq",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "ok": [
+    {
+     "action": [
+      "a"
+     ],
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+       "op": "eq",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": 7,
+       "op": "eq",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].arg: must name an argument, such as \"amount\" or \"supplier.country\""
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "n",
+       "op": "eq",
+       "value": null
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].value: must be a string, a number or true/false for \"eq\""
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "n",
+       "op": "eq",
+       "value": [
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].value: must be a string, a number or true/false for \"eq\""
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "n",
+       "op": "in",
+       "value": []
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].value: must be a list of 1 to 1000 values for \"in\""
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "n",
+       "op": "in",
+       "value": "NL"
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].value: must be a list of 1 to 1000 values for \"in\""
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "n",
+       "op": "in",
+       "value": [
+        "NL",
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].value: must be a list of strings or a list of numbers for \"in\""
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "n",
+       "op": "in",
+       "value": [
+        true
+       ]
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].value: must be a list of strings or a list of numbers for \"in\""
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "n",
+       "op": "exists",
+       "value": "yes"
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].value: must be true or false for \"exists\""
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "n",
+       "op": "exists",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when[0].value: must be true or false for \"exists\""
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "paymnts.create",
+     "effect": "allow"
+    }
+   ],
+   "known": [
+    "invoices.read",
+    "payments.create",
+    "payments.refund",
+    "payroll.run"
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].action: \"paymnts.create\" matches none of the actions this product defines. Check the spelling, or allow unknown actions for this grant"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": [
+      "invoices.read",
+      "payrol.*"
+     ],
+     "effect": "allow"
+    }
+   ],
+   "known": [
+    "invoices.read",
+    "payments.create",
+    "payments.refund",
+    "payroll.run"
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].action: \"payrol.*\" matches none of the actions this product defines. Check the spelling, or allow unknown actions for this grant"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    },
+    {
+     "action": "a",
+     "effect": "allow"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules: must hold at most 200 rules"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "a",
+     "effect": "allow",
+     "when": [
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": 1
+      },
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": 1
+      },
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": 1
+      },
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": 1
+      },
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": 1
+      },
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": 1
+      },
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": 1
+      },
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": 1
+      },
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": 1
+      },
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": 1
+      },
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": 1
+      },
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": 1
+      },
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": 1
+      },
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": 1
+      },
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": 1
+      },
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": 1
+      },
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": 1
+      },
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": 1
+      },
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": 1
+      },
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": 1
+      },
+      {
+       "arg": "n",
+       "op": "gt",
+       "value": 1
+      }
+     ]
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "rules[0].when: must hold at most 20 conditions"
+   }
+  }
+ ],
+ "limits": [
+  {
+   "absent": true,
+   "ok": []
+  },
+  {
+   "input": [],
+   "ok": []
+  },
+  {
+   "input": [
+    {
+     "max": 100,
+     "per": "day"
+    }
+   ],
+   "ok": [
+    {
+     "action": [
+      "*"
+     ],
+     "max": 100,
+     "per": "day"
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "action": "payments.create",
+     "max": 2000.5,
+     "per": "month",
+     "sum": "amount",
+     "note": "Monthly budget."
+    }
+   ],
+   "ok": [
+    {
+     "action": [
+      "payments.create"
+     ],
+     "max": 2000.5,
+     "per": "month",
+     "sum": "amount",
+     "note": "Monthly budget."
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "action": [
+      "payments.*",
+      "invoices.pay"
+     ],
+     "max": 0,
+     "per": "grant"
+    }
+   ],
+   "ok": [
+    {
+     "action": [
+      "payments.*",
+      "invoices.pay"
+     ],
+     "max": 0,
+     "per": "grant"
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "max": 5,
+     "per": "minute",
+     "action": null,
+     "sum": null,
+     "note": null
+    }
+   ],
+   "ok": [
+    {
+     "action": [
+      "*"
+     ],
+     "max": 5,
+     "per": "minute"
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "max": 0.000001,
+     "per": "hour",
+     "sum": "cost.total"
+    }
+   ],
+   "ok": [
+    {
+     "action": [
+      "*"
+     ],
+     "max": 0.000001,
+     "per": "hour",
+     "sum": "cost.total"
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "max": 9007199254740991,
+     "per": "grant"
+    }
+   ],
+   "ok": [
+    {
+     "action": [
+      "*"
+     ],
+     "max": 9007199254740991,
+     "per": "grant"
+    }
+   ]
+  },
+  {
+   "input": [
+    {
+     "action": "pay*",
+     "max": 1,
+     "per": "day"
+    }
+   ],
+   "known": [
+    "invoices.read",
+    "payments.create",
+    "payments.refund",
+    "payroll.run"
+   ],
+   "ok": [
+    {
+     "action": [
+      "pay*"
+     ],
+     "max": 1,
+     "per": "day"
+    }
+   ]
+  },
+  {
+   "input": {},
+   "error": {
+    "code": "invalid_grant",
+    "message": "limits: must be a list"
+   }
+  },
+  {
+   "input": [
+    null
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "limits[0]: must be an object"
+   }
+  },
+  {
+   "input": [
+    {}
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "limits[0].per: must be one of minute, hour, day, month, grant"
+   }
+  },
+  {
+   "input": [
+    {
+     "max": 5
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "limits[0].per: must be one of minute, hour, day, month, grant"
+   }
+  },
+  {
+   "input": [
+    {
+     "max": 5,
+     "per": "week"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "limits[0].per: must be one of minute, hour, day, month, grant"
+   }
+  },
+  {
+   "input": [
+    {
+     "per": "day"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "limits[0].max: must be a number that is zero or more"
+   }
+  },
+  {
+   "input": [
+    {
+     "max": "5",
+     "per": "day"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "limits[0].max: must be a number that is zero or more"
+   }
+  },
+  {
+   "input": [
+    {
+     "max": -1,
+     "per": "day"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "limits[0].max: must be a number that is zero or more"
+   }
+  },
+  {
+   "input": [
+    {
+     "max": 9007199254740992,
+     "per": "day"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "limits[0].max: must be a number that is zero or more"
+   }
+  },
+  {
+   "input": [
+    {
+     "max": 2.5,
+     "per": "day"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "limits[0].max: must be a whole number, because this limit counts calls. Add \"sum\" to cap a total instead"
+   }
+  },
+  {
+   "input": [
+    {
+     "max": 1e-7,
+     "per": "day",
+     "sum": "amount"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "limits[0].max: may have at most 6 decimal places"
+   }
+  },
+  {
+   "input": [
+    {
+     "max": 1.0000001,
+     "per": "day",
+     "sum": "amount"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "limits[0].max: may have at most 6 decimal places"
+   }
+  },
+  {
+   "input": [
+    {
+     "max": 5,
+     "per": "day",
+     "sum": ""
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "limits[0].sum: must name an argument, such as \"amount\" or \"supplier.country\""
+   }
+  },
+  {
+   "input": [
+    {
+     "max": 5,
+     "per": "day",
+     "sum": "a b"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "limits[0].sum: must name an argument, such as \"amount\" or \"supplier.country\""
+   }
+  },
+  {
+   "input": [
+    {
+     "max": 5,
+     "per": "day",
+     "window": "sliding"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "limits[0]: has an unknown field \"window\" (known fields: action, max, per, sum, note)"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": "paymnts.*",
+     "max": 1,
+     "per": "day"
+    }
+   ],
+   "known": [
+    "invoices.read",
+    "payments.create",
+    "payments.refund",
+    "payroll.run"
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "limits[0].action: \"paymnts.*\" matches none of the actions this product defines. Check the spelling, or allow unknown actions for this grant"
+   }
+  },
+  {
+   "input": [
+    {
+     "action": [],
+     "max": 1,
+     "per": "day"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "limits[0].action: must name at least one action"
+   }
+  },
+  {
+   "input": [
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    },
+    {
+     "max": 1,
+     "per": "day"
+    }
+   ],
+   "error": {
+    "code": "invalid_grant",
+    "message": "limits: must hold at most 50 limits"
+   }
+  }
+ ],
+ "evaluate": {
+  "rules": [
+   {
+    "action": [
+     "invoices.read",
+     "transactions.categorise"
+    ],
+    "effect": "allow"
+   },
+   {
+    "action": [
+     "payments.create"
+    ],
+    "effect": "allow",
+    "when": [
+     {
+      "arg": "currency",
+      "op": "in",
+      "value": [
+       "EUR",
+       "USD"
+      ]
+     }
+    ]
+   },
+   {
+    "action": [
+     "payments.create"
+    ],
+    "effect": "approve",
+    "when": [
+     {
+      "arg": "amount",
+      "op": "gt",
+      "value": 500
+     }
+    ],
+    "note": "Payments above 500 need a person."
+   },
+   {
+    "action": [
+     "payments.create"
+    ],
+    "effect": "deny",
+    "when": [
+     {
+      "arg": "amount",
+      "op": "gt",
+      "value": 10000
+     }
+    ]
+   },
+   {
+    "action": [
+     "payments.create"
+    ],
+    "effect": "deny",
+    "when": [
+     {
+      "arg": "supplier.country",
+      "op": "nin",
+      "value": [
+       "NL",
+       "DE"
+      ]
+     },
+     {
+      "arg": "supplier.country",
+      "op": "exists",
+      "value": true
+     }
+    ],
+    "note": "Only Dutch and German suppliers."
+   },
+   {
+    "action": [
+     "payroll.*"
+    ],
+    "effect": "deny",
+    "note": "Payroll is off limits."
+   },
+   {
+    "action": [
+     "reports.*"
+    ],
+    "effect": "allow",
+    "when": [
+     {
+      "arg": "draft",
+      "op": "eq",
+      "value": true
+     }
+    ]
+   },
+   {
+    "action": [
+     "reports.*"
+    ],
+    "effect": "approve",
+    "when": [
+     {
+      "arg": "draft",
+      "op": "ne",
+      "value": true
+     }
+    ]
+   },
+   {
+    "action": [
+     "exports.run"
+    ],
+    "effect": "allow",
+    "when": [
+     {
+      "arg": "rows",
+      "op": "lte",
+      "value": 1000
+     },
+     {
+      "arg": "format",
+      "op": "eq",
+      "value": "csv"
+     }
+    ]
+   },
+   {
+    "action": [
+     "notes.add"
+    ],
+    "effect": "allow",
+    "when": [
+     {
+      "arg": "secret",
+      "op": "exists",
+      "value": false
+     }
+    ]
+   },
+   {
+    "action": [
+     "levels.set"
+    ],
+    "effect": "allow",
+    "when": [
+     {
+      "arg": "level",
+      "op": "in",
+      "value": [
+       1,
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   {
+    "action": [
+     "levels.set"
+    ],
+    "effect": "deny",
+    "when": [
+     {
+      "arg": "level",
+      "op": "gte",
+      "value": 3
+     },
+     {
+      "arg": "level",
+      "op": "lt",
+      "value": 10
+     }
+    ]
+   }
+  ],
+  "calls": [
+   {
+    "action": "invoices.read",
+    "args": {},
+    "verdict": {
+     "effect": "allow",
+     "rule": 1,
+     "message": "Rule 1 of the grant allows \"invoices.read\"."
+    }
+   },
+   {
+    "action": "invoices.read",
+    "args": {
+     "anything": [
+      1,
+      2
+     ]
+    },
+    "verdict": {
+     "effect": "allow",
+     "rule": 1,
+     "message": "Rule 1 of the grant allows \"invoices.read\"."
+    }
+   },
+   {
+    "action": "invoices.delete",
+    "args": {},
+    "verdict": {
+     "effect": "deny",
+     "message": "No rule of the grant allows \"invoices.delete\"."
+    }
+   },
+   {
+    "action": "payments.create",
+    "args": {
+     "amount": 120,
+     "currency": "EUR"
+    },
+    "verdict": {
+     "effect": "allow",
+     "rule": 2,
+     "message": "Rule 2 of the grant allows \"payments.create\"."
+    }
+   },
+   {
+    "action": "payments.create",
+    "args": {
+     "amount": 500,
+     "currency": "EUR"
+    },
+    "verdict": {
+     "effect": "allow",
+     "rule": 2,
+     "message": "Rule 2 of the grant allows \"payments.create\"."
+    }
+   },
+   {
+    "action": "payments.create",
+    "args": {
+     "amount": 500.01,
+     "currency": "USD"
+    },
+    "verdict": {
+     "effect": "approve",
+     "rule": 3,
+     "message": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person."
+    }
+   },
+   {
+    "action": "payments.create",
+    "args": {
+     "amount": 10000,
+     "currency": "EUR"
+    },
+    "verdict": {
+     "effect": "approve",
+     "rule": 3,
+     "message": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person."
+    }
+   },
+   {
+    "action": "payments.create",
+    "args": {
+     "amount": 10000.01,
+     "currency": "EUR"
+    },
+    "verdict": {
+     "effect": "deny",
+     "rule": 4,
+     "message": "Rule 4 of the grant refuses \"payments.create\"."
+    }
+   },
+   {
+    "action": "payments.create",
+    "args": {
+     "amount": 120,
+     "currency": "GBP"
+    },
+    "verdict": {
+     "effect": "deny",
+     "message": "No rule of the grant allows \"payments.create\"."
+    }
+   },
+   {
+    "action": "payments.create",
+    "args": {
+     "amount": 120
+    },
+    "verdict": {
+     "effect": "deny",
+     "message": "No rule of the grant allows \"payments.create\". A rule that could allow it was not applied because \"currency\" is missing or of the wrong kind.",
+     "unclear": "currency"
+    }
+   },
+   {
+    "action": "payments.create",
+    "args": {
+     "currency": "EUR"
+    },
+    "verdict": {
+     "effect": "deny",
+     "rule": 4,
+     "message": "Rule 4 of the grant refuses \"payments.create\". The rule could not be checked because \"amount\" is missing or of the wrong kind, so it was applied.",
+     "unclear": "amount"
+    }
+   },
+   {
+    "action": "payments.create",
+    "args": {
+     "amount": "120",
+     "currency": "EUR"
+    },
+    "verdict": {
+     "effect": "deny",
+     "rule": 4,
+     "message": "Rule 4 of the grant refuses \"payments.create\". The rule could not be checked because \"amount\" is missing or of the wrong kind, so it was applied.",
+     "unclear": "amount"
+    }
+   },
+   {
+    "action": "payments.create",
+    "args": {
+     "amount": null,
+     "currency": "EUR"
+    },
+    "verdict": {
+     "effect": "deny",
+     "rule": 4,
+     "message": "Rule 4 of the grant refuses \"payments.create\". The rule could not be checked because \"amount\" is missing or of the wrong kind, so it was applied.",
+     "unclear": "amount"
+    }
+   },
+   {
+    "action": "payments.create",
+    "args": {
+     "amount": true,
+     "currency": "EUR"
+    },
+    "verdict": {
+     "effect": "deny",
+     "rule": 4,
+     "message": "Rule 4 of the grant refuses \"payments.create\". The rule could not be checked because \"amount\" is missing or of the wrong kind, so it was applied.",
+     "unclear": "amount"
+    }
+   },
+   {
+    "action": "payments.create",
+    "args": {
+     "amount": [
+      120
+     ],
+     "currency": "EUR"
+    },
+    "verdict": {
+     "effect": "deny",
+     "rule": 4,
+     "message": "Rule 4 of the grant refuses \"payments.create\". The rule could not be checked because \"amount\" is missing or of the wrong kind, so it was applied.",
+     "unclear": "amount"
+    }
+   },
+   {
+    "action": "payments.create",
+    "args": {
+     "amount": 120,
+     "currency": "EUR",
+     "supplier": {
+      "country": "NL"
+     }
+    },
+    "verdict": {
+     "effect": "allow",
+     "rule": 2,
+     "message": "Rule 2 of the grant allows \"payments.create\"."
+    }
+   },
+   {
+    "action": "payments.create",
+    "args": {
+     "amount": 120,
+     "currency": "EUR",
+     "supplier": {
+      "country": "FR"
+     }
+    },
+    "verdict": {
+     "effect": "deny",
+     "rule": 5,
+     "message": "Rule 5 of the grant refuses \"payments.create\". Note on the rule: Only Dutch and German suppliers."
+    }
+   },
+   {
+    "action": "payments.create",
+    "args": {
+     "amount": 120,
+     "currency": "EUR",
+     "supplier": {
+      "country": 31
+     }
+    },
+    "verdict": {
+     "effect": "deny",
+     "rule": 5,
+     "message": "Rule 5 of the grant refuses \"payments.create\". The rule could not be checked because \"supplier.country\" is missing or of the wrong kind, so it was applied. Note on the rule: Only Dutch and German suppliers.",
+     "unclear": "supplier.country"
+    }
+   },
+   {
+    "action": "payments.create",
+    "args": {
+     "amount": 120,
+     "currency": "EUR",
+     "supplier": "NL"
+    },
+    "verdict": {
+     "effect": "allow",
+     "rule": 2,
+     "message": "Rule 2 of the grant allows \"payments.create\"."
+    }
+   },
+   {
+    "action": "payments.create",
+    "args": {
+     "amount": 120,
+     "currency": "EUR",
+     "supplier": {}
+    },
+    "verdict": {
+     "effect": "allow",
+     "rule": 2,
+     "message": "Rule 2 of the grant allows \"payments.create\"."
+    }
+   },
+   {
+    "action": "payments.create",
+    "args": {
+     "amount": 900,
+     "currency": "EUR",
+     "supplier": {
+      "country": "FR"
+     }
+    },
+    "verdict": {
+     "effect": "deny",
+     "rule": 5,
+     "message": "Rule 5 of the grant refuses \"payments.create\". Note on the rule: Only Dutch and German suppliers."
+    }
+   },
+   {
+    "action": "payments.create",
+    "args": {
+     "amount": 0,
+     "currency": "eur"
+    },
+    "verdict": {
+     "effect": "deny",
+     "message": "No rule of the grant allows \"payments.create\"."
+    }
+   },
+   {
+    "action": "payments.create",
+    "args": {
+     "amount": -5,
+     "currency": "EUR"
+    },
+    "verdict": {
+     "effect": "allow",
+     "rule": 2,
+     "message": "Rule 2 of the grant allows \"payments.create\"."
+    }
+   },
+   {
+    "action": "payroll.run",
+    "args": {},
+    "verdict": {
+     "effect": "deny",
+     "rule": 6,
+     "message": "Rule 6 of the grant refuses \"payroll.run\". Note on the rule: Payroll is off limits."
+    }
+   },
+   {
+    "action": "payroll.",
+    "args": {
+     "draft": true
+    },
+    "verdict": {
+     "effect": "deny",
+     "rule": 6,
+     "message": "Rule 6 of the grant refuses \"payroll.\". Note on the rule: Payroll is off limits."
+    }
+   },
+   {
+    "action": "payroll",
+    "args": {},
+    "verdict": {
+     "effect": "deny",
+     "message": "No rule of the grant allows \"payroll\"."
+    }
+   },
+   {
+    "action": "reports.build",
+    "args": {
+     "draft": true
+    },
+    "verdict": {
+     "effect": "allow",
+     "rule": 7,
+     "message": "Rule 7 of the grant allows \"reports.build\"."
+    }
+   },
+   {
+    "action": "reports.build",
+    "args": {
+     "draft": false
+    },
+    "verdict": {
+     "effect": "approve",
+     "rule": 8,
+     "message": "Rule 8 of the grant asks for a person's approval of \"reports.build\"."
+    }
+   },
+   {
+    "action": "reports.build",
+    "args": {},
+    "verdict": {
+     "effect": "approve",
+     "rule": 8,
+     "message": "Rule 8 of the grant asks for a person's approval of \"reports.build\". The rule could not be checked because \"draft\" is missing or of the wrong kind, so it was applied.",
+     "unclear": "draft"
+    }
+   },
+   {
+    "action": "reports.build",
+    "args": {
+     "draft": "true"
+    },
+    "verdict": {
+     "effect": "approve",
+     "rule": 8,
+     "message": "Rule 8 of the grant asks for a person's approval of \"reports.build\". The rule could not be checked because \"draft\" is missing or of the wrong kind, so it was applied.",
+     "unclear": "draft"
+    }
+   },
+   {
+    "action": "reports.build",
+    "args": {
+     "draft": 1
+    },
+    "verdict": {
+     "effect": "approve",
+     "rule": 8,
+     "message": "Rule 8 of the grant asks for a person's approval of \"reports.build\". The rule could not be checked because \"draft\" is missing or of the wrong kind, so it was applied.",
+     "unclear": "draft"
+    }
+   },
+   {
+    "action": "exports.run",
+    "args": {
+     "rows": 1000,
+     "format": "csv"
+    },
+    "verdict": {
+     "effect": "allow",
+     "rule": 9,
+     "message": "Rule 9 of the grant allows \"exports.run\"."
+    }
+   },
+   {
+    "action": "exports.run",
+    "args": {
+     "rows": 1001,
+     "format": "csv"
+    },
+    "verdict": {
+     "effect": "deny",
+     "message": "No rule of the grant allows \"exports.run\"."
+    }
+   },
+   {
+    "action": "exports.run",
+    "args": {
+     "rows": 10,
+     "format": "xlsx"
+    },
+    "verdict": {
+     "effect": "deny",
+     "message": "No rule of the grant allows \"exports.run\"."
+    }
+   },
+   {
+    "action": "exports.run",
+    "args": {
+     "rows": 10
+    },
+    "verdict": {
+     "effect": "deny",
+     "message": "No rule of the grant allows \"exports.run\". A rule that could allow it was not applied because \"format\" is missing or of the wrong kind.",
+     "unclear": "format"
+    }
+   },
+   {
+    "action": "exports.run",
+    "args": {
+     "format": "csv"
+    },
+    "verdict": {
+     "effect": "deny",
+     "message": "No rule of the grant allows \"exports.run\". A rule that could allow it was not applied because \"rows\" is missing or of the wrong kind.",
+     "unclear": "rows"
+    }
+   },
+   {
+    "action": "exports.run",
+    "args": {
+     "rows": "10",
+     "format": "xlsx"
+    },
+    "verdict": {
+     "effect": "deny",
+     "message": "No rule of the grant allows \"exports.run\"."
+    }
+   },
+   {
+    "action": "notes.add",
+    "args": {},
+    "verdict": {
+     "effect": "allow",
+     "rule": 10,
+     "message": "Rule 10 of the grant allows \"notes.add\"."
+    }
+   },
+   {
+    "action": "notes.add",
+    "args": {
+     "secret": null
+    },
+    "verdict": {
+     "effect": "deny",
+     "message": "No rule of the grant allows \"notes.add\"."
+    }
+   },
+   {
+    "action": "notes.add",
+    "args": {
+     "text": "hello"
+    },
+    "verdict": {
+     "effect": "allow",
+     "rule": 10,
+     "message": "Rule 10 of the grant allows \"notes.add\"."
+    }
+   },
+   {
+    "action": "levels.set",
+    "args": {
+     "level": 1
+    },
+    "verdict": {
+     "effect": "allow",
+     "rule": 11,
+     "message": "Rule 11 of the grant allows \"levels.set\"."
+    }
+   },
+   {
+    "action": "levels.set",
+    "args": {
+     "level": 1
+    },
+    "verdict": {
+     "effect": "allow",
+     "rule": 11,
+     "message": "Rule 11 of the grant allows \"levels.set\"."
+    }
+   },
+   {
+    "action": "levels.set",
+    "args": {
+     "level": 3
+    },
+    "verdict": {
+     "effect": "deny",
+     "rule": 12,
+     "message": "Rule 12 of the grant refuses \"levels.set\"."
+    }
+   },
+   {
+    "action": "levels.set",
+    "args": {
+     "level": 10
+    },
+    "verdict": {
+     "effect": "deny",
+     "message": "No rule of the grant allows \"levels.set\"."
+    }
+   },
+   {
+    "action": "levels.set",
+    "args": {
+     "level": "1"
+    },
+    "verdict": {
+     "effect": "deny",
+     "rule": 12,
+     "message": "Rule 12 of the grant refuses \"levels.set\". The rule could not be checked because \"level\" is missing or of the wrong kind, so it was applied.",
+     "unclear": "level"
+    }
+   },
+   {
+    "action": "levels.set",
+    "args": {
+     "level": 2.5
+    },
+    "verdict": {
+     "effect": "deny",
+     "message": "No rule of the grant allows \"levels.set\"."
+    }
+   },
+   {
+    "action": "levels.set",
+    "args": {
+     "level": true
+    },
+    "verdict": {
+     "effect": "deny",
+     "rule": 12,
+     "message": "Rule 12 of the grant refuses \"levels.set\". The rule could not be checked because \"level\" is missing or of the wrong kind, so it was applied.",
+     "unclear": "level"
+    }
+   },
+   {
+    "action": "levels.set",
+    "args": {
+     "level": 0
+    },
+    "verdict": {
+     "effect": "deny",
+     "message": "No rule of the grant allows \"levels.set\"."
+    }
+   }
+  ]
+ }
+}

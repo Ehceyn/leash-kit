@@ -1,0 +1,29 @@
+{
+  "name": "leash-kit-examples",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Working examples for leash-kit: a walkthrough, a guarded MCP server and a guarded HTTP API.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "walkthrough": "node walkthrough.ts",
+    "mcp-demo": "node mcp-demo.ts",
+    "mcp-server": "node mcp-server.ts",
+    "http-demo": "node http-demo.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/server": "2.5.0",
+    "leash-kit": "file:../../typescript",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "~7.0.2"
+  }
+}

@@ -1,0 +1,330 @@
+{
+ "about": "Reading times that people pass in, naming the period a moment falls in, and adding seconds.",
+ "read": [
+  {
+   "input": "2027-01-31T00:00:00Z",
+   "ok": "2027-01-31T00:00:00.000Z"
+  },
+  {
+   "input": "2027-01-31T00:00:00.000Z",
+   "ok": "2027-01-31T00:00:00.000Z"
+  },
+  {
+   "input": "2027-01-31T09:30:00.5+01:00",
+   "ok": "2027-01-31T08:30:00.500Z"
+  },
+  {
+   "input": "2027-01-31T09:30+01:00",
+   "ok": "2027-01-31T08:30:00.000Z"
+  },
+  {
+   "input": "2027-01-31T09:30:00.123456789Z",
+   "ok": "2027-01-31T09:30:00.123Z"
+  },
+  {
+   "input": "2027-01-31T09:30:00.9999Z",
+   "ok": "2027-01-31T09:30:00.999Z"
+  },
+  {
+   "input": "2027-01-31T23:59:59-11:30",
+   "ok": "2027-02-01T11:29:59.000Z"
+  },
+  {
+   "input": "2028-02-29T12:00:00Z",
+   "ok": "2028-02-29T12:00:00.000Z"
+  },
+  {
+   "input": "2027-02-29T12:00:00Z",
+   "error": {
+    "code": "invalid_request",
+    "message": "expiresAt is not a valid time: 2027-02-29T12:00:00Z"
+   }
+  },
+  {
+   "input": "2027-13-01T00:00:00Z",
+   "error": {
+    "code": "invalid_request",
+    "message": "expiresAt is not a valid time: 2027-13-01T00:00:00Z"
+   }
+  },
+  {
+   "input": "2027-00-10T00:00:00Z",
+   "error": {
+    "code": "invalid_request",
+    "message": "expiresAt is not a valid time: 2027-00-10T00:00:00Z"
+   }
+  },
+  {
+   "input": "2027-04-31T00:00:00Z",
+   "error": {
+    "code": "invalid_request",
+    "message": "expiresAt is not a valid time: 2027-04-31T00:00:00Z"
+   }
+  },
+  {
+   "input": "2027-01-31T24:00:00Z",
+   "error": {
+    "code": "invalid_request",
+    "message": "expiresAt is not a valid time: 2027-01-31T24:00:00Z"
+   }
+  },
+  {
+   "input": "2027-01-31T23:60:00Z",
+   "error": {
+    "code": "invalid_request",
+    "message": "expiresAt is not a valid time: 2027-01-31T23:60:00Z"
+   }
+  },
+  {
+   "input": "2027-01-31T23:59:60Z",
+   "error": {
+    "code": "invalid_request",
+    "message": "expiresAt is not a valid time: 2027-01-31T23:59:60Z"
+   }
+  },
+  {
+   "input": "2027-01-31T00:00:00",
+   "error": {
+    "code": "invalid_request",
+    "message": "expiresAt must be a time with a time zone, such as 2027-01-31T00:00:00Z"
+   }
+  },
+  {
+   "input": "2027-01-31",
+   "error": {
+    "code": "invalid_request",
+    "message": "expiresAt must be a time with a time zone, such as 2027-01-31T00:00:00Z"
+   }
+  },
+  {
+   "input": "2027-01-31 00:00:00Z",
+   "error": {
+    "code": "invalid_request",
+    "message": "expiresAt must be a time with a time zone, such as 2027-01-31T00:00:00Z"
+   }
+  },
+  {
+   "input": "2027-01-31t00:00:00z",
+   "error": {
+    "code": "invalid_request",
+    "message": "expiresAt must be a time with a time zone, such as 2027-01-31T00:00:00Z"
+   }
+  },
+  {
+   "input": "2027-01-31T00:00:00+24:00",
+   "error": {
+    "code": "invalid_request",
+    "message": "expiresAt is not a valid time: 2027-01-31T00:00:00+24:00"
+   }
+  },
+  {
+   "input": "2027-01-31T00:00:00+01:60",
+   "error": {
+    "code": "invalid_request",
+    "message": "expiresAt is not a valid time: 2027-01-31T00:00:00+01:60"
+   }
+  },
+  {
+   "input": "2027-01-31T00:00:00+0100",
+   "error": {
+    "code": "invalid_request",
+    "message": "expiresAt must be a time with a time zone, such as 2027-01-31T00:00:00Z"
+   }
+  },
+  {
+   "input": "0001-01-01T00:00:00Z",
+   "ok": "0001-01-01T00:00:00.000Z"
+  },
+  {
+   "input": "0001-01-01T00:00:00+00:01",
+   "error": {
+    "code": "invalid_request",
+    "message": "the time is not a valid date between the years 1 and 9999"
+   }
+  },
+  {
+   "input": "0000-06-01T00:00:00Z",
+   "error": {
+    "code": "invalid_request",
+    "message": "expiresAt is not a valid time: 0000-06-01T00:00:00Z"
+   }
+  },
+  {
+   "input": "9999-12-31T23:59:59.999Z",
+   "ok": "9999-12-31T23:59:59.999Z"
+  },
+  {
+   "input": "9999-12-31T23:59:59-00:01",
+   "error": {
+    "code": "invalid_request",
+    "message": "the time is not a valid date between the years 1 and 9999"
+   }
+  },
+  {
+   "input": "0099-03-01T00:00:00Z",
+   "ok": "0099-03-01T00:00:00.000Z"
+  },
+  {
+   "input": "2027-01-31T00:00:00Z\n",
+   "error": {
+    "code": "invalid_request",
+    "message": "expiresAt must be a time with a time zone, such as 2027-01-31T00:00:00Z"
+   }
+  },
+  {
+   "input": " 2027-01-31T00:00:00Z",
+   "error": {
+    "code": "invalid_request",
+    "message": "expiresAt must be a time with a time zone, such as 2027-01-31T00:00:00Z"
+   }
+  },
+  {
+   "input": "\u0662\u0660\u0662\u0667-01-31T00:00:00Z",
+   "error": {
+    "code": "invalid_request",
+    "message": "expiresAt must be a time with a time zone, such as 2027-01-31T00:00:00Z"
+   }
+  },
+  {
+   "input": "",
+   "error": {
+    "code": "invalid_request",
+    "message": "expiresAt must be a time with a time zone, such as 2027-01-31T00:00:00Z"
+   }
+  }
+ ],
+ "windows": [
+  {
+   "per": "minute",
+   "time": "2026-12-11T09:05:59.999Z",
+   "key": "2026-12-11T09:05"
+  },
+  {
+   "per": "hour",
+   "time": "2026-12-11T09:05:59.999Z",
+   "key": "2026-12-11T09"
+  },
+  {
+   "per": "day",
+   "time": "2026-12-11T09:05:59.999Z",
+   "key": "2026-12-11"
+  },
+  {
+   "per": "month",
+   "time": "2026-12-11T09:05:59.999Z",
+   "key": "2026-12"
+  },
+  {
+   "per": "grant",
+   "time": "2026-12-11T09:05:59.999Z",
+   "key": "all"
+  },
+  {
+   "per": "minute",
+   "time": "2026-12-31T23:59:59.999Z",
+   "key": "2026-12-31T23:59"
+  },
+  {
+   "per": "hour",
+   "time": "2026-12-31T23:59:59.999Z",
+   "key": "2026-12-31T23"
+  },
+  {
+   "per": "day",
+   "time": "2026-12-31T23:59:59.999Z",
+   "key": "2026-12-31"
+  },
+  {
+   "per": "month",
+   "time": "2026-12-31T23:59:59.999Z",
+   "key": "2026-12"
+  },
+  {
+   "per": "grant",
+   "time": "2026-12-31T23:59:59.999Z",
+   "key": "all"
+  },
+  {
+   "per": "minute",
+   "time": "2027-01-01T00:00:00.000Z",
+   "key": "2027-01-01T00:00"
+  },
+  {
+   "per": "hour",
+   "time": "2027-01-01T00:00:00.000Z",
+   "key": "2027-01-01T00"
+  },
+  {
+   "per": "day",
+   "time": "2027-01-01T00:00:00.000Z",
+   "key": "2027-01-01"
+  },
+  {
+   "per": "month",
+   "time": "2027-01-01T00:00:00.000Z",
+   "key": "2027-01"
+  },
+  {
+   "per": "grant",
+   "time": "2027-01-01T00:00:00.000Z",
+   "key": "all"
+  },
+  {
+   "per": "minute",
+   "time": "0001-01-01T00:00:00.000Z",
+   "key": "0001-01-01T00:00"
+  },
+  {
+   "per": "hour",
+   "time": "0001-01-01T00:00:00.000Z",
+   "key": "0001-01-01T00"
+  },
+  {
+   "per": "day",
+   "time": "0001-01-01T00:00:00.000Z",
+   "key": "0001-01-01"
+  },
+  {
+   "per": "month",
+   "time": "0001-01-01T00:00:00.000Z",
+   "key": "0001-01"
+  },
+  {
+   "per": "grant",
+   "time": "0001-01-01T00:00:00.000Z",
+   "key": "all"
+  }
+ ],
+ "add": [
+  {
+   "time": "2026-12-11T09:00:00.000Z",
+   "seconds": 86400,
+   "output": "2026-12-12T09:00:00.000Z"
+  },
+  {
+   "time": "2026-12-31T23:59:59.999Z",
+   "seconds": 0.001,
+   "output": "2027-01-01T00:00:00.000Z"
+  },
+  {
+   "time": "2026-12-11T09:00:00.000Z",
+   "seconds": -600,
+   "output": "2026-12-11T08:50:00.000Z"
+  },
+  {
+   "time": "2026-12-11T09:00:00.000Z",
+   "seconds": 0.0005,
+   "output": "2026-12-11T09:00:00.000Z"
+  },
+  {
+   "time": "2026-12-11T09:00:00.000Z",
+   "seconds": 1.9999,
+   "output": "2026-12-11T09:00:01.999Z"
+  },
+  {
+   "time": "2028-02-28T23:59:59.000Z",
+   "seconds": 1,
+   "output": "2028-02-29T00:00:00.000Z"
+  }
+ ]
+}

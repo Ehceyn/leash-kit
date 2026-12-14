@@ -1,0 +1,32 @@
+# Build output
+/typescript/dist/
+/typescript/build/
+/typescript/*.tgz
+/python/dist/
+/python/build/
+*.egg-info/
+
+# Installed packages and caches
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Databases and records the examples write
+*.db
+*.db-wal
+*.db-shm
+*.jsonl
+
+# Internal planning documents. They are not part of the open-source project.
+# Remove these lines only if you mean to publish them.
+/PLAN.md
+/RUNNING-BOTH.md
+
+# Editor and tool folders
+.qodo/
+.idea/
+.vscode/
+.DS_Store

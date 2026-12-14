@@ -1,0 +1,4779 @@
+{
+ "name": "bookkeeping",
+ "about": "A bookkeeping product lets an agent work for a person: limits, approvals, changes to the grant, the off switch, expiry, and customers kept apart. Every answer, every record and all stored data must come out the same.",
+ "start": "2026-12-11T09:00:00.000Z",
+ "options": {
+  "approvalTtlSeconds": 3600,
+  "maxStoredInputBytes": 200
+ },
+ "actions": [
+  {
+   "name": "invoices.read"
+  },
+  {
+   "name": "transactions.categorise"
+  },
+  {
+   "name": "payments.create",
+   "redact": [
+    "iban"
+   ],
+   "describe": "Pay {to}"
+  },
+  {
+   "name": "invoices.pay",
+   "args": {
+    "from": "invoiceId",
+    "table": {
+     "inv-1": {
+      "amount": 300,
+      "supplier": "acme"
+     },
+     "inv-2": {
+      "amount": 700.5,
+      "supplier": "globex"
+     }
+    }
+   },
+   "describe": "Pay invoice {invoiceId}"
+  },
+  {
+   "name": "payroll.run"
+  }
+ ],
+ "steps": [
+  {
+   "op": "grants.create",
+   "input": {
+    "agentId": "agent-books",
+    "userId": "user-ada",
+    "rules": [
+     {
+      "action": "paymnts.create",
+      "effect": "allow"
+     }
+    ]
+   },
+   "expect": {
+    "error": {
+     "code": "invalid_grant",
+     "message": "rules[0].action: \"paymnts.create\" matches none of the actions this product defines. Check the spelling, or allow unknown actions for this grant"
+    }
+   }
+  },
+  {
+   "op": "grants.create",
+   "input": {
+    "agentId": "agent-books",
+    "userId": "user-ada",
+    "rules": [
+     {
+      "action": "payments.create",
+      "effect": "allow",
+      "when": [
+       {
+        "arg": "amount",
+        "op": "gt",
+        "value": "500"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "error": {
+     "code": "invalid_grant",
+     "message": "rules[0].when[0].value: must be a number for \"gt\""
+    }
+   }
+  },
+  {
+   "op": "grants.create",
+   "input": {
+    "agentId": "agent-books",
+    "userId": "user-ada",
+    "rules": [],
+    "limits": [
+     {
+      "max": 2.5,
+      "per": "day"
+     }
+    ]
+   },
+   "expect": {
+    "error": {
+     "code": "invalid_grant",
+     "message": "limits[0].max: must be a whole number, because this limit counts calls. Add \"sum\" to cap a total instead"
+    }
+   }
+  },
+  {
+   "op": "grants.create",
+   "as": "grant",
+   "input": {
+    "agentId": "agent-books",
+    "userId": "user-ada",
+    "label": "Bookkeeping assistant",
+    "rules": [
+     {
+      "action": [
+       "invoices.read",
+       "transactions.categorise"
+      ],
+      "effect": "allow"
+     },
+     {
+      "action": "payments.create",
+      "effect": "allow"
+     },
+     {
+      "action": "payments.create",
+      "effect": "approve",
+      "when": [
+       {
+        "arg": "amount",
+        "op": "gt",
+        "value": 500
+       }
+      ],
+      "note": "Payments above 500 need a person."
+     },
+     {
+      "action": "payments.create",
+      "effect": "deny",
+      "when": [
+       {
+        "arg": "amount",
+        "op": "gt",
+        "value": 10000
+       }
+      ]
+     },
+     {
+      "action": "invoices.pay",
+      "effect": "allow",
+      "when": [
+       {
+        "arg": "amount",
+        "op": "lte",
+        "value": 500
+       }
+      ]
+     },
+     {
+      "action": "invoices.pay",
+      "effect": "approve",
+      "when": [
+       {
+        "arg": "amount",
+        "op": "gt",
+        "value": 500
+       }
+      ]
+     },
+     {
+      "action": "payroll.*",
+      "effect": "deny",
+      "note": "Payroll is off limits."
+     }
+    ],
+    "limits": [
+     {
+      "action": "invoices.read",
+      "max": 3,
+      "per": "day"
+     },
+     {
+      "action": [
+       "payments.create",
+       "invoices.pay"
+      ],
+      "max": 2500,
+      "per": "month",
+      "sum": "amount",
+      "note": "Monthly budget."
+     }
+    ],
+    "expiresAt": "2027-01-31T00:00:00+01:00"
+   },
+   "expect": {
+    "ok": {
+     "v": 1,
+     "id": "gr_0001",
+     "agentId": "agent-books",
+     "userId": "user-ada",
+     "label": "Bookkeeping assistant",
+     "rules": [
+      {
+       "action": [
+        "invoices.read",
+        "transactions.categorise"
+       ],
+       "effect": "allow"
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "allow"
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "approve",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 500
+        }
+       ],
+       "note": "Payments above 500 need a person."
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "deny",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 10000
+        }
+       ]
+      },
+      {
+       "action": [
+        "invoices.pay"
+       ],
+       "effect": "allow",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "lte",
+         "value": 500
+        }
+       ]
+      },
+      {
+       "action": [
+        "invoices.pay"
+       ],
+       "effect": "approve",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 500
+        }
+       ]
+      },
+      {
+       "action": [
+        "payroll.*"
+       ],
+       "effect": "deny",
+       "note": "Payroll is off limits."
+      }
+     ],
+     "limits": [
+      {
+       "action": [
+        "invoices.read"
+       ],
+       "max": 3,
+       "per": "day"
+      },
+      {
+       "action": [
+        "payments.create",
+        "invoices.pay"
+       ],
+       "max": 2500,
+       "per": "month",
+       "sum": "amount",
+       "note": "Monthly budget."
+      }
+     ],
+     "status": "active",
+     "expiresAt": "2027-01-30T23:00:00.000Z",
+     "createdAt": "2026-12-11T09:00:00.000Z",
+     "createdBy": "user-ada",
+     "updatedAt": "2026-12-11T09:00:00.000Z"
+    }
+   }
+  },
+  {
+   "op": "grants.create",
+   "input": {
+    "agentId": "agent-books",
+    "userId": "user-ada",
+    "rules": []
+   },
+   "expect": {
+    "error": {
+     "code": "grant_exists",
+     "message": "Agent \"agent-books\" already has a grant for user \"user-ada\" (gr_0001). Change that grant, or revoke it first."
+    }
+   }
+  },
+  {
+   "op": "grants.get",
+   "id": {
+    "$ref": "grant.id"
+   },
+   "expect": {
+    "ok": {
+     "agentId": "agent-books",
+     "createdAt": "2026-12-11T09:00:00.000Z",
+     "createdBy": "user-ada",
+     "expiresAt": "2027-01-30T23:00:00.000Z",
+     "id": "gr_0001",
+     "label": "Bookkeeping assistant",
+     "limits": [
+      {
+       "action": [
+        "invoices.read"
+       ],
+       "max": 3,
+       "per": "day"
+      },
+      {
+       "action": [
+        "payments.create",
+        "invoices.pay"
+       ],
+       "max": 2500,
+       "per": "month",
+       "sum": "amount",
+       "note": "Monthly budget."
+      }
+     ],
+     "rules": [
+      {
+       "action": [
+        "invoices.read",
+        "transactions.categorise"
+       ],
+       "effect": "allow"
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "allow"
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "approve",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 500
+        }
+       ],
+       "note": "Payments above 500 need a person."
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "deny",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 10000
+        }
+       ]
+      },
+      {
+       "action": [
+        "invoices.pay"
+       ],
+       "effect": "allow",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "lte",
+         "value": 500
+        }
+       ]
+      },
+      {
+       "action": [
+        "invoices.pay"
+       ],
+       "effect": "approve",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 500
+        }
+       ]
+      },
+      {
+       "action": [
+        "payroll.*"
+       ],
+       "effect": "deny",
+       "note": "Payroll is off limits."
+      }
+     ],
+     "status": "active",
+     "updatedAt": "2026-12-11T09:00:00.000Z",
+     "userId": "user-ada",
+     "v": 1
+    }
+   }
+  },
+  {
+   "op": "grants.find",
+   "principal": {
+    "agentId": "agent-books",
+    "userId": "user-ada"
+   },
+   "expect": {
+    "ok": {
+     "agentId": "agent-books",
+     "createdAt": "2026-12-11T09:00:00.000Z",
+     "createdBy": "user-ada",
+     "expiresAt": "2027-01-30T23:00:00.000Z",
+     "id": "gr_0001",
+     "label": "Bookkeeping assistant",
+     "limits": [
+      {
+       "action": [
+        "invoices.read"
+       ],
+       "max": 3,
+       "per": "day"
+      },
+      {
+       "action": [
+        "payments.create",
+        "invoices.pay"
+       ],
+       "max": 2500,
+       "per": "month",
+       "sum": "amount",
+       "note": "Monthly budget."
+      }
+     ],
+     "rules": [
+      {
+       "action": [
+        "invoices.read",
+        "transactions.categorise"
+       ],
+       "effect": "allow"
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "allow"
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "approve",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 500
+        }
+       ],
+       "note": "Payments above 500 need a person."
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "deny",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 10000
+        }
+       ]
+      },
+      {
+       "action": [
+        "invoices.pay"
+       ],
+       "effect": "allow",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "lte",
+         "value": 500
+        }
+       ]
+      },
+      {
+       "action": [
+        "invoices.pay"
+       ],
+       "effect": "approve",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 500
+        }
+       ]
+      },
+      {
+       "action": [
+        "payroll.*"
+       ],
+       "effect": "deny",
+       "note": "Payroll is off limits."
+      }
+     ],
+     "status": "active",
+     "updatedAt": "2026-12-11T09:00:00.000Z",
+     "userId": "user-ada",
+     "v": 1
+    }
+   }
+  },
+  {
+   "op": "grants.find",
+   "principal": {
+    "agentId": "agent-other",
+    "userId": "user-ada"
+   },
+   "expect": {
+    "ok": null
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "invoices.read",
+    "input": {
+     "id": 1
+    }
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "invoices.read",
+     "principal": {
+      "agentId": "agent-books",
+      "userId": "user-ada"
+     },
+     "grantId": "gr_0001",
+     "rule": 1,
+     "entryId": "ev_0003"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "invoices.read"
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "invoices.read",
+     "principal": {
+      "agentId": "agent-books",
+      "userId": "user-ada"
+     },
+     "grantId": "gr_0001",
+     "rule": 1,
+     "entryId": "ev_0005"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "invoices.read",
+    "input": "the open ones"
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "invoices.read",
+     "principal": {
+      "agentId": "agent-books",
+      "userId": "user-ada"
+     },
+     "grantId": "gr_0001",
+     "rule": 1,
+     "entryId": "ev_0007"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "invoices.read",
+    "input": {
+     "id": 2
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "invoices.read",
+     "code": "limit_exceeded",
+     "message": "Limit 1 of the grant is reached: at most 3 actions matching \"invoices.read\" per day (UTC). Used so far: 3. This call needs 1.",
+     "grantId": "gr_0001",
+     "limit": 1
+    }
+   }
+  },
+  {
+   "op": "grants.usage",
+   "id": {
+    "$ref": "grant.id"
+   },
+   "expect": {
+    "ok": [
+     {
+      "limit": 1,
+      "description": "at most 3 actions matching \"invoices.read\" per day (UTC)",
+      "window": "2026-12-11",
+      "used": 3,
+      "max": 3,
+      "remaining": 0
+     },
+     {
+      "limit": 2,
+      "description": "a total \"amount\" of at most 2500 per month (UTC) for actions matching \"payments.create\", \"invoices.pay\"",
+      "window": "2026-12",
+      "used": 0,
+      "max": 2500,
+      "remaining": 2500
+     }
+    ]
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "amount": 120.5,
+     "to": "Acme Ltd",
+     "iban": "NL91ABNA0417164300"
+    }
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "payments.create",
+     "principal": {
+      "agentId": "agent-books",
+      "userId": "user-ada"
+     },
+     "grantId": "gr_0001",
+     "rule": 2,
+     "entryId": "ev_0010"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "as": "first",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "amount": 900,
+     "to": "Acme Ltd"
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "pending",
+     "action": "payments.create",
+     "message": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person. Request ap_0012 is waiting for a decision until 2026-12-11T10:00:00.000Z.",
+     "approval": {
+      "v": 1,
+      "id": "ap_0012",
+      "grantId": "gr_0001",
+      "agentId": "agent-books",
+      "userId": "user-ada",
+      "action": "payments.create",
+      "input": {
+       "amount": 900,
+       "to": "Acme Ltd"
+      },
+      "inputDigest": "1f60821d8b852548b16b7e35ef33dd56a708af12bc40d4d00c2b75174c0181ee",
+      "summary": "Pay Acme Ltd",
+      "rule": 3,
+      "reason": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person.",
+      "status": "pending",
+      "requestedAt": "2026-12-11T09:00:00.000Z",
+      "expiresAt": "2026-12-11T10:00:00.000Z"
+     }
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "to": "Acme Ltd",
+     "amount": 900
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "pending",
+     "action": "payments.create",
+     "message": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person. Request ap_0012 is waiting for a decision until 2026-12-11T10:00:00.000Z.",
+     "approval": {
+      "action": "payments.create",
+      "agentId": "agent-books",
+      "expiresAt": "2026-12-11T10:00:00.000Z",
+      "grantId": "gr_0001",
+      "id": "ap_0012",
+      "input": {
+       "amount": 900,
+       "to": "Acme Ltd"
+      },
+      "inputDigest": "1f60821d8b852548b16b7e35ef33dd56a708af12bc40d4d00c2b75174c0181ee",
+      "reason": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person.",
+      "requestedAt": "2026-12-11T09:00:00.000Z",
+      "rule": 3,
+      "status": "pending",
+      "summary": "Pay Acme Ltd",
+      "userId": "user-ada",
+      "v": 1
+     }
+    }
+   }
+  },
+  {
+   "op": "approvals.list",
+   "query": {
+    "status": "pending"
+   },
+   "expect": {
+    "ok": [
+     {
+      "action": "payments.create",
+      "agentId": "agent-books",
+      "expiresAt": "2026-12-11T10:00:00.000Z",
+      "grantId": "gr_0001",
+      "id": "ap_0012",
+      "input": {
+       "amount": 900,
+       "to": "Acme Ltd"
+      },
+      "inputDigest": "1f60821d8b852548b16b7e35ef33dd56a708af12bc40d4d00c2b75174c0181ee",
+      "reason": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person.",
+      "requestedAt": "2026-12-11T09:00:00.000Z",
+      "rule": 3,
+      "status": "pending",
+      "summary": "Pay Acme Ltd",
+      "userId": "user-ada",
+      "v": 1
+     }
+    ]
+   }
+  },
+  {
+   "op": "approvals.approve",
+   "id": {
+    "$ref": "first.approval.id"
+   },
+   "options": {
+    "by": "agent-books"
+   },
+   "expect": {
+    "error": {
+     "code": "invalid_request",
+     "message": "An agent cannot decide its own request. \"by\" must name a person."
+    }
+   }
+  },
+  {
+   "op": "approvals.approve",
+   "id": "ap_nope",
+   "options": {
+    "by": "user-ada"
+   },
+   "expect": {
+    "error": {
+     "code": "not_found",
+     "message": "There is no approval request ap_nope."
+    }
+   }
+  },
+  {
+   "op": "approvals.approve",
+   "id": {
+    "$ref": "first.approval.id"
+   },
+   "options": {
+    "by": "user-ada",
+    "note": "Checked against the invoice."
+   },
+   "expect": {
+    "ok": {
+     "action": "payments.create",
+     "agentId": "agent-books",
+     "expiresAt": "2026-12-11T10:00:00.000Z",
+     "grantId": "gr_0001",
+     "id": "ap_0012",
+     "input": {
+      "amount": 900,
+      "to": "Acme Ltd"
+     },
+     "inputDigest": "1f60821d8b852548b16b7e35ef33dd56a708af12bc40d4d00c2b75174c0181ee",
+     "reason": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person.",
+     "requestedAt": "2026-12-11T09:00:00.000Z",
+     "rule": 3,
+     "status": "approved",
+     "summary": "Pay Acme Ltd",
+     "userId": "user-ada",
+     "v": 1,
+     "decidedAt": "2026-12-11T09:00:00.000Z",
+     "decidedBy": "user-ada",
+     "note": "Checked against the invoice."
+    }
+   }
+  },
+  {
+   "op": "approvals.reject",
+   "id": {
+    "$ref": "first.approval.id"
+   },
+   "options": {
+    "by": "user-ada"
+   },
+   "expect": {
+    "error": {
+     "code": "wrong_state",
+     "message": "Request ap_0012 cannot be decided: it is already approved."
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "amount": 900,
+     "to": "Mallory"
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "pending",
+     "action": "payments.create",
+     "message": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person. Request ap_0015 is waiting for a decision until 2026-12-11T10:00:00.000Z.",
+     "approval": {
+      "v": 1,
+      "id": "ap_0015",
+      "grantId": "gr_0001",
+      "agentId": "agent-books",
+      "userId": "user-ada",
+      "action": "payments.create",
+      "input": {
+       "amount": 900,
+       "to": "Mallory"
+      },
+      "inputDigest": "bfa89f537955e854b6250b1574ac7e90ab5bd031a85f46e246afb17988bc5cc8",
+      "summary": "Pay Mallory",
+      "rule": 3,
+      "reason": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person.",
+      "status": "pending",
+      "requestedAt": "2026-12-11T09:00:00.000Z",
+      "expiresAt": "2026-12-11T10:00:00.000Z"
+     }
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "amount": 900,
+     "to": "Acme Ltd"
+    }
+   },
+   "then": {
+    "fail": "The bank refused the payment."
+   },
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "payments.create",
+     "principal": {
+      "agentId": "agent-books",
+      "userId": "user-ada"
+     },
+     "grantId": "gr_0001",
+     "rule": 3,
+     "approvalId": "ap_0012",
+     "entryId": "ev_0017"
+    }
+   }
+  },
+  {
+   "op": "approvals.get",
+   "id": {
+    "$ref": "first.approval.id"
+   },
+   "expect": {
+    "ok": {
+     "action": "payments.create",
+     "agentId": "agent-books",
+     "decidedAt": "2026-12-11T09:00:00.000Z",
+     "decidedBy": "user-ada",
+     "expiresAt": "2026-12-11T10:00:00.000Z",
+     "grantId": "gr_0001",
+     "id": "ap_0012",
+     "input": {
+      "amount": 900,
+      "to": "Acme Ltd"
+     },
+     "inputDigest": "1f60821d8b852548b16b7e35ef33dd56a708af12bc40d4d00c2b75174c0181ee",
+     "note": "Checked against the invoice.",
+     "reason": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person.",
+     "requestedAt": "2026-12-11T09:00:00.000Z",
+     "rule": 3,
+     "status": "used",
+     "summary": "Pay Acme Ltd",
+     "usedAt": "2026-12-11T09:00:00.000Z",
+     "userId": "user-ada",
+     "v": 1
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "as": "second",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "amount": 900,
+     "to": "Acme Ltd"
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "pending",
+     "action": "payments.create",
+     "message": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person. Request ap_0019 is waiting for a decision until 2026-12-11T10:00:00.000Z.",
+     "approval": {
+      "v": 1,
+      "id": "ap_0019",
+      "grantId": "gr_0001",
+      "agentId": "agent-books",
+      "userId": "user-ada",
+      "action": "payments.create",
+      "input": {
+       "amount": 900,
+       "to": "Acme Ltd"
+      },
+      "inputDigest": "1f60821d8b852548b16b7e35ef33dd56a708af12bc40d4d00c2b75174c0181ee",
+      "summary": "Pay Acme Ltd",
+      "rule": 3,
+      "reason": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person.",
+      "status": "pending",
+      "requestedAt": "2026-12-11T09:00:00.000Z",
+      "expiresAt": "2026-12-11T10:00:00.000Z"
+     }
+    }
+   }
+  },
+  {
+   "op": "approvals.get",
+   "id": {
+    "$ref": "first.approval.id"
+   },
+   "expect": {
+    "ok": null
+   }
+  },
+  {
+   "op": "approvals.reject",
+   "id": {
+    "$ref": "second.approval.id"
+   },
+   "options": {
+    "by": "user-ada",
+    "note": "Already paid."
+   },
+   "expect": {
+    "ok": {
+     "action": "payments.create",
+     "agentId": "agent-books",
+     "expiresAt": "2026-12-11T10:00:00.000Z",
+     "grantId": "gr_0001",
+     "id": "ap_0019",
+     "input": {
+      "amount": 900,
+      "to": "Acme Ltd"
+     },
+     "inputDigest": "1f60821d8b852548b16b7e35ef33dd56a708af12bc40d4d00c2b75174c0181ee",
+     "reason": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person.",
+     "requestedAt": "2026-12-11T09:00:00.000Z",
+     "rule": 3,
+     "status": "rejected",
+     "summary": "Pay Acme Ltd",
+     "userId": "user-ada",
+     "v": 1,
+     "decidedAt": "2026-12-11T09:00:00.000Z",
+     "decidedBy": "user-ada",
+     "note": "Already paid."
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "amount": 900,
+     "to": "Acme Ltd"
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "payments.create",
+     "code": "approval_rejected",
+     "message": "user-ada rejected this call (request ap_0019). Note: Already paid.",
+     "grantId": "gr_0001",
+     "rule": 3
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "amount": 20000,
+     "to": "Acme Ltd"
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "payments.create",
+     "code": "rule_denied",
+     "message": "Rule 4 of the grant refuses \"payments.create\".",
+     "grantId": "gr_0001",
+     "rule": 4
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "amount": "a lot",
+     "to": "Acme Ltd"
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "payments.create",
+     "code": "rule_denied",
+     "message": "Rule 4 of the grant refuses \"payments.create\". The rule could not be checked because \"amount\" is missing or of the wrong kind, so it was applied.",
+     "grantId": "gr_0001",
+     "rule": 4
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "to": "Acme Ltd"
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "payments.create",
+     "code": "rule_denied",
+     "message": "Rule 4 of the grant refuses \"payments.create\". The rule could not be checked because \"amount\" is missing or of the wrong kind, so it was applied.",
+     "grantId": "gr_0001",
+     "rule": 4
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "amount": -50,
+     "to": "Acme Ltd"
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "payments.create",
+     "code": "invalid_input",
+     "message": "Limit 2 of the grant adds up \"amount\", which must be a number that is zero or more. It is missing or not such a number, so the call was refused.",
+     "grantId": "gr_0001",
+     "limit": 2
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payroll.run",
+    "input": {
+     "month": "2026-12"
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "payroll.run",
+     "code": "rule_denied",
+     "message": "Rule 7 of the grant refuses \"payroll.run\". Note on the rule: Payroll is off limits.",
+     "grantId": "gr_0001",
+     "rule": 7
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "invoices.delete",
+    "input": {
+     "id": 1
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "invoices.delete",
+     "code": "not_allowed",
+     "message": "No rule of the grant allows \"invoices.delete\".",
+     "grantId": "gr_0001"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-other",
+     "userId": "user-ada"
+    },
+    "action": "invoices.read"
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "invoices.read",
+     "code": "no_grant",
+     "message": "Agent \"agent-other\" has no grant to act for user \"user-ada\"."
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "invoices.pay",
+    "input": {
+     "invoiceId": "inv-1"
+    }
+   },
+   "then": "release",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "invoices.pay",
+     "principal": {
+      "agentId": "agent-books",
+      "userId": "user-ada"
+     },
+     "grantId": "gr_0001",
+     "rule": 5,
+     "entryId": "ev_0030"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "invoices.pay",
+    "input": {
+     "invoiceId": "inv-1",
+     "amount": 1
+    }
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "invoices.pay",
+     "principal": {
+      "agentId": "agent-books",
+      "userId": "user-ada"
+     },
+     "grantId": "gr_0001",
+     "rule": 5,
+     "entryId": "ev_0032"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "as": "invoice",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "invoices.pay",
+    "input": {
+     "invoiceId": "inv-2"
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "pending",
+     "action": "invoices.pay",
+     "message": "Rule 6 of the grant asks for a person's approval of \"invoices.pay\". Request ap_0034 is waiting for a decision until 2026-12-11T10:00:00.000Z.",
+     "approval": {
+      "v": 1,
+      "id": "ap_0034",
+      "grantId": "gr_0001",
+      "agentId": "agent-books",
+      "userId": "user-ada",
+      "action": "invoices.pay",
+      "input": {
+       "invoiceId": "inv-2"
+      },
+      "args": {
+       "amount": 700.5,
+       "supplier": "globex"
+      },
+      "inputDigest": "1d3432d0aeb9c75b9f39407d79719d7ef2bbc7e21d6da76adf3f9500a4074630",
+      "summary": "Pay invoice inv-2",
+      "rule": 6,
+      "reason": "Rule 6 of the grant asks for a person's approval of \"invoices.pay\".",
+      "status": "pending",
+      "requestedAt": "2026-12-11T09:00:00.000Z",
+      "expiresAt": "2026-12-11T10:00:00.000Z"
+     }
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "invoices.pay",
+    "input": {
+     "invoiceId": "inv-404"
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "invoices.pay",
+     "code": "invalid_input",
+     "message": "Limit 2 of the grant adds up \"amount\", which must be a number that is zero or more. It is missing or not such a number, so the call was refused.",
+     "grantId": "gr_0001",
+     "limit": 2
+    }
+   }
+  },
+  {
+   "op": "grants.usage",
+   "id": {
+    "$ref": "grant.id"
+   },
+   "expect": {
+    "ok": [
+     {
+      "limit": 1,
+      "description": "at most 3 actions matching \"invoices.read\" per day (UTC)",
+      "window": "2026-12-11",
+      "used": 3,
+      "max": 3,
+      "remaining": 0
+     },
+     {
+      "limit": 2,
+      "description": "a total \"amount\" of at most 2500 per month (UTC) for actions matching \"payments.create\", \"invoices.pay\"",
+      "window": "2026-12",
+      "used": 1320.5,
+      "max": 2500,
+      "remaining": 1179.5
+     }
+    ]
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "amount": 500,
+     "to": "Acme Ltd"
+    }
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "payments.create",
+     "principal": {
+      "agentId": "agent-books",
+      "userId": "user-ada"
+     },
+     "grantId": "gr_0001",
+     "rule": 2,
+     "entryId": "ev_0037"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "amount": 500,
+     "to": "Acme Ltd"
+    }
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "payments.create",
+     "principal": {
+      "agentId": "agent-books",
+      "userId": "user-ada"
+     },
+     "grantId": "gr_0001",
+     "rule": 2,
+     "entryId": "ev_0039"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "amount": 179.500001,
+     "to": "Acme Ltd"
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "payments.create",
+     "code": "limit_exceeded",
+     "message": "Limit 2 of the grant is reached: a total \"amount\" of at most 2500 per month (UTC) for actions matching \"payments.create\", \"invoices.pay\". Used so far: 2320.5. This call needs 179.500001.",
+     "grantId": "gr_0001",
+     "limit": 2
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "amount": 179.5,
+     "to": "Acme Ltd"
+    }
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "payments.create",
+     "principal": {
+      "agentId": "agent-books",
+      "userId": "user-ada"
+     },
+     "grantId": "gr_0001",
+     "rule": 2,
+     "entryId": "ev_0042"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "amount": 0,
+     "to": "Acme Ltd"
+    }
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "payments.create",
+     "principal": {
+      "agentId": "agent-books",
+      "userId": "user-ada"
+     },
+     "grantId": "gr_0001",
+     "rule": 2,
+     "entryId": "ev_0044"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "amount": 0.000001,
+     "to": "Acme Ltd"
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "payments.create",
+     "code": "limit_exceeded",
+     "message": "Limit 2 of the grant is reached: a total \"amount\" of at most 2500 per month (UTC) for actions matching \"payments.create\", \"invoices.pay\". Used so far: 2500. This call needs 0.000001.",
+     "grantId": "gr_0001",
+     "limit": 2
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "amount": 600,
+     "to": "Acme Ltd"
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "payments.create",
+     "code": "limit_exceeded",
+     "message": "Limit 2 of the grant is reached: a total \"amount\" of at most 2500 per month (UTC) for actions matching \"payments.create\", \"invoices.pay\". Used so far: 2500. This call needs 600.",
+     "grantId": "gr_0001",
+     "limit": 2
+    }
+   }
+  },
+  {
+   "op": "approvals.approve",
+   "id": {
+    "$ref": "invoice.approval.id"
+   },
+   "options": {
+    "by": "user-ada"
+   },
+   "expect": {
+    "ok": {
+     "action": "invoices.pay",
+     "agentId": "agent-books",
+     "args": {
+      "amount": 700.5,
+      "supplier": "globex"
+     },
+     "expiresAt": "2026-12-11T10:00:00.000Z",
+     "grantId": "gr_0001",
+     "id": "ap_0034",
+     "input": {
+      "invoiceId": "inv-2"
+     },
+     "inputDigest": "1d3432d0aeb9c75b9f39407d79719d7ef2bbc7e21d6da76adf3f9500a4074630",
+     "reason": "Rule 6 of the grant asks for a person's approval of \"invoices.pay\".",
+     "requestedAt": "2026-12-11T09:00:00.000Z",
+     "rule": 6,
+     "status": "approved",
+     "summary": "Pay invoice inv-2",
+     "userId": "user-ada",
+     "v": 1,
+     "decidedAt": "2026-12-11T09:00:00.000Z",
+     "decidedBy": "user-ada"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "invoices.pay",
+    "input": {
+     "invoiceId": "inv-2"
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "invoices.pay",
+     "code": "limit_exceeded",
+     "message": "Limit 2 of the grant is reached: a total \"amount\" of at most 2500 per month (UTC) for actions matching \"payments.create\", \"invoices.pay\". Used so far: 2500. This call needs 700.5.",
+     "grantId": "gr_0001",
+     "limit": 2
+    }
+   }
+  },
+  {
+   "op": "approvals.get",
+   "id": {
+    "$ref": "invoice.approval.id"
+   },
+   "expect": {
+    "ok": {
+     "action": "invoices.pay",
+     "agentId": "agent-books",
+     "args": {
+      "amount": 700.5,
+      "supplier": "globex"
+     },
+     "decidedAt": "2026-12-11T09:00:00.000Z",
+     "decidedBy": "user-ada",
+     "expiresAt": "2026-12-11T10:00:00.000Z",
+     "grantId": "gr_0001",
+     "id": "ap_0034",
+     "input": {
+      "invoiceId": "inv-2"
+     },
+     "inputDigest": "1d3432d0aeb9c75b9f39407d79719d7ef2bbc7e21d6da76adf3f9500a4074630",
+     "reason": "Rule 6 of the grant asks for a person's approval of \"invoices.pay\".",
+     "requestedAt": "2026-12-11T09:00:00.000Z",
+     "rule": 6,
+     "status": "approved",
+     "summary": "Pay invoice inv-2",
+     "userId": "user-ada",
+     "v": 1
+    }
+   }
+  },
+  {
+   "op": "grants.usage",
+   "id": {
+    "$ref": "grant.id"
+   },
+   "expect": {
+    "ok": [
+     {
+      "limit": 1,
+      "description": "at most 3 actions matching \"invoices.read\" per day (UTC)",
+      "window": "2026-12-11",
+      "used": 3,
+      "max": 3,
+      "remaining": 0
+     },
+     {
+      "limit": 2,
+      "description": "a total \"amount\" of at most 2500 per month (UTC) for actions matching \"payments.create\", \"invoices.pay\"",
+      "window": "2026-12",
+      "used": 2500,
+      "max": 2500,
+      "remaining": 0
+     }
+    ]
+   }
+  },
+  {
+   "op": "grants.update",
+   "id": {
+    "$ref": "grant.id"
+   },
+   "patch": {
+    "limits": [
+     {
+      "action": "invoices.read",
+      "max": 3,
+      "per": "day"
+     },
+     {
+      "action": [
+       "payments.create",
+       "invoices.pay"
+      ],
+      "max": 5000,
+      "per": "month",
+      "sum": "amount"
+     }
+    ],
+    "label": null
+   },
+   "options": {
+    "by": "user-ada"
+   },
+   "expect": {
+    "ok": {
+     "agentId": "agent-books",
+     "createdAt": "2026-12-11T09:00:00.000Z",
+     "createdBy": "user-ada",
+     "expiresAt": "2027-01-30T23:00:00.000Z",
+     "id": "gr_0001",
+     "limits": [
+      {
+       "action": [
+        "invoices.read"
+       ],
+       "max": 3,
+       "per": "day"
+      },
+      {
+       "action": [
+        "payments.create",
+        "invoices.pay"
+       ],
+       "max": 5000,
+       "per": "month",
+       "sum": "amount"
+      }
+     ],
+     "rules": [
+      {
+       "action": [
+        "invoices.read",
+        "transactions.categorise"
+       ],
+       "effect": "allow"
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "allow"
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "approve",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 500
+        }
+       ],
+       "note": "Payments above 500 need a person."
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "deny",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 10000
+        }
+       ]
+      },
+      {
+       "action": [
+        "invoices.pay"
+       ],
+       "effect": "allow",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "lte",
+         "value": 500
+        }
+       ]
+      },
+      {
+       "action": [
+        "invoices.pay"
+       ],
+       "effect": "approve",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 500
+        }
+       ]
+      },
+      {
+       "action": [
+        "payroll.*"
+       ],
+       "effect": "deny",
+       "note": "Payroll is off limits."
+      }
+     ],
+     "status": "active",
+     "updatedAt": "2026-12-11T09:00:00.000Z",
+     "userId": "user-ada",
+     "v": 1
+    }
+   }
+  },
+  {
+   "op": "grants.update",
+   "id": {
+    "$ref": "grant.id"
+   },
+   "patch": {
+    "rules": [
+     {
+      "action": "invoices.read",
+      "effect": "maybe"
+     }
+    ]
+   },
+   "options": {
+    "by": "user-ada"
+   },
+   "expect": {
+    "error": {
+     "code": "invalid_grant",
+     "message": "rules[0].effect: must be one of allow, approve, deny"
+    }
+   }
+  },
+  {
+   "op": "grants.update",
+   "id": "gr_nope",
+   "patch": {},
+   "options": {
+    "by": "user-ada"
+   },
+   "expect": {
+    "error": {
+     "code": "not_found",
+     "message": "There is no grant gr_nope."
+    }
+   }
+  },
+  {
+   "op": "grants.usage",
+   "id": {
+    "$ref": "grant.id"
+   },
+   "expect": {
+    "ok": [
+     {
+      "limit": 1,
+      "description": "at most 3 actions matching \"invoices.read\" per day (UTC)",
+      "window": "2026-12-11",
+      "used": 3,
+      "max": 3,
+      "remaining": 0
+     },
+     {
+      "limit": 2,
+      "description": "a total \"amount\" of at most 5000 per month (UTC) for actions matching \"payments.create\", \"invoices.pay\"",
+      "window": "2026-12",
+      "used": 2500,
+      "max": 5000,
+      "remaining": 2500
+     }
+    ]
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "invoices.pay",
+    "input": {
+     "invoiceId": "inv-2"
+    }
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "invoices.pay",
+     "principal": {
+      "agentId": "agent-books",
+      "userId": "user-ada"
+     },
+     "grantId": "gr_0001",
+     "rule": 6,
+     "approvalId": "ap_0034",
+     "entryId": "ev_0051"
+    }
+   }
+  },
+  {
+   "op": "grants.usage",
+   "id": {
+    "$ref": "grant.id"
+   },
+   "expect": {
+    "ok": [
+     {
+      "limit": 1,
+      "description": "at most 3 actions matching \"invoices.read\" per day (UTC)",
+      "window": "2026-12-11",
+      "used": 3,
+      "max": 3,
+      "remaining": 0
+     },
+     {
+      "limit": 2,
+      "description": "a total \"amount\" of at most 5000 per month (UTC) for actions matching \"payments.create\", \"invoices.pay\"",
+      "window": "2026-12",
+      "used": 3200.5,
+      "max": 5000,
+      "remaining": 1799.5
+     }
+    ]
+   }
+  },
+  {
+   "op": "clock",
+   "set": "2026-12-12T00:00:00.000Z",
+   "expect": {
+    "ok": "2026-12-12T00:00:00.000Z"
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "invoices.read",
+    "input": {
+     "z": [
+      1,
+      1.5,
+      1e+21,
+      1e-7,
+      0.30000000000000004,
+      0,
+      100
+     ],
+     "a": {
+      "\u20ac": "\u00e9\ud83d\ude00",
+      "": null,
+      "B": true,
+      "b": false
+     },
+     "text": "tab\there \"quoted\" \\ \u2028"
+    }
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "invoices.read",
+     "principal": {
+      "agentId": "agent-books",
+      "userId": "user-ada"
+     },
+     "grantId": "gr_0001",
+     "rule": 1,
+     "entryId": "ev_0053"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "invoices.read",
+    "input": {
+     "attachment": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "invoices.read",
+     "principal": {
+      "agentId": "agent-books",
+      "userId": "user-ada"
+     },
+     "grantId": "gr_0001",
+     "rule": 1,
+     "entryId": "ev_0055"
+    }
+   }
+  },
+  {
+   "op": "grants.usage",
+   "id": {
+    "$ref": "grant.id"
+   },
+   "expect": {
+    "ok": [
+     {
+      "limit": 1,
+      "description": "at most 3 actions matching \"invoices.read\" per day (UTC)",
+      "window": "2026-12-12",
+      "used": 2,
+      "max": 3,
+      "remaining": 1
+     },
+     {
+      "limit": 2,
+      "description": "a total \"amount\" of at most 5000 per month (UTC) for actions matching \"payments.create\", \"invoices.pay\"",
+      "window": "2026-12",
+      "used": 3200.5,
+      "max": 5000,
+      "remaining": 1799.5
+     }
+    ]
+   }
+  },
+  {
+   "op": "grants.suspend",
+   "id": {
+    "$ref": "grant.id"
+   },
+   "options": {
+    "by": "user-ada",
+    "reason": "On holiday."
+   },
+   "expect": {
+    "ok": {
+     "agentId": "agent-books",
+     "createdAt": "2026-12-11T09:00:00.000Z",
+     "createdBy": "user-ada",
+     "expiresAt": "2027-01-30T23:00:00.000Z",
+     "id": "gr_0001",
+     "limits": [
+      {
+       "action": [
+        "invoices.read"
+       ],
+       "max": 3,
+       "per": "day"
+      },
+      {
+       "action": [
+        "payments.create",
+        "invoices.pay"
+       ],
+       "max": 5000,
+       "per": "month",
+       "sum": "amount"
+      }
+     ],
+     "rules": [
+      {
+       "action": [
+        "invoices.read",
+        "transactions.categorise"
+       ],
+       "effect": "allow"
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "allow"
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "approve",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 500
+        }
+       ],
+       "note": "Payments above 500 need a person."
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "deny",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 10000
+        }
+       ]
+      },
+      {
+       "action": [
+        "invoices.pay"
+       ],
+       "effect": "allow",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "lte",
+         "value": 500
+        }
+       ]
+      },
+      {
+       "action": [
+        "invoices.pay"
+       ],
+       "effect": "approve",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 500
+        }
+       ]
+      },
+      {
+       "action": [
+        "payroll.*"
+       ],
+       "effect": "deny",
+       "note": "Payroll is off limits."
+      }
+     ],
+     "status": "suspended",
+     "updatedAt": "2026-12-12T00:00:00.000Z",
+     "userId": "user-ada",
+     "v": 1,
+     "statusAt": "2026-12-12T00:00:00.000Z",
+     "statusBy": "user-ada",
+     "statusReason": "On holiday."
+    }
+   }
+  },
+  {
+   "op": "grants.suspend",
+   "id": {
+    "$ref": "grant.id"
+   },
+   "options": {
+    "by": "user-ada"
+   },
+   "expect": {
+    "ok": {
+     "agentId": "agent-books",
+     "createdAt": "2026-12-11T09:00:00.000Z",
+     "createdBy": "user-ada",
+     "expiresAt": "2027-01-30T23:00:00.000Z",
+     "id": "gr_0001",
+     "limits": [
+      {
+       "action": [
+        "invoices.read"
+       ],
+       "max": 3,
+       "per": "day"
+      },
+      {
+       "action": [
+        "payments.create",
+        "invoices.pay"
+       ],
+       "max": 5000,
+       "per": "month",
+       "sum": "amount"
+      }
+     ],
+     "rules": [
+      {
+       "action": [
+        "invoices.read",
+        "transactions.categorise"
+       ],
+       "effect": "allow"
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "allow"
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "approve",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 500
+        }
+       ],
+       "note": "Payments above 500 need a person."
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "deny",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 10000
+        }
+       ]
+      },
+      {
+       "action": [
+        "invoices.pay"
+       ],
+       "effect": "allow",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "lte",
+         "value": 500
+        }
+       ]
+      },
+      {
+       "action": [
+        "invoices.pay"
+       ],
+       "effect": "approve",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 500
+        }
+       ]
+      },
+      {
+       "action": [
+        "payroll.*"
+       ],
+       "effect": "deny",
+       "note": "Payroll is off limits."
+      }
+     ],
+     "status": "suspended",
+     "statusAt": "2026-12-12T00:00:00.000Z",
+     "statusBy": "user-ada",
+     "statusReason": "On holiday.",
+     "updatedAt": "2026-12-12T00:00:00.000Z",
+     "userId": "user-ada",
+     "v": 1
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "invoices.read",
+    "input": {
+     "id": 3
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "invoices.read",
+     "code": "grant_suspended",
+     "message": "The grant of agent \"agent-books\" is suspended.",
+     "grantId": "gr_0001"
+    }
+   }
+  },
+  {
+   "op": "grants.resume",
+   "id": {
+    "$ref": "grant.id"
+   },
+   "options": {
+    "by": "user-ada"
+   },
+   "expect": {
+    "ok": {
+     "agentId": "agent-books",
+     "createdAt": "2026-12-11T09:00:00.000Z",
+     "createdBy": "user-ada",
+     "expiresAt": "2027-01-30T23:00:00.000Z",
+     "id": "gr_0001",
+     "limits": [
+      {
+       "action": [
+        "invoices.read"
+       ],
+       "max": 3,
+       "per": "day"
+      },
+      {
+       "action": [
+        "payments.create",
+        "invoices.pay"
+       ],
+       "max": 5000,
+       "per": "month",
+       "sum": "amount"
+      }
+     ],
+     "rules": [
+      {
+       "action": [
+        "invoices.read",
+        "transactions.categorise"
+       ],
+       "effect": "allow"
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "allow"
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "approve",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 500
+        }
+       ],
+       "note": "Payments above 500 need a person."
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "deny",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 10000
+        }
+       ]
+      },
+      {
+       "action": [
+        "invoices.pay"
+       ],
+       "effect": "allow",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "lte",
+         "value": 500
+        }
+       ]
+      },
+      {
+       "action": [
+        "invoices.pay"
+       ],
+       "effect": "approve",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 500
+        }
+       ]
+      },
+      {
+       "action": [
+        "payroll.*"
+       ],
+       "effect": "deny",
+       "note": "Payroll is off limits."
+      }
+     ],
+     "status": "active",
+     "updatedAt": "2026-12-12T00:00:00.000Z",
+     "userId": "user-ada",
+     "v": 1,
+     "statusAt": "2026-12-12T00:00:00.000Z",
+     "statusBy": "user-ada"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "invoices.read",
+    "input": {
+     "id": 3
+    }
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "invoices.read",
+     "principal": {
+      "agentId": "agent-books",
+      "userId": "user-ada"
+     },
+     "grantId": "gr_0001",
+     "rule": 1,
+     "entryId": "ev_0060"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "as": "third",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "amount": 700,
+     "to": "Initech"
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "pending",
+     "action": "payments.create",
+     "message": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person. Request ap_0062 is waiting for a decision until 2026-12-12T01:00:00.000Z.",
+     "approval": {
+      "v": 1,
+      "id": "ap_0062",
+      "grantId": "gr_0001",
+      "agentId": "agent-books",
+      "userId": "user-ada",
+      "action": "payments.create",
+      "input": {
+       "amount": 700,
+       "to": "Initech"
+      },
+      "inputDigest": "2ef38f4b949634fcdb8099f5dd2b2d8d061c20189abbd6f655db3506562e768a",
+      "summary": "Pay Initech",
+      "rule": 3,
+      "reason": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person.",
+      "status": "pending",
+      "requestedAt": "2026-12-12T00:00:00.000Z",
+      "expiresAt": "2026-12-12T01:00:00.000Z"
+     }
+    }
+   }
+  },
+  {
+   "op": "clock",
+   "forward": 3599.999,
+   "expect": {
+    "ok": "2026-12-12T00:59:59.999Z"
+   }
+  },
+  {
+   "op": "approvals.get",
+   "id": {
+    "$ref": "third.approval.id"
+   },
+   "expect": {
+    "ok": {
+     "action": "payments.create",
+     "agentId": "agent-books",
+     "expiresAt": "2026-12-12T01:00:00.000Z",
+     "grantId": "gr_0001",
+     "id": "ap_0062",
+     "input": {
+      "amount": 700,
+      "to": "Initech"
+     },
+     "inputDigest": "2ef38f4b949634fcdb8099f5dd2b2d8d061c20189abbd6f655db3506562e768a",
+     "reason": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person.",
+     "requestedAt": "2026-12-12T00:00:00.000Z",
+     "rule": 3,
+     "status": "pending",
+     "summary": "Pay Initech",
+     "userId": "user-ada",
+     "v": 1
+    }
+   }
+  },
+  {
+   "op": "clock",
+   "forward": 0.001,
+   "expect": {
+    "ok": "2026-12-12T01:00:00.000Z"
+   }
+  },
+  {
+   "op": "approvals.approve",
+   "id": {
+    "$ref": "third.approval.id"
+   },
+   "options": {
+    "by": "user-ada"
+   },
+   "expect": {
+    "error": {
+     "code": "wrong_state",
+     "message": "Request ap_0062 cannot be decided: it is already expired."
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "as": "fourth",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "amount": 700,
+     "to": "Initech"
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "pending",
+     "action": "payments.create",
+     "message": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person. Request ap_0065 is waiting for a decision until 2026-12-12T02:00:00.000Z.",
+     "approval": {
+      "v": 1,
+      "id": "ap_0065",
+      "grantId": "gr_0001",
+      "agentId": "agent-books",
+      "userId": "user-ada",
+      "action": "payments.create",
+      "input": {
+       "amount": 700,
+       "to": "Initech"
+      },
+      "inputDigest": "2ef38f4b949634fcdb8099f5dd2b2d8d061c20189abbd6f655db3506562e768a",
+      "summary": "Pay Initech",
+      "rule": 3,
+      "reason": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person.",
+      "status": "pending",
+      "requestedAt": "2026-12-12T01:00:00.000Z",
+      "expiresAt": "2026-12-12T02:00:00.000Z"
+     }
+    }
+   }
+  },
+  {
+   "op": "approvals.approve",
+   "id": {
+    "$ref": "fourth.approval.id"
+   },
+   "options": {
+    "by": "user-ada"
+   },
+   "expect": {
+    "ok": {
+     "action": "payments.create",
+     "agentId": "agent-books",
+     "expiresAt": "2026-12-12T02:00:00.000Z",
+     "grantId": "gr_0001",
+     "id": "ap_0065",
+     "input": {
+      "amount": 700,
+      "to": "Initech"
+     },
+     "inputDigest": "2ef38f4b949634fcdb8099f5dd2b2d8d061c20189abbd6f655db3506562e768a",
+     "reason": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person.",
+     "requestedAt": "2026-12-12T01:00:00.000Z",
+     "rule": 3,
+     "status": "approved",
+     "summary": "Pay Initech",
+     "userId": "user-ada",
+     "v": 1,
+     "decidedAt": "2026-12-12T01:00:00.000Z",
+     "decidedBy": "user-ada"
+    }
+   }
+  },
+  {
+   "op": "clock",
+   "forward": 3600,
+   "expect": {
+    "ok": "2026-12-12T02:00:00.000Z"
+   }
+  },
+  {
+   "op": "authorize",
+   "as": "fifth",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "amount": 700,
+     "to": "Initech"
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "pending",
+     "action": "payments.create",
+     "message": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person. Request ap_0069 is waiting for a decision until 2026-12-12T03:00:00.000Z.",
+     "approval": {
+      "v": 1,
+      "id": "ap_0069",
+      "grantId": "gr_0001",
+      "agentId": "agent-books",
+      "userId": "user-ada",
+      "action": "payments.create",
+      "input": {
+       "amount": 700,
+       "to": "Initech"
+      },
+      "inputDigest": "2ef38f4b949634fcdb8099f5dd2b2d8d061c20189abbd6f655db3506562e768a",
+      "summary": "Pay Initech",
+      "rule": 3,
+      "reason": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person.",
+      "status": "pending",
+      "requestedAt": "2026-12-12T02:00:00.000Z",
+      "expiresAt": "2026-12-12T03:00:00.000Z"
+     }
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "as": "sixth",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "amount": 701,
+     "to": "Initech"
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "pending",
+     "action": "payments.create",
+     "message": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person. Request ap_0071 is waiting for a decision until 2026-12-12T03:00:00.000Z.",
+     "approval": {
+      "v": 1,
+      "id": "ap_0071",
+      "grantId": "gr_0001",
+      "agentId": "agent-books",
+      "userId": "user-ada",
+      "action": "payments.create",
+      "input": {
+       "amount": 701,
+       "to": "Initech"
+      },
+      "inputDigest": "87bb50276f51080fa8ecd33a8e19e80cc151e740a33babcc8e6ab9697a0ebebf",
+      "summary": "Pay Initech",
+      "rule": 3,
+      "reason": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person.",
+      "status": "pending",
+      "requestedAt": "2026-12-12T02:00:00.000Z",
+      "expiresAt": "2026-12-12T03:00:00.000Z"
+     }
+    }
+   }
+  },
+  {
+   "op": "approvals.approve",
+   "id": {
+    "$ref": "sixth.approval.id"
+   },
+   "options": {
+    "by": "user-ada"
+   },
+   "expect": {
+    "ok": {
+     "action": "payments.create",
+     "agentId": "agent-books",
+     "expiresAt": "2026-12-12T03:00:00.000Z",
+     "grantId": "gr_0001",
+     "id": "ap_0071",
+     "input": {
+      "amount": 701,
+      "to": "Initech"
+     },
+     "inputDigest": "87bb50276f51080fa8ecd33a8e19e80cc151e740a33babcc8e6ab9697a0ebebf",
+     "reason": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person.",
+     "requestedAt": "2026-12-12T02:00:00.000Z",
+     "rule": 3,
+     "status": "approved",
+     "summary": "Pay Initech",
+     "userId": "user-ada",
+     "v": 1,
+     "decidedAt": "2026-12-12T02:00:00.000Z",
+     "decidedBy": "user-ada"
+    }
+   }
+  },
+  {
+   "op": "approvals.list",
+   "expect": {
+    "ok": [
+     {
+      "action": "payments.create",
+      "agentId": "agent-books",
+      "expiresAt": "2026-12-12T03:00:00.000Z",
+      "grantId": "gr_0001",
+      "id": "ap_0069",
+      "input": {
+       "amount": 700,
+       "to": "Initech"
+      },
+      "inputDigest": "2ef38f4b949634fcdb8099f5dd2b2d8d061c20189abbd6f655db3506562e768a",
+      "reason": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person.",
+      "requestedAt": "2026-12-12T02:00:00.000Z",
+      "rule": 3,
+      "status": "pending",
+      "summary": "Pay Initech",
+      "userId": "user-ada",
+      "v": 1
+     },
+     {
+      "action": "payments.create",
+      "agentId": "agent-books",
+      "decidedAt": "2026-12-12T02:00:00.000Z",
+      "decidedBy": "user-ada",
+      "expiresAt": "2026-12-12T03:00:00.000Z",
+      "grantId": "gr_0001",
+      "id": "ap_0071",
+      "input": {
+       "amount": 701,
+       "to": "Initech"
+      },
+      "inputDigest": "87bb50276f51080fa8ecd33a8e19e80cc151e740a33babcc8e6ab9697a0ebebf",
+      "reason": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person.",
+      "requestedAt": "2026-12-12T02:00:00.000Z",
+      "rule": 3,
+      "status": "approved",
+      "summary": "Pay Initech",
+      "userId": "user-ada",
+      "v": 1
+     }
+    ]
+   }
+  },
+  {
+   "op": "grants.create",
+   "as": "acme",
+   "input": {
+    "agentId": "agent-books",
+    "userId": "user-ada",
+    "tenantId": "acme",
+    "rules": [
+     {
+      "action": "*",
+      "effect": "allow"
+     },
+     {
+      "action": "payroll.*",
+      "effect": "deny"
+     }
+    ]
+   },
+   "options": {
+    "by": "admin@acme"
+   },
+   "expect": {
+    "ok": {
+     "v": 1,
+     "id": "gr_0075",
+     "agentId": "agent-books",
+     "userId": "user-ada",
+     "tenantId": "acme",
+     "rules": [
+      {
+       "action": [
+        "*"
+       ],
+       "effect": "allow"
+      },
+      {
+       "action": [
+        "payroll.*"
+       ],
+       "effect": "deny"
+      }
+     ],
+     "limits": [],
+     "status": "active",
+     "createdAt": "2026-12-12T02:00:00.000Z",
+     "createdBy": "admin@acme",
+     "updatedAt": "2026-12-12T02:00:00.000Z"
+    }
+   }
+  },
+  {
+   "op": "grants.create",
+   "as": "odd",
+   "input": {
+    "agentId": "https://agents.example/books",
+    "userId": "auth0|6501",
+    "tenantId": "a/b%c",
+    "rules": [
+     {
+      "action": "invoices.read",
+      "effect": "approve"
+     }
+    ],
+    "limits": [
+     {
+      "max": 1,
+      "per": "grant"
+     }
+    ]
+   },
+   "expect": {
+    "ok": {
+     "v": 1,
+     "id": "gr_0077",
+     "agentId": "https://agents.example/books",
+     "userId": "auth0|6501",
+     "tenantId": "a/b%c",
+     "rules": [
+      {
+       "action": [
+        "invoices.read"
+       ],
+       "effect": "approve"
+      }
+     ],
+     "limits": [
+      {
+       "action": [
+        "*"
+       ],
+       "max": 1,
+       "per": "grant"
+      }
+     ],
+     "status": "active",
+     "createdAt": "2026-12-12T02:00:00.000Z",
+     "createdBy": "auth0|6501",
+     "updatedAt": "2026-12-12T02:00:00.000Z"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada",
+     "tenantId": "acme"
+    },
+    "action": "payments.create",
+    "input": {
+     "amount": 99999
+    }
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "payments.create",
+     "principal": {
+      "agentId": "agent-books",
+      "userId": "user-ada",
+      "tenantId": "acme"
+     },
+     "grantId": "gr_0075",
+     "rule": 1,
+     "entryId": "ev_0079"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada",
+     "tenantId": "acme"
+    },
+    "action": "payroll.run"
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "payroll.run",
+     "code": "rule_denied",
+     "message": "Rule 2 of the grant refuses \"payroll.run\".",
+     "grantId": "gr_0075",
+     "rule": 2
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada",
+     "tenantId": "globex"
+    },
+    "action": "invoices.read"
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "invoices.read",
+     "code": "no_grant",
+     "message": "Agent \"agent-books\" has no grant to act for user \"user-ada\"."
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "as": "oddCall",
+   "request": {
+    "principal": {
+     "agentId": "https://agents.example/books",
+     "userId": "auth0|6501",
+     "tenantId": "a/b%c"
+    },
+    "action": "invoices.read",
+    "input": {
+     "id": 1
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "pending",
+     "action": "invoices.read",
+     "message": "Rule 1 of the grant asks for a person's approval of \"invoices.read\". Request ap_0083 is waiting for a decision until 2026-12-12T03:00:00.000Z.",
+     "approval": {
+      "v": 1,
+      "id": "ap_0083",
+      "grantId": "gr_0077",
+      "agentId": "https://agents.example/books",
+      "userId": "auth0|6501",
+      "tenantId": "a/b%c",
+      "action": "invoices.read",
+      "input": {
+       "id": 1
+      },
+      "inputDigest": "4d16da4cea8ce889c873ff90cfb704dadb52ab14c866d37f2e6307c56e2aabdc",
+      "rule": 1,
+      "reason": "Rule 1 of the grant asks for a person's approval of \"invoices.read\".",
+      "status": "pending",
+      "requestedAt": "2026-12-12T02:00:00.000Z",
+      "expiresAt": "2026-12-12T03:00:00.000Z"
+     }
+    }
+   }
+  },
+  {
+   "op": "approvals.approve",
+   "id": {
+    "$ref": "oddCall.approval.id"
+   },
+   "options": {
+    "by": "auth0|6501"
+   },
+   "expect": {
+    "ok": {
+     "action": "invoices.read",
+     "agentId": "https://agents.example/books",
+     "expiresAt": "2026-12-12T03:00:00.000Z",
+     "grantId": "gr_0077",
+     "id": "ap_0083",
+     "input": {
+      "id": 1
+     },
+     "inputDigest": "4d16da4cea8ce889c873ff90cfb704dadb52ab14c866d37f2e6307c56e2aabdc",
+     "reason": "Rule 1 of the grant asks for a person's approval of \"invoices.read\".",
+     "requestedAt": "2026-12-12T02:00:00.000Z",
+     "rule": 1,
+     "status": "approved",
+     "tenantId": "a/b%c",
+     "userId": "auth0|6501",
+     "v": 1,
+     "decidedAt": "2026-12-12T02:00:00.000Z",
+     "decidedBy": "auth0|6501"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "https://agents.example/books",
+     "userId": "auth0|6501",
+     "tenantId": "a/b%c"
+    },
+    "action": "invoices.read",
+    "input": {
+     "id": 1
+    }
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "invoices.read",
+     "principal": {
+      "agentId": "https://agents.example/books",
+      "userId": "auth0|6501",
+      "tenantId": "a/b%c"
+     },
+     "grantId": "gr_0077",
+     "rule": 1,
+     "approvalId": "ap_0083",
+     "entryId": "ev_0086"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "https://agents.example/books",
+     "userId": "auth0|6501",
+     "tenantId": "a/b%c"
+    },
+    "action": "invoices.read",
+    "input": {
+     "id": 2
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "invoices.read",
+     "code": "limit_exceeded",
+     "message": "Limit 1 of the grant is reached: at most 1 action over the life of the grant. Used so far: 1. This call needs 1.",
+     "grantId": "gr_0077",
+     "limit": 1
+    }
+   }
+  },
+  {
+   "op": "grants.list",
+   "expect": {
+    "ok": [
+     {
+      "agentId": "agent-books",
+      "createdAt": "2026-12-11T09:00:00.000Z",
+      "createdBy": "user-ada",
+      "expiresAt": "2027-01-30T23:00:00.000Z",
+      "id": "gr_0001",
+      "limits": [
+       {
+        "action": [
+         "invoices.read"
+        ],
+        "max": 3,
+        "per": "day"
+       },
+       {
+        "action": [
+         "payments.create",
+         "invoices.pay"
+        ],
+        "max": 5000,
+        "per": "month",
+        "sum": "amount"
+       }
+      ],
+      "rules": [
+       {
+        "action": [
+         "invoices.read",
+         "transactions.categorise"
+        ],
+        "effect": "allow"
+       },
+       {
+        "action": [
+         "payments.create"
+        ],
+        "effect": "allow"
+       },
+       {
+        "action": [
+         "payments.create"
+        ],
+        "effect": "approve",
+        "when": [
+         {
+          "arg": "amount",
+          "op": "gt",
+          "value": 500
+         }
+        ],
+        "note": "Payments above 500 need a person."
+       },
+       {
+        "action": [
+         "payments.create"
+        ],
+        "effect": "deny",
+        "when": [
+         {
+          "arg": "amount",
+          "op": "gt",
+          "value": 10000
+         }
+        ]
+       },
+       {
+        "action": [
+         "invoices.pay"
+        ],
+        "effect": "allow",
+        "when": [
+         {
+          "arg": "amount",
+          "op": "lte",
+          "value": 500
+         }
+        ]
+       },
+       {
+        "action": [
+         "invoices.pay"
+        ],
+        "effect": "approve",
+        "when": [
+         {
+          "arg": "amount",
+          "op": "gt",
+          "value": 500
+         }
+        ]
+       },
+       {
+        "action": [
+         "payroll.*"
+        ],
+        "effect": "deny",
+        "note": "Payroll is off limits."
+       }
+      ],
+      "status": "active",
+      "statusAt": "2026-12-12T00:00:00.000Z",
+      "statusBy": "user-ada",
+      "updatedAt": "2026-12-12T00:00:00.000Z",
+      "userId": "user-ada",
+      "v": 1
+     },
+     {
+      "agentId": "agent-books",
+      "createdAt": "2026-12-12T02:00:00.000Z",
+      "createdBy": "admin@acme",
+      "id": "gr_0075",
+      "limits": [],
+      "rules": [
+       {
+        "action": [
+         "*"
+        ],
+        "effect": "allow"
+       },
+       {
+        "action": [
+         "payroll.*"
+        ],
+        "effect": "deny"
+       }
+      ],
+      "status": "active",
+      "tenantId": "acme",
+      "updatedAt": "2026-12-12T02:00:00.000Z",
+      "userId": "user-ada",
+      "v": 1
+     },
+     {
+      "agentId": "https://agents.example/books",
+      "createdAt": "2026-12-12T02:00:00.000Z",
+      "createdBy": "auth0|6501",
+      "id": "gr_0077",
+      "limits": [
+       {
+        "action": [
+         "*"
+        ],
+        "max": 1,
+        "per": "grant"
+       }
+      ],
+      "rules": [
+       {
+        "action": [
+         "invoices.read"
+        ],
+        "effect": "approve"
+       }
+      ],
+      "status": "active",
+      "tenantId": "a/b%c",
+      "updatedAt": "2026-12-12T02:00:00.000Z",
+      "userId": "auth0|6501",
+      "v": 1
+     }
+    ]
+   }
+  },
+  {
+   "op": "grants.list",
+   "query": {
+    "tenantId": "acme"
+   },
+   "expect": {
+    "ok": [
+     {
+      "agentId": "agent-books",
+      "createdAt": "2026-12-12T02:00:00.000Z",
+      "createdBy": "admin@acme",
+      "id": "gr_0075",
+      "limits": [],
+      "rules": [
+       {
+        "action": [
+         "*"
+        ],
+        "effect": "allow"
+       },
+       {
+        "action": [
+         "payroll.*"
+        ],
+        "effect": "deny"
+       }
+      ],
+      "status": "active",
+      "tenantId": "acme",
+      "updatedAt": "2026-12-12T02:00:00.000Z",
+      "userId": "user-ada",
+      "v": 1
+     }
+    ]
+   }
+  },
+  {
+   "op": "grants.list",
+   "query": {
+    "agentId": "agent-books",
+    "status": "active"
+   },
+   "expect": {
+    "ok": [
+     {
+      "agentId": "agent-books",
+      "createdAt": "2026-12-11T09:00:00.000Z",
+      "createdBy": "user-ada",
+      "expiresAt": "2027-01-30T23:00:00.000Z",
+      "id": "gr_0001",
+      "limits": [
+       {
+        "action": [
+         "invoices.read"
+        ],
+        "max": 3,
+        "per": "day"
+       },
+       {
+        "action": [
+         "payments.create",
+         "invoices.pay"
+        ],
+        "max": 5000,
+        "per": "month",
+        "sum": "amount"
+       }
+      ],
+      "rules": [
+       {
+        "action": [
+         "invoices.read",
+         "transactions.categorise"
+        ],
+        "effect": "allow"
+       },
+       {
+        "action": [
+         "payments.create"
+        ],
+        "effect": "allow"
+       },
+       {
+        "action": [
+         "payments.create"
+        ],
+        "effect": "approve",
+        "when": [
+         {
+          "arg": "amount",
+          "op": "gt",
+          "value": 500
+         }
+        ],
+        "note": "Payments above 500 need a person."
+       },
+       {
+        "action": [
+         "payments.create"
+        ],
+        "effect": "deny",
+        "when": [
+         {
+          "arg": "amount",
+          "op": "gt",
+          "value": 10000
+         }
+        ]
+       },
+       {
+        "action": [
+         "invoices.pay"
+        ],
+        "effect": "allow",
+        "when": [
+         {
+          "arg": "amount",
+          "op": "lte",
+          "value": 500
+         }
+        ]
+       },
+       {
+        "action": [
+         "invoices.pay"
+        ],
+        "effect": "approve",
+        "when": [
+         {
+          "arg": "amount",
+          "op": "gt",
+          "value": 500
+         }
+        ]
+       },
+       {
+        "action": [
+         "payroll.*"
+        ],
+        "effect": "deny",
+        "note": "Payroll is off limits."
+       }
+      ],
+      "status": "active",
+      "statusAt": "2026-12-12T00:00:00.000Z",
+      "statusBy": "user-ada",
+      "updatedAt": "2026-12-12T00:00:00.000Z",
+      "userId": "user-ada",
+      "v": 1
+     },
+     {
+      "agentId": "agent-books",
+      "createdAt": "2026-12-12T02:00:00.000Z",
+      "createdBy": "admin@acme",
+      "id": "gr_0075",
+      "limits": [],
+      "rules": [
+       {
+        "action": [
+         "*"
+        ],
+        "effect": "allow"
+       },
+       {
+        "action": [
+         "payroll.*"
+        ],
+        "effect": "deny"
+       }
+      ],
+      "status": "active",
+      "tenantId": "acme",
+      "updatedAt": "2026-12-12T02:00:00.000Z",
+      "userId": "user-ada",
+      "v": 1
+     }
+    ]
+   }
+  },
+  {
+   "op": "approvals.list",
+   "query": {
+    "tenantId": "a/b%c"
+   },
+   "expect": {
+    "ok": [
+     {
+      "action": "invoices.read",
+      "agentId": "https://agents.example/books",
+      "decidedAt": "2026-12-12T02:00:00.000Z",
+      "decidedBy": "auth0|6501",
+      "expiresAt": "2026-12-12T03:00:00.000Z",
+      "grantId": "gr_0077",
+      "id": "ap_0083",
+      "input": {
+       "id": 1
+      },
+      "inputDigest": "4d16da4cea8ce889c873ff90cfb704dadb52ab14c866d37f2e6307c56e2aabdc",
+      "reason": "Rule 1 of the grant asks for a person's approval of \"invoices.read\".",
+      "requestedAt": "2026-12-12T02:00:00.000Z",
+      "rule": 1,
+      "status": "used",
+      "tenantId": "a/b%c",
+      "usedAt": "2026-12-12T02:00:00.000Z",
+      "userId": "auth0|6501",
+      "v": 1
+     }
+    ]
+   }
+  },
+  {
+   "op": "approvals.list",
+   "query": {
+    "grantId": {
+     "$ref": "grant.id"
+    },
+    "status": "approved"
+   },
+   "expect": {
+    "ok": [
+     {
+      "action": "payments.create",
+      "agentId": "agent-books",
+      "decidedAt": "2026-12-12T02:00:00.000Z",
+      "decidedBy": "user-ada",
+      "expiresAt": "2026-12-12T03:00:00.000Z",
+      "grantId": "gr_0001",
+      "id": "ap_0071",
+      "input": {
+       "amount": 701,
+       "to": "Initech"
+      },
+      "inputDigest": "87bb50276f51080fa8ecd33a8e19e80cc151e740a33babcc8e6ab9697a0ebebf",
+      "reason": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person.",
+      "requestedAt": "2026-12-12T02:00:00.000Z",
+      "rule": 3,
+      "status": "approved",
+      "summary": "Pay Initech",
+      "userId": "user-ada",
+      "v": 1
+     }
+    ]
+   }
+  },
+  {
+   "op": "record.checkpoint",
+   "as": "before",
+   "expect": {
+    "ok": {
+     "seq": 65,
+     "hash": "b344cf2d0bfbc8da2ba834f82a1476e9451ffb161dadd31c9347a4339840b772"
+    }
+   }
+  },
+  {
+   "op": "grants.revoke",
+   "id": {
+    "$ref": "grant.id"
+   },
+   "options": {
+    "by": "user-ada",
+    "reason": "No longer needed."
+   },
+   "expect": {
+    "ok": {
+     "agentId": "agent-books",
+     "createdAt": "2026-12-11T09:00:00.000Z",
+     "createdBy": "user-ada",
+     "expiresAt": "2027-01-30T23:00:00.000Z",
+     "id": "gr_0001",
+     "limits": [
+      {
+       "action": [
+        "invoices.read"
+       ],
+       "max": 3,
+       "per": "day"
+      },
+      {
+       "action": [
+        "payments.create",
+        "invoices.pay"
+       ],
+       "max": 5000,
+       "per": "month",
+       "sum": "amount"
+      }
+     ],
+     "rules": [
+      {
+       "action": [
+        "invoices.read",
+        "transactions.categorise"
+       ],
+       "effect": "allow"
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "allow"
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "approve",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 500
+        }
+       ],
+       "note": "Payments above 500 need a person."
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "deny",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 10000
+        }
+       ]
+      },
+      {
+       "action": [
+        "invoices.pay"
+       ],
+       "effect": "allow",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "lte",
+         "value": 500
+        }
+       ]
+      },
+      {
+       "action": [
+        "invoices.pay"
+       ],
+       "effect": "approve",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 500
+        }
+       ]
+      },
+      {
+       "action": [
+        "payroll.*"
+       ],
+       "effect": "deny",
+       "note": "Payroll is off limits."
+      }
+     ],
+     "status": "revoked",
+     "updatedAt": "2026-12-12T02:00:00.000Z",
+     "userId": "user-ada",
+     "v": 1,
+     "statusAt": "2026-12-12T02:00:00.000Z",
+     "statusBy": "user-ada",
+     "statusReason": "No longer needed."
+    }
+   }
+  },
+  {
+   "op": "grants.revoke",
+   "id": {
+    "$ref": "grant.id"
+   },
+   "options": {
+    "by": "user-ada"
+   },
+   "expect": {
+    "ok": {
+     "agentId": "agent-books",
+     "createdAt": "2026-12-11T09:00:00.000Z",
+     "createdBy": "user-ada",
+     "expiresAt": "2027-01-30T23:00:00.000Z",
+     "id": "gr_0001",
+     "limits": [
+      {
+       "action": [
+        "invoices.read"
+       ],
+       "max": 3,
+       "per": "day"
+      },
+      {
+       "action": [
+        "payments.create",
+        "invoices.pay"
+       ],
+       "max": 5000,
+       "per": "month",
+       "sum": "amount"
+      }
+     ],
+     "rules": [
+      {
+       "action": [
+        "invoices.read",
+        "transactions.categorise"
+       ],
+       "effect": "allow"
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "allow"
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "approve",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 500
+        }
+       ],
+       "note": "Payments above 500 need a person."
+      },
+      {
+       "action": [
+        "payments.create"
+       ],
+       "effect": "deny",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 10000
+        }
+       ]
+      },
+      {
+       "action": [
+        "invoices.pay"
+       ],
+       "effect": "allow",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "lte",
+         "value": 500
+        }
+       ]
+      },
+      {
+       "action": [
+        "invoices.pay"
+       ],
+       "effect": "approve",
+       "when": [
+        {
+         "arg": "amount",
+         "op": "gt",
+         "value": 500
+        }
+       ]
+      },
+      {
+       "action": [
+        "payroll.*"
+       ],
+       "effect": "deny",
+       "note": "Payroll is off limits."
+      }
+     ],
+     "status": "revoked",
+     "statusAt": "2026-12-12T02:00:00.000Z",
+     "statusBy": "user-ada",
+     "statusReason": "No longer needed.",
+     "updatedAt": "2026-12-12T02:00:00.000Z",
+     "userId": "user-ada",
+     "v": 1
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "invoices.read",
+    "input": {
+     "id": 4
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "invoices.read",
+     "code": "grant_revoked",
+     "message": "The grant of agent \"agent-books\" was revoked.",
+     "grantId": "gr_0001"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "payments.create",
+    "input": {
+     "amount": 701,
+     "to": "Initech"
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "payments.create",
+     "code": "grant_revoked",
+     "message": "The grant of agent \"agent-books\" was revoked.",
+     "grantId": "gr_0001"
+    }
+   }
+  },
+  {
+   "op": "approvals.get",
+   "id": {
+    "$ref": "sixth.approval.id"
+   },
+   "expect": {
+    "ok": {
+     "action": "payments.create",
+     "agentId": "agent-books",
+     "decidedAt": "2026-12-12T02:00:00.000Z",
+     "decidedBy": "user-ada",
+     "expiresAt": "2026-12-12T03:00:00.000Z",
+     "grantId": "gr_0001",
+     "id": "ap_0071",
+     "input": {
+      "amount": 701,
+      "to": "Initech"
+     },
+     "inputDigest": "87bb50276f51080fa8ecd33a8e19e80cc151e740a33babcc8e6ab9697a0ebebf",
+     "reason": "Rule 3 of the grant asks for a person's approval of \"payments.create\". Note on the rule: Payments above 500 need a person.",
+     "requestedAt": "2026-12-12T02:00:00.000Z",
+     "rule": 3,
+     "status": "cancelled",
+     "summary": "Pay Initech",
+     "userId": "user-ada",
+     "v": 1
+    }
+   }
+  },
+  {
+   "op": "approvals.approve",
+   "id": {
+    "$ref": "fifth.approval.id"
+   },
+   "options": {
+    "by": "user-ada"
+   },
+   "expect": {
+    "error": {
+     "code": "wrong_state",
+     "message": "Request ap_0069 cannot be decided: it is already cancelled."
+    }
+   }
+  },
+  {
+   "op": "grants.resume",
+   "id": {
+    "$ref": "grant.id"
+   },
+   "options": {
+    "by": "user-ada"
+   },
+   "expect": {
+    "error": {
+     "code": "wrong_state",
+     "message": "Grant gr_0001 is revoked. That cannot be undone; create a new grant instead."
+    }
+   }
+  },
+  {
+   "op": "grants.update",
+   "id": {
+    "$ref": "grant.id"
+   },
+   "patch": {
+    "label": "Back again"
+   },
+   "options": {
+    "by": "user-ada"
+   },
+   "expect": {
+    "error": {
+     "code": "wrong_state",
+     "message": "Grant gr_0001 is revoked and cannot be changed. Create a new grant instead."
+    }
+   }
+  },
+  {
+   "op": "grants.create",
+   "as": "again",
+   "input": {
+    "agentId": "agent-books",
+    "userId": "user-ada",
+    "rules": [
+     {
+      "action": "invoices.read",
+      "effect": "allow"
+     }
+    ],
+    "limits": [
+     {
+      "max": 2,
+      "per": "grant"
+     }
+    ],
+    "expiresAt": "2026-12-13T00:00:00Z"
+   },
+   "expect": {
+    "ok": {
+     "v": 1,
+     "id": "gr_0094",
+     "agentId": "agent-books",
+     "userId": "user-ada",
+     "rules": [
+      {
+       "action": [
+        "invoices.read"
+       ],
+       "effect": "allow"
+      }
+     ],
+     "limits": [
+      {
+       "action": [
+        "*"
+       ],
+       "max": 2,
+       "per": "grant"
+      }
+     ],
+     "status": "active",
+     "expiresAt": "2026-12-13T00:00:00.000Z",
+     "createdAt": "2026-12-12T02:00:00.000Z",
+     "createdBy": "user-ada",
+     "updatedAt": "2026-12-12T02:00:00.000Z"
+    }
+   }
+  },
+  {
+   "op": "grants.get",
+   "id": {
+    "$ref": "grant.id"
+   },
+   "expect": {
+    "ok": null
+   }
+  },
+  {
+   "op": "grants.usage",
+   "id": {
+    "$ref": "again.id"
+   },
+   "expect": {
+    "ok": [
+     {
+      "limit": 1,
+      "description": "at most 2 actions over the life of the grant",
+      "window": "all",
+      "used": 0,
+      "max": 2,
+      "remaining": 2
+     }
+    ]
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "invoices.read",
+    "input": {
+     "id": 5
+    }
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "invoices.read",
+     "principal": {
+      "agentId": "agent-books",
+      "userId": "user-ada"
+     },
+     "grantId": "gr_0094",
+     "rule": 1,
+     "entryId": "ev_0096"
+    }
+   }
+  },
+  {
+   "op": "clock",
+   "set": "2026-12-12T23:59:59.999Z",
+   "expect": {
+    "ok": "2026-12-12T23:59:59.999Z"
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "invoices.read",
+    "input": {
+     "id": 6
+    }
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "invoices.read",
+     "principal": {
+      "agentId": "agent-books",
+      "userId": "user-ada"
+     },
+     "grantId": "gr_0094",
+     "rule": 1,
+     "entryId": "ev_0098"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "invoices.read",
+    "input": {
+     "id": 7
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "invoices.read",
+     "code": "limit_exceeded",
+     "message": "Limit 1 of the grant is reached: at most 2 actions over the life of the grant. Used so far: 2. This call needs 1.",
+     "grantId": "gr_0094",
+     "limit": 1
+    }
+   }
+  },
+  {
+   "op": "clock",
+   "set": "2026-12-13T00:00:00.000Z",
+   "expect": {
+    "ok": "2026-12-13T00:00:00.000Z"
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada"
+    },
+    "action": "invoices.read",
+    "input": {
+     "id": 8
+    }
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "invoices.read",
+     "code": "grant_expired",
+     "message": "The grant of agent \"agent-books\" expired on 2026-12-13T00:00:00.000Z.",
+     "grantId": "gr_0094"
+    }
+   }
+  },
+  {
+   "op": "grants.create",
+   "as": "third-grant",
+   "input": {
+    "agentId": "agent-books",
+    "userId": "user-ada",
+    "rules": [
+     {
+      "action": "invoices.read",
+      "effect": "allow"
+     }
+    ]
+   },
+   "expect": {
+    "ok": {
+     "v": 1,
+     "id": "gr_0102",
+     "agentId": "agent-books",
+     "userId": "user-ada",
+     "rules": [
+      {
+       "action": [
+        "invoices.read"
+       ],
+       "effect": "allow"
+      }
+     ],
+     "limits": [],
+     "status": "active",
+     "createdAt": "2026-12-13T00:00:00.000Z",
+     "createdBy": "user-ada",
+     "updatedAt": "2026-12-13T00:00:00.000Z"
+    }
+   }
+  },
+  {
+   "op": "grants.revokeAgent",
+   "agentId": "agent-books",
+   "options": {
+    "by": "security@books.example",
+    "reason": "The agent was compromised."
+   },
+   "expect": {
+    "ok": [
+     {
+      "agentId": "agent-books",
+      "createdAt": "2026-12-12T02:00:00.000Z",
+      "createdBy": "admin@acme",
+      "id": "gr_0075",
+      "limits": [],
+      "rules": [
+       {
+        "action": [
+         "*"
+        ],
+        "effect": "allow"
+       },
+       {
+        "action": [
+         "payroll.*"
+        ],
+        "effect": "deny"
+       }
+      ],
+      "status": "revoked",
+      "tenantId": "acme",
+      "updatedAt": "2026-12-13T00:00:00.000Z",
+      "userId": "user-ada",
+      "v": 1,
+      "statusAt": "2026-12-13T00:00:00.000Z",
+      "statusBy": "security@books.example",
+      "statusReason": "The agent was compromised."
+     },
+     {
+      "agentId": "agent-books",
+      "createdAt": "2026-12-13T00:00:00.000Z",
+      "createdBy": "user-ada",
+      "id": "gr_0102",
+      "limits": [],
+      "rules": [
+       {
+        "action": [
+         "invoices.read"
+        ],
+        "effect": "allow"
+       }
+      ],
+      "status": "revoked",
+      "updatedAt": "2026-12-13T00:00:00.000Z",
+      "userId": "user-ada",
+      "v": 1,
+      "statusAt": "2026-12-13T00:00:00.000Z",
+      "statusBy": "security@books.example",
+      "statusReason": "The agent was compromised."
+     }
+    ]
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-books",
+     "userId": "user-ada",
+     "tenantId": "acme"
+    },
+    "action": "invoices.read"
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "invoices.read",
+     "code": "grant_revoked",
+     "message": "The grant of agent \"agent-books\" was revoked.",
+     "grantId": "gr_0075"
+    }
+   }
+  },
+  {
+   "op": "grants.list",
+   "query": {
+    "status": "active"
+   },
+   "expect": {
+    "ok": [
+     {
+      "agentId": "https://agents.example/books",
+      "createdAt": "2026-12-12T02:00:00.000Z",
+      "createdBy": "auth0|6501",
+      "id": "gr_0077",
+      "limits": [
+       {
+        "action": [
+         "*"
+        ],
+        "max": 1,
+        "per": "grant"
+       }
+      ],
+      "rules": [
+       {
+        "action": [
+         "invoices.read"
+        ],
+        "effect": "approve"
+       }
+      ],
+      "status": "active",
+      "tenantId": "a/b%c",
+      "updatedAt": "2026-12-12T02:00:00.000Z",
+      "userId": "auth0|6501",
+      "v": 1
+     }
+    ]
+   }
+  },
+  {
+   "op": "clock",
+   "forward": 7201,
+   "expect": {
+    "ok": "2026-12-13T02:00:01.000Z"
+   }
+  },
+  {
+   "op": "approvals.list",
+   "expect": {
+    "ok": []
+   }
+  },
+  {
+   "op": "record.verify",
+   "expect": {
+    "ok": {
+     "ok": true,
+     "chain": "",
+     "checked": 79,
+     "firstSeq": 1,
+     "problems": [],
+     "head": {
+      "seq": 79,
+      "hash": "fa38ad7024195b7b5b9f20e0dd7ae0e633f3beadf338a22d0a5c98bb0a781550"
+     }
+    }
+   }
+  },
+  {
+   "op": "record.verify",
+   "query": {
+    "expect": {
+     "$ref": "before"
+    }
+   },
+   "expect": {
+    "ok": {
+     "ok": true,
+     "chain": "",
+     "checked": 79,
+     "firstSeq": 1,
+     "problems": [],
+     "head": {
+      "seq": 79,
+      "hash": "fa38ad7024195b7b5b9f20e0dd7ae0e633f3beadf338a22d0a5c98bb0a781550"
+     }
+    }
+   }
+  },
+  {
+   "op": "record.verify",
+   "query": {
+    "tenantId": "acme"
+   },
+   "expect": {
+    "ok": {
+     "ok": true,
+     "chain": "acme",
+     "checked": 6,
+     "firstSeq": 1,
+     "problems": [],
+     "head": {
+      "seq": 6,
+      "hash": "2c665e8a7119785dbbf7f28b38b7224c243ac73fc0896479cffe70c07b0d17e5"
+     }
+    }
+   }
+  },
+  {
+   "op": "record.verify",
+   "query": {
+    "tenantId": "a/b%c"
+   },
+   "expect": {
+    "ok": {
+     "ok": true,
+     "chain": "a/b%c",
+     "checked": 6,
+     "firstSeq": 1,
+     "problems": [],
+     "head": {
+      "seq": 6,
+      "hash": "8f432310f3ec5dd30f7c4065f0fef56f273faf3c7ce77e1320390664b1ef9494"
+     }
+    }
+   }
+  },
+  {
+   "op": "record.verify",
+   "query": {
+    "tenantId": "globex"
+   },
+   "expect": {
+    "ok": {
+     "ok": true,
+     "chain": "globex",
+     "checked": 1,
+     "firstSeq": 1,
+     "problems": [],
+     "head": {
+      "seq": 1,
+      "hash": "07049ae454ebb1e39603c4a6672d96f9ecca1e3015640c245c80231760466a00"
+     }
+    }
+   }
+  },
+  {
+   "op": "record.verify",
+   "query": {
+    "tenantId": "nobody"
+   },
+   "expect": {
+    "ok": {
+     "ok": true,
+     "chain": "nobody",
+     "checked": 0,
+     "firstSeq": 0,
+     "problems": []
+    }
+   }
+  },
+  {
+   "op": "record.read",
+   "query": {
+    "types": [
+     "grant.revoked",
+     "approval.cancelled"
+    ],
+    "grantId": {
+     "$ref": "grant.id"
+    }
+   },
+   "expect": {
+    "ok": [
+     {
+      "agent": "agent-books",
+      "alg": "sha256",
+      "by": "user-ada",
+      "chain": "",
+      "grant": "gr_0001",
+      "hash": "69d624b633108b40b80e9a71d111d4002ce43276315615faaf00711f83edba87",
+      "id": "ev_0089",
+      "note": "No longer needed.",
+      "prev": "b344cf2d0bfbc8da2ba834f82a1476e9451ffb161dadd31c9347a4339840b772",
+      "seq": 66,
+      "time": "2026-12-12T02:00:00.000Z",
+      "type": "grant.revoked",
+      "user": "user-ada",
+      "v": 1
+     },
+     {
+      "action": "payments.create",
+      "agent": "agent-books",
+      "alg": "sha256",
+      "approval": "ap_0069",
+      "by": "user-ada",
+      "chain": "",
+      "grant": "gr_0001",
+      "hash": "2336790030a455188230e2b69f937b1d06d81412a17f0b49d5947785894de875",
+      "id": "ev_0090",
+      "inputDigest": "2ef38f4b949634fcdb8099f5dd2b2d8d061c20189abbd6f655db3506562e768a",
+      "note": "The grant was revoked.",
+      "prev": "69d624b633108b40b80e9a71d111d4002ce43276315615faaf00711f83edba87",
+      "seq": 67,
+      "time": "2026-12-12T02:00:00.000Z",
+      "type": "approval.cancelled",
+      "user": "user-ada",
+      "v": 1
+     },
+     {
+      "action": "payments.create",
+      "agent": "agent-books",
+      "alg": "sha256",
+      "approval": "ap_0071",
+      "by": "user-ada",
+      "chain": "",
+      "grant": "gr_0001",
+      "hash": "b0aebea9778f045dcffff06d253f79c9600efad39c7efc5c5092295c4984a950",
+      "id": "ev_0091",
+      "inputDigest": "87bb50276f51080fa8ecd33a8e19e80cc151e740a33babcc8e6ab9697a0ebebf",
+      "note": "The grant was revoked.",
+      "prev": "2336790030a455188230e2b69f937b1d06d81412a17f0b49d5947785894de875",
+      "seq": 68,
+      "time": "2026-12-12T02:00:00.000Z",
+      "type": "approval.cancelled",
+      "user": "user-ada",
+      "v": 1
+     }
+    ]
+   }
+  },
+  {
+   "op": "record.read",
+   "query": {
+    "agentId": "agent-other"
+   },
+   "expect": {
+    "ok": [
+     {
+      "action": "invoices.read",
+      "agent": "agent-other",
+      "alg": "sha256",
+      "chain": "",
+      "hash": "4c73828ce6915ac53a04e481f4c21d12bca1201c8c0ad693a6b9365e51216847",
+      "id": "ev_0029",
+      "input": {},
+      "inputDigest": "8f1b9571c77434e7bffa5939ae51f88fad5f71d6589f736db1d7404ba14d49cd",
+      "prev": "e01df361e4e2082f816002ddb88809ca6832dc0a0107f5150428226a1b1aec03",
+      "reason": {
+       "code": "no_grant",
+       "message": "Agent \"agent-other\" has no grant to act for user \"user-ada\"."
+      },
+      "seq": 25,
+      "time": "2026-12-11T09:00:00.000Z",
+      "type": "action.denied",
+      "user": "user-ada",
+      "v": 1
+     }
+    ]
+   }
+  },
+  {
+   "op": "record.read",
+   "query": {
+    "fromSeq": 3,
+    "limit": 2
+   },
+   "expect": {
+    "ok": [
+     {
+      "action": "invoices.read",
+      "agent": "agent-books",
+      "alg": "sha256",
+      "chain": "",
+      "grant": "gr_0001",
+      "hash": "c21ec5b50087d9122f480cfab387c2cafdff275995eb2483b59b71e1fce98223",
+      "id": "ev_0004",
+      "inputDigest": "4d16da4cea8ce889c873ff90cfb704dadb52ab14c866d37f2e6307c56e2aabdc",
+      "prev": "6a34f17d4e30a4c9141517b463cf537999addb3f246949db540a3ddf0cac3d57",
+      "ref": "ev_0003",
+      "seq": 3,
+      "time": "2026-12-11T09:00:00.000Z",
+      "type": "action.completed",
+      "user": "user-ada",
+      "v": 1
+     },
+     {
+      "action": "invoices.read",
+      "agent": "agent-books",
+      "alg": "sha256",
+      "chain": "",
+      "grant": "gr_0001",
+      "hash": "50fcff553c26725043dbb031d309acd216477bcd2c742b3372f6ce75420bb430",
+      "id": "ev_0005",
+      "input": {},
+      "inputDigest": "8f1b9571c77434e7bffa5939ae51f88fad5f71d6589f736db1d7404ba14d49cd",
+      "prev": "c21ec5b50087d9122f480cfab387c2cafdff275995eb2483b59b71e1fce98223",
+      "rule": 1,
+      "seq": 4,
+      "time": "2026-12-11T09:00:00.000Z",
+      "type": "action.allowed",
+      "user": "user-ada",
+      "v": 1
+     }
+    ]
+   }
+  },
+  {
+   "op": "record.read",
+   "query": {
+    "since": "2026-12-13T00:00:00Z",
+    "until": "2026-12-13T00:00:00.001Z"
+   },
+   "expect": {
+    "ok": [
+     {
+      "action": "invoices.read",
+      "agent": "agent-books",
+      "alg": "sha256",
+      "chain": "",
+      "grant": "gr_0094",
+      "hash": "a7290d0a913b16c43c08a0833066ae46ebcec22433b0a78785e3fb8d3b5d5f1c",
+      "id": "ev_0101",
+      "input": {
+       "id": 8
+      },
+      "inputDigest": "942ba44a35b6635650026e6af84e3c7433661246135ef473d6ef1a99455d8d83",
+      "prev": "395f2eecf191fce8d616e5810b4f1f2c4b8198fddebc606b3f172d6038ea5941",
+      "reason": {
+       "code": "grant_expired",
+       "message": "The grant of agent \"agent-books\" expired on 2026-12-13T00:00:00.000Z."
+      },
+      "seq": 77,
+      "time": "2026-12-13T00:00:00.000Z",
+      "type": "action.denied",
+      "user": "user-ada",
+      "v": 1
+     },
+     {
+      "agent": "agent-books",
+      "alg": "sha256",
+      "by": "user-ada",
+      "chain": "",
+      "detail": {
+       "limits": [],
+       "rules": [
+        {
+         "action": [
+          "invoices.read"
+         ],
+         "effect": "allow"
+        }
+       ]
+      },
+      "grant": "gr_0102",
+      "hash": "f19d0b4721ddd65945ebb828b7a83ffa026813a94a9c9643ac16be0af33d0966",
+      "id": "ev_0103",
+      "prev": "a7290d0a913b16c43c08a0833066ae46ebcec22433b0a78785e3fb8d3b5d5f1c",
+      "seq": 78,
+      "time": "2026-12-13T00:00:00.000Z",
+      "type": "grant.created",
+      "user": "user-ada",
+      "v": 1
+     },
+     {
+      "agent": "agent-books",
+      "alg": "sha256",
+      "by": "security@books.example",
+      "chain": "",
+      "grant": "gr_0102",
+      "hash": "fa38ad7024195b7b5b9f20e0dd7ae0e633f3beadf338a22d0a5c98bb0a781550",
+      "id": "ev_0105",
+      "note": "The agent was compromised.",
+      "prev": "f19d0b4721ddd65945ebb828b7a83ffa026813a94a9c9643ac16be0af33d0966",
+      "seq": 79,
+      "time": "2026-12-13T00:00:00.000Z",
+      "type": "grant.revoked",
+      "user": "user-ada",
+      "v": 1
+     }
+    ]
+   }
+  }
+ ],
+ "records": {
+  "": [
+   "{\"agent\":\"agent-books\",\"alg\":\"sha256\",\"by\":\"user-ada\",\"chain\":\"\",\"detail\":{\"expiresAt\":\"2027-01-30T23:00:00.000Z\",\"label\":\"Bookkeeping assistant\",\"limits\":[{\"action\":[\"invoices.read\"],\"max\":3,\"per\":\"day\"},{\"action\":[\"payments.create\",\"invoices.pay\"],\"max\":2500,\"note\":\"Monthly budget.\",\"per\":\"month\",\"sum\":\"amount\"}],\"rules\":[{\"action\":[\"invoices.read\",\"transactions.categorise\"],\"effect\":\"allow\"},{\"action\":[\"payments.create\"],\"effect\":\"allow\"},{\"action\":[\"payments.create\"],\"effect\":\"approve\",\"note\":\"Payments above 500 need a person.\",\"when\":[{\"arg\":\"amount\",\"op\":\"gt\",\"value\":500}]},{\"action\":[\"payments.create\"],\"effect\":\"deny\",\"when\":[{\"arg\":\"amount\",\"op\":\"gt\",\"value\":10000}]},{\"action\":[\"invoices.pay\"],\"effect\":\"allow\",\"when\":[{\"arg\":\"amount\",\"op\":\"lte\",\"value\":500}]},{\"action\":[\"invoices.pay\"],\"effect\":\"approve\",\"when\":[{\"arg\":\"amount\",\"op\":\"gt\",\"value\":500}]},{\"action\":[\"payroll.*\"],\"effect\":\"deny\",\"note\":\"Payroll is off limits.\"}]},\"grant\":\"gr_0001\",\"hash\":\"64a1a34b24f84961746b0fe22a6b31e74e6393bed3857ea2f5a62bbd2ac54876\",\"id\":\"ev_0002\",\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"seq\":1,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"grant.created\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"6a34f17d4e30a4c9141517b463cf537999addb3f246949db540a3ddf0cac3d57\",\"id\":\"ev_0003\",\"input\":{\"id\":1},\"inputDigest\":\"4d16da4cea8ce889c873ff90cfb704dadb52ab14c866d37f2e6307c56e2aabdc\",\"prev\":\"64a1a34b24f84961746b0fe22a6b31e74e6393bed3857ea2f5a62bbd2ac54876\",\"rule\":1,\"seq\":2,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.allowed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"c21ec5b50087d9122f480cfab387c2cafdff275995eb2483b59b71e1fce98223\",\"id\":\"ev_0004\",\"inputDigest\":\"4d16da4cea8ce889c873ff90cfb704dadb52ab14c866d37f2e6307c56e2aabdc\",\"prev\":\"6a34f17d4e30a4c9141517b463cf537999addb3f246949db540a3ddf0cac3d57\",\"ref\":\"ev_0003\",\"seq\":3,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.completed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"50fcff553c26725043dbb031d309acd216477bcd2c742b3372f6ce75420bb430\",\"id\":\"ev_0005\",\"input\":{},\"inputDigest\":\"8f1b9571c77434e7bffa5939ae51f88fad5f71d6589f736db1d7404ba14d49cd\",\"prev\":\"c21ec5b50087d9122f480cfab387c2cafdff275995eb2483b59b71e1fce98223\",\"rule\":1,\"seq\":4,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.allowed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"8e05d707483507c8f035daf5728d7bc9f803e7fc9410711297144e124fa3901f\",\"id\":\"ev_0006\",\"inputDigest\":\"8f1b9571c77434e7bffa5939ae51f88fad5f71d6589f736db1d7404ba14d49cd\",\"prev\":\"50fcff553c26725043dbb031d309acd216477bcd2c742b3372f6ce75420bb430\",\"ref\":\"ev_0005\",\"seq\":5,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.completed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"a18221ae49ee9864ed7f0c838c385ec08494e16fefa29f4610510da4d26d0a9e\",\"id\":\"ev_0007\",\"input\":\"the open ones\",\"inputDigest\":\"2fb94e855c4d78cd48a3cda1498f16e3739f1c096e68361b08852b31779563e5\",\"prev\":\"8e05d707483507c8f035daf5728d7bc9f803e7fc9410711297144e124fa3901f\",\"rule\":1,\"seq\":6,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.allowed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"f1ebc66a87ad96e0afc23bd0acac06ae20f619a8146e2294f181527f4736197b\",\"id\":\"ev_0008\",\"inputDigest\":\"2fb94e855c4d78cd48a3cda1498f16e3739f1c096e68361b08852b31779563e5\",\"prev\":\"a18221ae49ee9864ed7f0c838c385ec08494e16fefa29f4610510da4d26d0a9e\",\"ref\":\"ev_0007\",\"seq\":7,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.completed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"14ef68665ceadb3b796178269c21b89a3572f973254f33b8e0884bf19d003312\",\"id\":\"ev_0009\",\"input\":{\"id\":2},\"inputDigest\":\"26dedf047b1ca5c77818d4fe7247e2dd5fecb10cd78c6d4f4b8fd3998606003a\",\"prev\":\"f1ebc66a87ad96e0afc23bd0acac06ae20f619a8146e2294f181527f4736197b\",\"reason\":{\"code\":\"limit_exceeded\",\"limit\":1,\"message\":\"Limit 1 of the grant is reached: at most 3 actions matching \\\"invoices.read\\\" per day (UTC). Used so far: 3. This call needs 1.\"},\"seq\":8,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"3166881d209fb2b673cf3559b3eb8a8a98eef19cb9ddd6053aaa3b9dd100ca7c\",\"id\":\"ev_0010\",\"input\":{\"amount\":120.5,\"iban\":\"[redacted]\",\"to\":\"Acme Ltd\"},\"inputDigest\":\"8d64132d42831767de58aa209392f9a797042c42867988f98fc3dd7cbe76bbcd\",\"prev\":\"14ef68665ceadb3b796178269c21b89a3572f973254f33b8e0884bf19d003312\",\"rule\":2,\"seq\":9,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.allowed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"0b3baec3875a3db010f1c6919ee7bef5c33dd4641a9d96d0a689a9171956f2fb\",\"id\":\"ev_0011\",\"inputDigest\":\"8d64132d42831767de58aa209392f9a797042c42867988f98fc3dd7cbe76bbcd\",\"prev\":\"3166881d209fb2b673cf3559b3eb8a8a98eef19cb9ddd6053aaa3b9dd100ca7c\",\"ref\":\"ev_0010\",\"seq\":10,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.completed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"approval\":\"ap_0012\",\"chain\":\"\",\"detail\":{\"expiresAt\":\"2026-12-11T10:00:00.000Z\",\"summary\":\"Pay Acme Ltd\"},\"grant\":\"gr_0001\",\"hash\":\"7fe196c8603363742177efddc23fda316a06c22853addf66ac5f9aaf71b87100\",\"id\":\"ev_0013\",\"input\":{\"amount\":900,\"to\":\"Acme Ltd\"},\"inputDigest\":\"1f60821d8b852548b16b7e35ef33dd56a708af12bc40d4d00c2b75174c0181ee\",\"prev\":\"0b3baec3875a3db010f1c6919ee7bef5c33dd4641a9d96d0a689a9171956f2fb\",\"reason\":{\"code\":\"approval_required\",\"message\":\"Rule 3 of the grant asks for a person's approval of \\\"payments.create\\\". Note on the rule: Payments above 500 need a person.\",\"rule\":3},\"seq\":11,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"approval.requested\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"approval\":\"ap_0012\",\"by\":\"user-ada\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"3840c094c95251d8379016cba0202ae514bedfb8efaf531ba55c6827ab4d284c\",\"id\":\"ev_0014\",\"inputDigest\":\"1f60821d8b852548b16b7e35ef33dd56a708af12bc40d4d00c2b75174c0181ee\",\"note\":\"Checked against the invoice.\",\"prev\":\"7fe196c8603363742177efddc23fda316a06c22853addf66ac5f9aaf71b87100\",\"seq\":12,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"approval.approved\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"approval\":\"ap_0015\",\"chain\":\"\",\"detail\":{\"expiresAt\":\"2026-12-11T10:00:00.000Z\",\"summary\":\"Pay Mallory\"},\"grant\":\"gr_0001\",\"hash\":\"dbe73588d9c10af5882562050bb97bed3bb985a2a27c6a0fa8e6443b8982ec32\",\"id\":\"ev_0016\",\"input\":{\"amount\":900,\"to\":\"Mallory\"},\"inputDigest\":\"bfa89f537955e854b6250b1574ac7e90ab5bd031a85f46e246afb17988bc5cc8\",\"prev\":\"3840c094c95251d8379016cba0202ae514bedfb8efaf531ba55c6827ab4d284c\",\"reason\":{\"code\":\"approval_required\",\"message\":\"Rule 3 of the grant asks for a person's approval of \\\"payments.create\\\". Note on the rule: Payments above 500 need a person.\",\"rule\":3},\"seq\":13,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"approval.requested\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"approval\":\"ap_0012\",\"approvedBy\":\"user-ada\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"31e1f957f570a8f32c1dd6435798ade62935b102d1bff8a25b6b3e0458e5fe33\",\"id\":\"ev_0017\",\"input\":{\"amount\":900,\"to\":\"Acme Ltd\"},\"inputDigest\":\"1f60821d8b852548b16b7e35ef33dd56a708af12bc40d4d00c2b75174c0181ee\",\"prev\":\"dbe73588d9c10af5882562050bb97bed3bb985a2a27c6a0fa8e6443b8982ec32\",\"rule\":3,\"seq\":14,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.allowed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"error\":\"The bank refused the payment.\",\"grant\":\"gr_0001\",\"hash\":\"986d31da9309e7a2ab9d2cfb93c908561ebd2ab1773d78a9b073b6933720319d\",\"id\":\"ev_0018\",\"inputDigest\":\"1f60821d8b852548b16b7e35ef33dd56a708af12bc40d4d00c2b75174c0181ee\",\"prev\":\"31e1f957f570a8f32c1dd6435798ade62935b102d1bff8a25b6b3e0458e5fe33\",\"ref\":\"ev_0017\",\"seq\":15,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.failed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"approval\":\"ap_0019\",\"chain\":\"\",\"detail\":{\"expiresAt\":\"2026-12-11T10:00:00.000Z\",\"summary\":\"Pay Acme Ltd\"},\"grant\":\"gr_0001\",\"hash\":\"78a492ec6d858d419c02e30612ae9e1825b9f4aa3f7ae77d8b10671943389a68\",\"id\":\"ev_0020\",\"input\":{\"amount\":900,\"to\":\"Acme Ltd\"},\"inputDigest\":\"1f60821d8b852548b16b7e35ef33dd56a708af12bc40d4d00c2b75174c0181ee\",\"prev\":\"986d31da9309e7a2ab9d2cfb93c908561ebd2ab1773d78a9b073b6933720319d\",\"reason\":{\"code\":\"approval_required\",\"message\":\"Rule 3 of the grant asks for a person's approval of \\\"payments.create\\\". Note on the rule: Payments above 500 need a person.\",\"rule\":3},\"seq\":16,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"approval.requested\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"approval\":\"ap_0019\",\"by\":\"user-ada\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"580877a4c16a02cb99706b6c6b55249e2f634977c2da8a7c56783436dec27fa9\",\"id\":\"ev_0021\",\"inputDigest\":\"1f60821d8b852548b16b7e35ef33dd56a708af12bc40d4d00c2b75174c0181ee\",\"note\":\"Already paid.\",\"prev\":\"78a492ec6d858d419c02e30612ae9e1825b9f4aa3f7ae77d8b10671943389a68\",\"seq\":17,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"approval.rejected\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"0e10c92dba7422a06adea2fb8c0303260934aaea337bc8b3b696c858fb2a033e\",\"id\":\"ev_0022\",\"input\":{\"amount\":900,\"to\":\"Acme Ltd\"},\"inputDigest\":\"1f60821d8b852548b16b7e35ef33dd56a708af12bc40d4d00c2b75174c0181ee\",\"prev\":\"580877a4c16a02cb99706b6c6b55249e2f634977c2da8a7c56783436dec27fa9\",\"reason\":{\"code\":\"approval_rejected\",\"message\":\"user-ada rejected this call (request ap_0019). Note: Already paid.\",\"rule\":3},\"seq\":18,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"d22a77e624f019617b59ddd8baf87dde8080544128de83e14baee8c75d34358c\",\"id\":\"ev_0023\",\"input\":{\"amount\":20000,\"to\":\"Acme Ltd\"},\"inputDigest\":\"6b6d9626deea301070507414745c1ad42ad1a266d00a6188b38141215e01f319\",\"prev\":\"0e10c92dba7422a06adea2fb8c0303260934aaea337bc8b3b696c858fb2a033e\",\"reason\":{\"code\":\"rule_denied\",\"message\":\"Rule 4 of the grant refuses \\\"payments.create\\\".\",\"rule\":4},\"seq\":19,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"5795516c399ef4d7ef52dd764668e7f4195e93ab5b38b29014ee62d2a6d0d415\",\"id\":\"ev_0024\",\"input\":{\"amount\":\"a lot\",\"to\":\"Acme Ltd\"},\"inputDigest\":\"f424b9ef6ca2ca3e1d44719fa7ed79c8b070ef00910b09f2f738846a1b6eae80\",\"prev\":\"d22a77e624f019617b59ddd8baf87dde8080544128de83e14baee8c75d34358c\",\"reason\":{\"code\":\"rule_denied\",\"message\":\"Rule 4 of the grant refuses \\\"payments.create\\\". The rule could not be checked because \\\"amount\\\" is missing or of the wrong kind, so it was applied.\",\"rule\":4},\"seq\":20,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"93275eeb01d6bd37b04fa08c02fb03dd6602f54d4f40145e93d205f2b4ae37d4\",\"id\":\"ev_0025\",\"input\":{\"to\":\"Acme Ltd\"},\"inputDigest\":\"b1149001368e1bb30c872822d7f8db7e63fa5e43f96ca5fe48bb1343d0f21ea5\",\"prev\":\"5795516c399ef4d7ef52dd764668e7f4195e93ab5b38b29014ee62d2a6d0d415\",\"reason\":{\"code\":\"rule_denied\",\"message\":\"Rule 4 of the grant refuses \\\"payments.create\\\". The rule could not be checked because \\\"amount\\\" is missing or of the wrong kind, so it was applied.\",\"rule\":4},\"seq\":21,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"00b3839a1a9d035d87693921e2fd40a58634db2f6222ecfaeb5514c57b99ecdd\",\"id\":\"ev_0026\",\"input\":{\"amount\":-50,\"to\":\"Acme Ltd\"},\"inputDigest\":\"df809fd4931ec0caa9d78015cc2af407fd0c72faf3af4f7bd66bb97f70789fcb\",\"prev\":\"93275eeb01d6bd37b04fa08c02fb03dd6602f54d4f40145e93d205f2b4ae37d4\",\"reason\":{\"code\":\"invalid_input\",\"limit\":2,\"message\":\"Limit 2 of the grant adds up \\\"amount\\\", which must be a number that is zero or more. It is missing or not such a number, so the call was refused.\"},\"seq\":22,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payroll.run\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"7f664846cc549c92644fed67c7b7822b3bb560f67169a2436442a8a46c9e2546\",\"id\":\"ev_0027\",\"input\":{\"month\":\"2026-12\"},\"inputDigest\":\"b85006f12621d2a346d277b097f6cb681dc391be1949571332aa14d54b48f10a\",\"prev\":\"00b3839a1a9d035d87693921e2fd40a58634db2f6222ecfaeb5514c57b99ecdd\",\"reason\":{\"code\":\"rule_denied\",\"message\":\"Rule 7 of the grant refuses \\\"payroll.run\\\". Note on the rule: Payroll is off limits.\",\"rule\":7},\"seq\":23,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.delete\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"e01df361e4e2082f816002ddb88809ca6832dc0a0107f5150428226a1b1aec03\",\"id\":\"ev_0028\",\"input\":{\"id\":1},\"inputDigest\":\"79ff965f7e18f300f2b01e87dc5266ae044b0209854848e4e895155dccf39adb\",\"prev\":\"7f664846cc549c92644fed67c7b7822b3bb560f67169a2436442a8a46c9e2546\",\"reason\":{\"code\":\"not_allowed\",\"message\":\"No rule of the grant allows \\\"invoices.delete\\\".\"},\"seq\":24,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-other\",\"alg\":\"sha256\",\"chain\":\"\",\"hash\":\"4c73828ce6915ac53a04e481f4c21d12bca1201c8c0ad693a6b9365e51216847\",\"id\":\"ev_0029\",\"input\":{},\"inputDigest\":\"8f1b9571c77434e7bffa5939ae51f88fad5f71d6589f736db1d7404ba14d49cd\",\"prev\":\"e01df361e4e2082f816002ddb88809ca6832dc0a0107f5150428226a1b1aec03\",\"reason\":{\"code\":\"no_grant\",\"message\":\"Agent \\\"agent-other\\\" has no grant to act for user \\\"user-ada\\\".\"},\"seq\":25,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.pay\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"args\":{\"amount\":300,\"supplier\":\"acme\"},\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"0cd1f9a4942c94f94167bcfd4bdf0ed87aa1f2e70dfdd20a7a9c2bc1b755b112\",\"id\":\"ev_0030\",\"input\":{\"invoiceId\":\"inv-1\"},\"inputDigest\":\"933df3ded827f2e5944552ae0e26b5fbc46fb177527250c55a34a7afcf37df80\",\"prev\":\"4c73828ce6915ac53a04e481f4c21d12bca1201c8c0ad693a6b9365e51216847\",\"rule\":5,\"seq\":26,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.allowed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.pay\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"db33c6461f3b4e5292b0319a6c3e45e1e8c1a56b0ce931e00e8243ea2a283e9d\",\"id\":\"ev_0031\",\"inputDigest\":\"933df3ded827f2e5944552ae0e26b5fbc46fb177527250c55a34a7afcf37df80\",\"prev\":\"0cd1f9a4942c94f94167bcfd4bdf0ed87aa1f2e70dfdd20a7a9c2bc1b755b112\",\"ref\":\"ev_0030\",\"seq\":27,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.released\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.pay\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"args\":{\"amount\":300,\"supplier\":\"acme\"},\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"ed0dff93969aceee383f3a98029d36f6246d4b314926a526b4b978b321ffdefc\",\"id\":\"ev_0032\",\"input\":{\"amount\":1,\"invoiceId\":\"inv-1\"},\"inputDigest\":\"4abdbf0d18c1a73913d770172dca91d491f3479f2b58f3e6b7b7fb1dcfa5c249\",\"prev\":\"db33c6461f3b4e5292b0319a6c3e45e1e8c1a56b0ce931e00e8243ea2a283e9d\",\"rule\":5,\"seq\":28,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.allowed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.pay\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"c5913b24b63c274b7376f625bb5f9006ce5030da0604210148b467a9c855b215\",\"id\":\"ev_0033\",\"inputDigest\":\"4abdbf0d18c1a73913d770172dca91d491f3479f2b58f3e6b7b7fb1dcfa5c249\",\"prev\":\"ed0dff93969aceee383f3a98029d36f6246d4b314926a526b4b978b321ffdefc\",\"ref\":\"ev_0032\",\"seq\":29,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.completed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.pay\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"approval\":\"ap_0034\",\"args\":{\"amount\":700.5,\"supplier\":\"globex\"},\"chain\":\"\",\"detail\":{\"expiresAt\":\"2026-12-11T10:00:00.000Z\",\"summary\":\"Pay invoice inv-2\"},\"grant\":\"gr_0001\",\"hash\":\"cd33689817370d892574a18dbf80e3beb020c36c093e48fde82dfc459b11d007\",\"id\":\"ev_0035\",\"input\":{\"invoiceId\":\"inv-2\"},\"inputDigest\":\"1d3432d0aeb9c75b9f39407d79719d7ef2bbc7e21d6da76adf3f9500a4074630\",\"prev\":\"c5913b24b63c274b7376f625bb5f9006ce5030da0604210148b467a9c855b215\",\"reason\":{\"code\":\"approval_required\",\"message\":\"Rule 6 of the grant asks for a person's approval of \\\"invoices.pay\\\".\",\"rule\":6},\"seq\":30,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"approval.requested\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.pay\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"args\":{},\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"4c3d61c67273019a07b98c6df7bf91eb53baf85e1195d80a76572de039776a79\",\"id\":\"ev_0036\",\"input\":{\"invoiceId\":\"inv-404\"},\"inputDigest\":\"df19802ebd292bf870ed944a6d9d649d0a610d857bd04cf3ec5611d096e8a557\",\"prev\":\"cd33689817370d892574a18dbf80e3beb020c36c093e48fde82dfc459b11d007\",\"reason\":{\"code\":\"invalid_input\",\"limit\":2,\"message\":\"Limit 2 of the grant adds up \\\"amount\\\", which must be a number that is zero or more. It is missing or not such a number, so the call was refused.\"},\"seq\":31,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"d631ec701bf257bf978d44ce1e8a449cfe8f6c4c65b915ae0a8bb2e5f33d4b7d\",\"id\":\"ev_0037\",\"input\":{\"amount\":500,\"to\":\"Acme Ltd\"},\"inputDigest\":\"9b6effa6682163c9206da5ecb23fe33eb58a8f127dbe7c12d829639898299d58\",\"prev\":\"4c3d61c67273019a07b98c6df7bf91eb53baf85e1195d80a76572de039776a79\",\"rule\":2,\"seq\":32,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.allowed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"862d306d2aed6643d9af19c60b89ea7aebc1a80efde2d6c8de5783544a33af61\",\"id\":\"ev_0038\",\"inputDigest\":\"9b6effa6682163c9206da5ecb23fe33eb58a8f127dbe7c12d829639898299d58\",\"prev\":\"d631ec701bf257bf978d44ce1e8a449cfe8f6c4c65b915ae0a8bb2e5f33d4b7d\",\"ref\":\"ev_0037\",\"seq\":33,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.completed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"9b2c413a34964cd60a18cd3414392469abbe9d209b6b53ffa2f8722a54933d46\",\"id\":\"ev_0039\",\"input\":{\"amount\":500,\"to\":\"Acme Ltd\"},\"inputDigest\":\"9b6effa6682163c9206da5ecb23fe33eb58a8f127dbe7c12d829639898299d58\",\"prev\":\"862d306d2aed6643d9af19c60b89ea7aebc1a80efde2d6c8de5783544a33af61\",\"rule\":2,\"seq\":34,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.allowed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"1c17db30138e9893f1b54ec85ea981034a5df9fd9cec584d87c10295e19d13bc\",\"id\":\"ev_0040\",\"inputDigest\":\"9b6effa6682163c9206da5ecb23fe33eb58a8f127dbe7c12d829639898299d58\",\"prev\":\"9b2c413a34964cd60a18cd3414392469abbe9d209b6b53ffa2f8722a54933d46\",\"ref\":\"ev_0039\",\"seq\":35,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.completed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"d0c3edc120cc6f7581b669e369f9f35963fd0a529324bc59b8cbb7fefb358dcb\",\"id\":\"ev_0041\",\"input\":{\"amount\":179.500001,\"to\":\"Acme Ltd\"},\"inputDigest\":\"333cf195624626a3a59c2c7ac75a624cec4edfc4e6e674422eabf16642bed6fe\",\"prev\":\"1c17db30138e9893f1b54ec85ea981034a5df9fd9cec584d87c10295e19d13bc\",\"reason\":{\"code\":\"limit_exceeded\",\"limit\":2,\"message\":\"Limit 2 of the grant is reached: a total \\\"amount\\\" of at most 2500 per month (UTC) for actions matching \\\"payments.create\\\", \\\"invoices.pay\\\". Used so far: 2320.5. This call needs 179.500001.\"},\"seq\":36,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"eef7f33e5ed7a83895bd141b27db15f6d966ba6cdad15f382f3f4536a22776a1\",\"id\":\"ev_0042\",\"input\":{\"amount\":179.5,\"to\":\"Acme Ltd\"},\"inputDigest\":\"0cca2500582d87d58c53fa97e904b08f59ed9d74d35e3031cb49ec6915f42bb5\",\"prev\":\"d0c3edc120cc6f7581b669e369f9f35963fd0a529324bc59b8cbb7fefb358dcb\",\"rule\":2,\"seq\":37,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.allowed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"0bd2d3767b2fb63b86294eca9d43ace23d9003428b32a17ae68590c991b9c8bb\",\"id\":\"ev_0043\",\"inputDigest\":\"0cca2500582d87d58c53fa97e904b08f59ed9d74d35e3031cb49ec6915f42bb5\",\"prev\":\"eef7f33e5ed7a83895bd141b27db15f6d966ba6cdad15f382f3f4536a22776a1\",\"ref\":\"ev_0042\",\"seq\":38,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.completed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"d5395584642cfdca75726f3943a3b89b16ce9cd8aaea59d713bcf9db042701cf\",\"id\":\"ev_0044\",\"input\":{\"amount\":0,\"to\":\"Acme Ltd\"},\"inputDigest\":\"f70645f67f513eb9bcd83444401577caca610308cd14af79c158c6633fdcc758\",\"prev\":\"0bd2d3767b2fb63b86294eca9d43ace23d9003428b32a17ae68590c991b9c8bb\",\"rule\":2,\"seq\":39,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.allowed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"7d9b6b630b53959cf52404527c9d21bd5a52674eb70f6b690732005741572a7a\",\"id\":\"ev_0045\",\"inputDigest\":\"f70645f67f513eb9bcd83444401577caca610308cd14af79c158c6633fdcc758\",\"prev\":\"d5395584642cfdca75726f3943a3b89b16ce9cd8aaea59d713bcf9db042701cf\",\"ref\":\"ev_0044\",\"seq\":40,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.completed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"6eb13adc180d8750cb70e77801d8d05456850008c06f5bf0f0e2e7d88f8d5cee\",\"id\":\"ev_0046\",\"input\":{\"amount\":0.000001,\"to\":\"Acme Ltd\"},\"inputDigest\":\"26653b327b1100272e51425a35181d444323d056725cffc48a112c60fbbd6b47\",\"prev\":\"7d9b6b630b53959cf52404527c9d21bd5a52674eb70f6b690732005741572a7a\",\"reason\":{\"code\":\"limit_exceeded\",\"limit\":2,\"message\":\"Limit 2 of the grant is reached: a total \\\"amount\\\" of at most 2500 per month (UTC) for actions matching \\\"payments.create\\\", \\\"invoices.pay\\\". Used so far: 2500. This call needs 0.000001.\"},\"seq\":41,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"b18e9f5fdaf50371620dbd156906a28eb33069d9c61ebe85bb3cd897581d0543\",\"id\":\"ev_0047\",\"input\":{\"amount\":600,\"to\":\"Acme Ltd\"},\"inputDigest\":\"b10c67a6212eff498f4ba1a92c44fcca28a798a9c196e14790c952a1871a56d0\",\"prev\":\"6eb13adc180d8750cb70e77801d8d05456850008c06f5bf0f0e2e7d88f8d5cee\",\"reason\":{\"code\":\"limit_exceeded\",\"limit\":2,\"message\":\"Limit 2 of the grant is reached: a total \\\"amount\\\" of at most 2500 per month (UTC) for actions matching \\\"payments.create\\\", \\\"invoices.pay\\\". Used so far: 2500. This call needs 600.\"},\"seq\":42,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.pay\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"approval\":\"ap_0034\",\"by\":\"user-ada\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"5b07c8a0db62c569c6e9d283fd3ee52e37cd8d772abee573227f2d28ff25ffcb\",\"id\":\"ev_0048\",\"inputDigest\":\"1d3432d0aeb9c75b9f39407d79719d7ef2bbc7e21d6da76adf3f9500a4074630\",\"prev\":\"b18e9f5fdaf50371620dbd156906a28eb33069d9c61ebe85bb3cd897581d0543\",\"seq\":43,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"approval.approved\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.pay\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"args\":{\"amount\":700.5,\"supplier\":\"globex\"},\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"ff50b1c13a86d16a940ee0ff6c05ab81a974bf81a822997f65588370ab311e7f\",\"id\":\"ev_0049\",\"input\":{\"invoiceId\":\"inv-2\"},\"inputDigest\":\"1d3432d0aeb9c75b9f39407d79719d7ef2bbc7e21d6da76adf3f9500a4074630\",\"prev\":\"5b07c8a0db62c569c6e9d283fd3ee52e37cd8d772abee573227f2d28ff25ffcb\",\"reason\":{\"code\":\"limit_exceeded\",\"limit\":2,\"message\":\"Limit 2 of the grant is reached: a total \\\"amount\\\" of at most 2500 per month (UTC) for actions matching \\\"payments.create\\\", \\\"invoices.pay\\\". Used so far: 2500. This call needs 700.5.\"},\"seq\":44,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"agent\":\"agent-books\",\"alg\":\"sha256\",\"by\":\"user-ada\",\"chain\":\"\",\"detail\":{\"expiresAt\":\"2027-01-30T23:00:00.000Z\",\"limits\":[{\"action\":[\"invoices.read\"],\"max\":3,\"per\":\"day\"},{\"action\":[\"payments.create\",\"invoices.pay\"],\"max\":5000,\"per\":\"month\",\"sum\":\"amount\"}],\"rules\":[{\"action\":[\"invoices.read\",\"transactions.categorise\"],\"effect\":\"allow\"},{\"action\":[\"payments.create\"],\"effect\":\"allow\"},{\"action\":[\"payments.create\"],\"effect\":\"approve\",\"note\":\"Payments above 500 need a person.\",\"when\":[{\"arg\":\"amount\",\"op\":\"gt\",\"value\":500}]},{\"action\":[\"payments.create\"],\"effect\":\"deny\",\"when\":[{\"arg\":\"amount\",\"op\":\"gt\",\"value\":10000}]},{\"action\":[\"invoices.pay\"],\"effect\":\"allow\",\"when\":[{\"arg\":\"amount\",\"op\":\"lte\",\"value\":500}]},{\"action\":[\"invoices.pay\"],\"effect\":\"approve\",\"when\":[{\"arg\":\"amount\",\"op\":\"gt\",\"value\":500}]},{\"action\":[\"payroll.*\"],\"effect\":\"deny\",\"note\":\"Payroll is off limits.\"}]},\"grant\":\"gr_0001\",\"hash\":\"4e3d33ae8f50adba1eab6934e9db477e2cde3666d07c62b007923590824a123a\",\"id\":\"ev_0050\",\"prev\":\"ff50b1c13a86d16a940ee0ff6c05ab81a974bf81a822997f65588370ab311e7f\",\"seq\":45,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"grant.updated\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.pay\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"approval\":\"ap_0034\",\"approvedBy\":\"user-ada\",\"args\":{\"amount\":700.5,\"supplier\":\"globex\"},\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"aba6a09f47eacf8667d7508b68f81c26d7c9ff98fcf8015d77d2fadc8db79fac\",\"id\":\"ev_0051\",\"input\":{\"invoiceId\":\"inv-2\"},\"inputDigest\":\"1d3432d0aeb9c75b9f39407d79719d7ef2bbc7e21d6da76adf3f9500a4074630\",\"prev\":\"4e3d33ae8f50adba1eab6934e9db477e2cde3666d07c62b007923590824a123a\",\"rule\":6,\"seq\":46,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.allowed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.pay\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"c9c53ead43b43c169c2dda10a89e2464666c0a6aa0d5910c7303e3a4e42b1591\",\"id\":\"ev_0052\",\"inputDigest\":\"1d3432d0aeb9c75b9f39407d79719d7ef2bbc7e21d6da76adf3f9500a4074630\",\"prev\":\"aba6a09f47eacf8667d7508b68f81c26d7c9ff98fcf8015d77d2fadc8db79fac\",\"ref\":\"ev_0051\",\"seq\":47,\"time\":\"2026-12-11T09:00:00.000Z\",\"type\":\"action.completed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"6a389e345461033044d1c89bfe5f679f7f9c44e160de799be1c10bc4566e0ac0\",\"id\":\"ev_0053\",\"input\":{\"a\":{\"\":null,\"B\":true,\"b\":false,\"\u20ac\":\"\u00e9\ud83d\ude00\"},\"text\":\"tab\\there \\\"quoted\\\" \\\\ \u2028\",\"z\":[1,1.5,1e+21,1e-7,0.30000000000000004,0,100]},\"inputDigest\":\"877593cccd4f999069a359edbb6d86366c3efaa0d956a223104b79ede7eded57\",\"prev\":\"c9c53ead43b43c169c2dda10a89e2464666c0a6aa0d5910c7303e3a4e42b1591\",\"rule\":1,\"seq\":48,\"time\":\"2026-12-12T00:00:00.000Z\",\"type\":\"action.allowed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"3459bf943c041776bf0cfbb3b550690798fb361798ae1187a50819a79e67c5a2\",\"id\":\"ev_0054\",\"inputDigest\":\"877593cccd4f999069a359edbb6d86366c3efaa0d956a223104b79ede7eded57\",\"prev\":\"6a389e345461033044d1c89bfe5f679f7f9c44e160de799be1c10bc4566e0ac0\",\"ref\":\"ev_0053\",\"seq\":49,\"time\":\"2026-12-12T00:00:00.000Z\",\"type\":\"action.completed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"ad9b2df938fbfccc0f28e1a85ea4e4d5569f8ca10167f378d86f9db41a96266f\",\"id\":\"ev_0055\",\"input\":{\"_omitted\":\"too large to keep\",\"bytes\":317},\"inputDigest\":\"23f48d47718bb24357e06bd6f2db9bfbc63ecf0d08dd30f41cf5cb40dd57eb44\",\"prev\":\"3459bf943c041776bf0cfbb3b550690798fb361798ae1187a50819a79e67c5a2\",\"rule\":1,\"seq\":50,\"time\":\"2026-12-12T00:00:00.000Z\",\"type\":\"action.allowed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"7804206c33c94b29b07560535c807de5d24d9868a01eb5b69e92cc924329ae51\",\"id\":\"ev_0056\",\"inputDigest\":\"23f48d47718bb24357e06bd6f2db9bfbc63ecf0d08dd30f41cf5cb40dd57eb44\",\"prev\":\"ad9b2df938fbfccc0f28e1a85ea4e4d5569f8ca10167f378d86f9db41a96266f\",\"ref\":\"ev_0055\",\"seq\":51,\"time\":\"2026-12-12T00:00:00.000Z\",\"type\":\"action.completed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"agent\":\"agent-books\",\"alg\":\"sha256\",\"by\":\"user-ada\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"704730e049b9803c912cb0ad68b3c7de35a65ffb1b7fa0b60794d639f0fab94b\",\"id\":\"ev_0057\",\"note\":\"On holiday.\",\"prev\":\"7804206c33c94b29b07560535c807de5d24d9868a01eb5b69e92cc924329ae51\",\"seq\":52,\"time\":\"2026-12-12T00:00:00.000Z\",\"type\":\"grant.suspended\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"688b9e4e052b4cfebdd44e4bf15244f906852a0178470090ebf2b466f418219e\",\"id\":\"ev_0058\",\"input\":{\"id\":3},\"inputDigest\":\"dfc0ff624e030bf66705aaf5ca0e82d17db59b924c5e5d42732ae815b6a72841\",\"prev\":\"704730e049b9803c912cb0ad68b3c7de35a65ffb1b7fa0b60794d639f0fab94b\",\"reason\":{\"code\":\"grant_suspended\",\"message\":\"The grant of agent \\\"agent-books\\\" is suspended.\"},\"seq\":53,\"time\":\"2026-12-12T00:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"agent\":\"agent-books\",\"alg\":\"sha256\",\"by\":\"user-ada\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"0d51a645a26ec19478c31e8281bc725387dcd2f8e118fbd98ca1e99af45c7af1\",\"id\":\"ev_0059\",\"prev\":\"688b9e4e052b4cfebdd44e4bf15244f906852a0178470090ebf2b466f418219e\",\"seq\":54,\"time\":\"2026-12-12T00:00:00.000Z\",\"type\":\"grant.resumed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"8d65c5177344f030dd5bc0310c7a47d6fa006057bfa651d4a66ce5468113b5bd\",\"id\":\"ev_0060\",\"input\":{\"id\":3},\"inputDigest\":\"dfc0ff624e030bf66705aaf5ca0e82d17db59b924c5e5d42732ae815b6a72841\",\"prev\":\"0d51a645a26ec19478c31e8281bc725387dcd2f8e118fbd98ca1e99af45c7af1\",\"rule\":1,\"seq\":55,\"time\":\"2026-12-12T00:00:00.000Z\",\"type\":\"action.allowed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"d0594b0c1e5f71817893ee418a2bb25418ff70bbad986bbe341c8f79e3a61f4c\",\"id\":\"ev_0061\",\"inputDigest\":\"dfc0ff624e030bf66705aaf5ca0e82d17db59b924c5e5d42732ae815b6a72841\",\"prev\":\"8d65c5177344f030dd5bc0310c7a47d6fa006057bfa651d4a66ce5468113b5bd\",\"ref\":\"ev_0060\",\"seq\":56,\"time\":\"2026-12-12T00:00:00.000Z\",\"type\":\"action.completed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"approval\":\"ap_0062\",\"chain\":\"\",\"detail\":{\"expiresAt\":\"2026-12-12T01:00:00.000Z\",\"summary\":\"Pay Initech\"},\"grant\":\"gr_0001\",\"hash\":\"b5cac8b64474e290bd56c7f92e99d92e073f3b886e985f1496016cfd7a1f35bc\",\"id\":\"ev_0063\",\"input\":{\"amount\":700,\"to\":\"Initech\"},\"inputDigest\":\"2ef38f4b949634fcdb8099f5dd2b2d8d061c20189abbd6f655db3506562e768a\",\"prev\":\"d0594b0c1e5f71817893ee418a2bb25418ff70bbad986bbe341c8f79e3a61f4c\",\"reason\":{\"code\":\"approval_required\",\"message\":\"Rule 3 of the grant asks for a person's approval of \\\"payments.create\\\". Note on the rule: Payments above 500 need a person.\",\"rule\":3},\"seq\":57,\"time\":\"2026-12-12T00:00:00.000Z\",\"type\":\"approval.requested\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"approval\":\"ap_0062\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"43caaddd88a28566266d4f62798ef0f545c82068e19301afc2477b27d0dfd113\",\"id\":\"ev_0064\",\"inputDigest\":\"2ef38f4b949634fcdb8099f5dd2b2d8d061c20189abbd6f655db3506562e768a\",\"prev\":\"b5cac8b64474e290bd56c7f92e99d92e073f3b886e985f1496016cfd7a1f35bc\",\"seq\":58,\"time\":\"2026-12-12T01:00:00.000Z\",\"type\":\"approval.expired\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"approval\":\"ap_0065\",\"chain\":\"\",\"detail\":{\"expiresAt\":\"2026-12-12T02:00:00.000Z\",\"summary\":\"Pay Initech\"},\"grant\":\"gr_0001\",\"hash\":\"7089c022c33cf4fa773c84d976718cb6c44b47afd1eb6cab90c6ac42ba6d741c\",\"id\":\"ev_0066\",\"input\":{\"amount\":700,\"to\":\"Initech\"},\"inputDigest\":\"2ef38f4b949634fcdb8099f5dd2b2d8d061c20189abbd6f655db3506562e768a\",\"prev\":\"43caaddd88a28566266d4f62798ef0f545c82068e19301afc2477b27d0dfd113\",\"reason\":{\"code\":\"approval_required\",\"message\":\"Rule 3 of the grant asks for a person's approval of \\\"payments.create\\\". Note on the rule: Payments above 500 need a person.\",\"rule\":3},\"seq\":59,\"time\":\"2026-12-12T01:00:00.000Z\",\"type\":\"approval.requested\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"approval\":\"ap_0065\",\"by\":\"user-ada\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"4e9f4596a4ee9936b12bf3477cb3c52f607b2969b5a4cdf1e9cc2d6f5770f559\",\"id\":\"ev_0067\",\"inputDigest\":\"2ef38f4b949634fcdb8099f5dd2b2d8d061c20189abbd6f655db3506562e768a\",\"prev\":\"7089c022c33cf4fa773c84d976718cb6c44b47afd1eb6cab90c6ac42ba6d741c\",\"seq\":60,\"time\":\"2026-12-12T01:00:00.000Z\",\"type\":\"approval.approved\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"approval\":\"ap_0065\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"cd74c24d9fbd53853ad33d443982bf0358dd4e1c8cc9db59da1cea20cdb77668\",\"id\":\"ev_0068\",\"inputDigest\":\"2ef38f4b949634fcdb8099f5dd2b2d8d061c20189abbd6f655db3506562e768a\",\"prev\":\"4e9f4596a4ee9936b12bf3477cb3c52f607b2969b5a4cdf1e9cc2d6f5770f559\",\"seq\":61,\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"approval.expired\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"approval\":\"ap_0069\",\"chain\":\"\",\"detail\":{\"expiresAt\":\"2026-12-12T03:00:00.000Z\",\"summary\":\"Pay Initech\"},\"grant\":\"gr_0001\",\"hash\":\"69e22dfba1ce038d6662f9ab3090486b44803a43b445f7d104812ee87a3f0a92\",\"id\":\"ev_0070\",\"input\":{\"amount\":700,\"to\":\"Initech\"},\"inputDigest\":\"2ef38f4b949634fcdb8099f5dd2b2d8d061c20189abbd6f655db3506562e768a\",\"prev\":\"cd74c24d9fbd53853ad33d443982bf0358dd4e1c8cc9db59da1cea20cdb77668\",\"reason\":{\"code\":\"approval_required\",\"message\":\"Rule 3 of the grant asks for a person's approval of \\\"payments.create\\\". Note on the rule: Payments above 500 need a person.\",\"rule\":3},\"seq\":62,\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"approval.requested\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"approval\":\"ap_0071\",\"chain\":\"\",\"detail\":{\"expiresAt\":\"2026-12-12T03:00:00.000Z\",\"summary\":\"Pay Initech\"},\"grant\":\"gr_0001\",\"hash\":\"e72a3bb19a10340d9a51f51cce3dce843c84344c1dd24b84df4896d78f4e139a\",\"id\":\"ev_0072\",\"input\":{\"amount\":701,\"to\":\"Initech\"},\"inputDigest\":\"87bb50276f51080fa8ecd33a8e19e80cc151e740a33babcc8e6ab9697a0ebebf\",\"prev\":\"69e22dfba1ce038d6662f9ab3090486b44803a43b445f7d104812ee87a3f0a92\",\"reason\":{\"code\":\"approval_required\",\"message\":\"Rule 3 of the grant asks for a person's approval of \\\"payments.create\\\". Note on the rule: Payments above 500 need a person.\",\"rule\":3},\"seq\":63,\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"approval.requested\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"approval\":\"ap_0071\",\"by\":\"user-ada\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"a5c0b1dd23eb2150bdde6c3b0c0bcdee3381c4b7a9a093bb79fca8f446e70062\",\"id\":\"ev_0073\",\"inputDigest\":\"87bb50276f51080fa8ecd33a8e19e80cc151e740a33babcc8e6ab9697a0ebebf\",\"prev\":\"e72a3bb19a10340d9a51f51cce3dce843c84344c1dd24b84df4896d78f4e139a\",\"seq\":64,\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"approval.approved\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"approval\":\"ap_0015\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"b344cf2d0bfbc8da2ba834f82a1476e9451ffb161dadd31c9347a4339840b772\",\"id\":\"ev_0074\",\"inputDigest\":\"bfa89f537955e854b6250b1574ac7e90ab5bd031a85f46e246afb17988bc5cc8\",\"prev\":\"a5c0b1dd23eb2150bdde6c3b0c0bcdee3381c4b7a9a093bb79fca8f446e70062\",\"seq\":65,\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"approval.expired\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"agent\":\"agent-books\",\"alg\":\"sha256\",\"by\":\"user-ada\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"69d624b633108b40b80e9a71d111d4002ce43276315615faaf00711f83edba87\",\"id\":\"ev_0089\",\"note\":\"No longer needed.\",\"prev\":\"b344cf2d0bfbc8da2ba834f82a1476e9451ffb161dadd31c9347a4339840b772\",\"seq\":66,\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"grant.revoked\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"approval\":\"ap_0069\",\"by\":\"user-ada\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"2336790030a455188230e2b69f937b1d06d81412a17f0b49d5947785894de875\",\"id\":\"ev_0090\",\"inputDigest\":\"2ef38f4b949634fcdb8099f5dd2b2d8d061c20189abbd6f655db3506562e768a\",\"note\":\"The grant was revoked.\",\"prev\":\"69d624b633108b40b80e9a71d111d4002ce43276315615faaf00711f83edba87\",\"seq\":67,\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"approval.cancelled\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"approval\":\"ap_0071\",\"by\":\"user-ada\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"b0aebea9778f045dcffff06d253f79c9600efad39c7efc5c5092295c4984a950\",\"id\":\"ev_0091\",\"inputDigest\":\"87bb50276f51080fa8ecd33a8e19e80cc151e740a33babcc8e6ab9697a0ebebf\",\"note\":\"The grant was revoked.\",\"prev\":\"2336790030a455188230e2b69f937b1d06d81412a17f0b49d5947785894de875\",\"seq\":68,\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"approval.cancelled\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"edcf1d0889d8e21fb63d4df1feeb9c8e60effc757e41d6dbe1d11c573615e526\",\"id\":\"ev_0092\",\"input\":{\"id\":4},\"inputDigest\":\"ed545e093eb554f4a35ca061691a84e7c84aed5c44ecf4f3b22338cabcd44625\",\"prev\":\"b0aebea9778f045dcffff06d253f79c9600efad39c7efc5c5092295c4984a950\",\"reason\":{\"code\":\"grant_revoked\",\"message\":\"The grant of agent \\\"agent-books\\\" was revoked.\"},\"seq\":69,\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"f4040318267aa268b9ce9b5c33ea8c0248945e7eca869b5139e5e8d9010d5e76\",\"id\":\"ev_0093\",\"input\":{\"amount\":701,\"to\":\"Initech\"},\"inputDigest\":\"87bb50276f51080fa8ecd33a8e19e80cc151e740a33babcc8e6ab9697a0ebebf\",\"prev\":\"edcf1d0889d8e21fb63d4df1feeb9c8e60effc757e41d6dbe1d11c573615e526\",\"reason\":{\"code\":\"grant_revoked\",\"message\":\"The grant of agent \\\"agent-books\\\" was revoked.\"},\"seq\":70,\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"agent\":\"agent-books\",\"alg\":\"sha256\",\"by\":\"user-ada\",\"chain\":\"\",\"detail\":{\"expiresAt\":\"2026-12-13T00:00:00.000Z\",\"limits\":[{\"action\":[\"*\"],\"max\":2,\"per\":\"grant\"}],\"rules\":[{\"action\":[\"invoices.read\"],\"effect\":\"allow\"}]},\"grant\":\"gr_0094\",\"hash\":\"6e0ec227856806e3afa649905ec33b869395883567ed5fd336b0dcc2fcec26cd\",\"id\":\"ev_0095\",\"prev\":\"f4040318267aa268b9ce9b5c33ea8c0248945e7eca869b5139e5e8d9010d5e76\",\"seq\":71,\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"grant.created\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0094\",\"hash\":\"177b84756d7579cd695cfe46c67206fe3723653a992ab50141058388e42e4041\",\"id\":\"ev_0096\",\"input\":{\"id\":5},\"inputDigest\":\"2794d4759c939451119c1518c5c94968796fecbb8f6d55039e934abab81652da\",\"prev\":\"6e0ec227856806e3afa649905ec33b869395883567ed5fd336b0dcc2fcec26cd\",\"rule\":1,\"seq\":72,\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"action.allowed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0094\",\"hash\":\"7413d941fa5ffad9e440273ffd7c0777ccefd0d055d6b70ce3f5062fb59930f6\",\"id\":\"ev_0097\",\"inputDigest\":\"2794d4759c939451119c1518c5c94968796fecbb8f6d55039e934abab81652da\",\"prev\":\"177b84756d7579cd695cfe46c67206fe3723653a992ab50141058388e42e4041\",\"ref\":\"ev_0096\",\"seq\":73,\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"action.completed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0094\",\"hash\":\"f33cd40a027558494a387ec152e80cb828545eaa03cdcc5f4369c369ea42e7f3\",\"id\":\"ev_0098\",\"input\":{\"id\":6},\"inputDigest\":\"757365ba740d67eca01bea5d21d0b5f080748a55a227f10b7770f71b9a4b4449\",\"prev\":\"7413d941fa5ffad9e440273ffd7c0777ccefd0d055d6b70ce3f5062fb59930f6\",\"rule\":1,\"seq\":74,\"time\":\"2026-12-12T23:59:59.999Z\",\"type\":\"action.allowed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0094\",\"hash\":\"4a86d0a323b5d293f0a00e4e29d2e4fb0df596a7b11a196ae4be2860b09d9f76\",\"id\":\"ev_0099\",\"inputDigest\":\"757365ba740d67eca01bea5d21d0b5f080748a55a227f10b7770f71b9a4b4449\",\"prev\":\"f33cd40a027558494a387ec152e80cb828545eaa03cdcc5f4369c369ea42e7f3\",\"ref\":\"ev_0098\",\"seq\":75,\"time\":\"2026-12-12T23:59:59.999Z\",\"type\":\"action.completed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0094\",\"hash\":\"395f2eecf191fce8d616e5810b4f1f2c4b8198fddebc606b3f172d6038ea5941\",\"id\":\"ev_0100\",\"input\":{\"id\":7},\"inputDigest\":\"cfeb7c47df3784630d23e9c91932a60e6e0d38737a4bed5fa54678ecd4c561dd\",\"prev\":\"4a86d0a323b5d293f0a00e4e29d2e4fb0df596a7b11a196ae4be2860b09d9f76\",\"reason\":{\"code\":\"limit_exceeded\",\"limit\":1,\"message\":\"Limit 1 of the grant is reached: at most 2 actions over the life of the grant. Used so far: 2. This call needs 1.\"},\"seq\":76,\"time\":\"2026-12-12T23:59:59.999Z\",\"type\":\"action.denied\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"\",\"grant\":\"gr_0094\",\"hash\":\"a7290d0a913b16c43c08a0833066ae46ebcec22433b0a78785e3fb8d3b5d5f1c\",\"id\":\"ev_0101\",\"input\":{\"id\":8},\"inputDigest\":\"942ba44a35b6635650026e6af84e3c7433661246135ef473d6ef1a99455d8d83\",\"prev\":\"395f2eecf191fce8d616e5810b4f1f2c4b8198fddebc606b3f172d6038ea5941\",\"reason\":{\"code\":\"grant_expired\",\"message\":\"The grant of agent \\\"agent-books\\\" expired on 2026-12-13T00:00:00.000Z.\"},\"seq\":77,\"time\":\"2026-12-13T00:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"agent\":\"agent-books\",\"alg\":\"sha256\",\"by\":\"user-ada\",\"chain\":\"\",\"detail\":{\"limits\":[],\"rules\":[{\"action\":[\"invoices.read\"],\"effect\":\"allow\"}]},\"grant\":\"gr_0102\",\"hash\":\"f19d0b4721ddd65945ebb828b7a83ffa026813a94a9c9643ac16be0af33d0966\",\"id\":\"ev_0103\",\"prev\":\"a7290d0a913b16c43c08a0833066ae46ebcec22433b0a78785e3fb8d3b5d5f1c\",\"seq\":78,\"time\":\"2026-12-13T00:00:00.000Z\",\"type\":\"grant.created\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"agent\":\"agent-books\",\"alg\":\"sha256\",\"by\":\"security@books.example\",\"chain\":\"\",\"grant\":\"gr_0102\",\"hash\":\"fa38ad7024195b7b5b9f20e0dd7ae0e633f3beadf338a22d0a5c98bb0a781550\",\"id\":\"ev_0105\",\"note\":\"The agent was compromised.\",\"prev\":\"f19d0b4721ddd65945ebb828b7a83ffa026813a94a9c9643ac16be0af33d0966\",\"seq\":79,\"time\":\"2026-12-13T00:00:00.000Z\",\"type\":\"grant.revoked\",\"user\":\"user-ada\",\"v\":1}"
+  ],
+  "a/b%c": [
+   "{\"agent\":\"https://agents.example/books\",\"alg\":\"sha256\",\"by\":\"auth0|6501\",\"chain\":\"a/b%c\",\"detail\":{\"limits\":[{\"action\":[\"*\"],\"max\":1,\"per\":\"grant\"}],\"rules\":[{\"action\":[\"invoices.read\"],\"effect\":\"approve\"}]},\"grant\":\"gr_0077\",\"hash\":\"a7f9628b3bc21ffed6f190163f8529a10e591382dfc6be5ce8340578e45dd788\",\"id\":\"ev_0078\",\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"seq\":1,\"tenant\":\"a/b%c\",\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"grant.created\",\"user\":\"auth0|6501\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"https://agents.example/books\",\"alg\":\"sha256\",\"approval\":\"ap_0083\",\"chain\":\"a/b%c\",\"detail\":{\"expiresAt\":\"2026-12-12T03:00:00.000Z\"},\"grant\":\"gr_0077\",\"hash\":\"613bf58b6e2361efeee412a111c7361d9066162a5843f3b1fdc921d82a08c17a\",\"id\":\"ev_0084\",\"input\":{\"id\":1},\"inputDigest\":\"4d16da4cea8ce889c873ff90cfb704dadb52ab14c866d37f2e6307c56e2aabdc\",\"prev\":\"a7f9628b3bc21ffed6f190163f8529a10e591382dfc6be5ce8340578e45dd788\",\"reason\":{\"code\":\"approval_required\",\"message\":\"Rule 1 of the grant asks for a person's approval of \\\"invoices.read\\\".\",\"rule\":1},\"seq\":2,\"tenant\":\"a/b%c\",\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"approval.requested\",\"user\":\"auth0|6501\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"https://agents.example/books\",\"alg\":\"sha256\",\"approval\":\"ap_0083\",\"by\":\"auth0|6501\",\"chain\":\"a/b%c\",\"grant\":\"gr_0077\",\"hash\":\"b409cc62979105c8c8b6c582f6f94f62cf21119f8f3794f1788de1fba642a6a1\",\"id\":\"ev_0085\",\"inputDigest\":\"4d16da4cea8ce889c873ff90cfb704dadb52ab14c866d37f2e6307c56e2aabdc\",\"prev\":\"613bf58b6e2361efeee412a111c7361d9066162a5843f3b1fdc921d82a08c17a\",\"seq\":3,\"tenant\":\"a/b%c\",\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"approval.approved\",\"user\":\"auth0|6501\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"https://agents.example/books\",\"alg\":\"sha256\",\"approval\":\"ap_0083\",\"approvedBy\":\"auth0|6501\",\"chain\":\"a/b%c\",\"grant\":\"gr_0077\",\"hash\":\"5d13d1a81aa1a9baf2044d9984c9835503a729d711c3acfe4cedb0ee82f3303e\",\"id\":\"ev_0086\",\"input\":{\"id\":1},\"inputDigest\":\"4d16da4cea8ce889c873ff90cfb704dadb52ab14c866d37f2e6307c56e2aabdc\",\"prev\":\"b409cc62979105c8c8b6c582f6f94f62cf21119f8f3794f1788de1fba642a6a1\",\"rule\":1,\"seq\":4,\"tenant\":\"a/b%c\",\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"action.allowed\",\"user\":\"auth0|6501\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"https://agents.example/books\",\"alg\":\"sha256\",\"chain\":\"a/b%c\",\"grant\":\"gr_0077\",\"hash\":\"ec9672e891e7e9b9e1b99cd0843c21262da16ab141b220febe96ebaefd6f2de8\",\"id\":\"ev_0087\",\"inputDigest\":\"4d16da4cea8ce889c873ff90cfb704dadb52ab14c866d37f2e6307c56e2aabdc\",\"prev\":\"5d13d1a81aa1a9baf2044d9984c9835503a729d711c3acfe4cedb0ee82f3303e\",\"ref\":\"ev_0086\",\"seq\":5,\"tenant\":\"a/b%c\",\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"action.completed\",\"user\":\"auth0|6501\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"https://agents.example/books\",\"alg\":\"sha256\",\"chain\":\"a/b%c\",\"grant\":\"gr_0077\",\"hash\":\"8f432310f3ec5dd30f7c4065f0fef56f273faf3c7ce77e1320390664b1ef9494\",\"id\":\"ev_0088\",\"input\":{\"id\":2},\"inputDigest\":\"26dedf047b1ca5c77818d4fe7247e2dd5fecb10cd78c6d4f4b8fd3998606003a\",\"prev\":\"ec9672e891e7e9b9e1b99cd0843c21262da16ab141b220febe96ebaefd6f2de8\",\"reason\":{\"code\":\"limit_exceeded\",\"limit\":1,\"message\":\"Limit 1 of the grant is reached: at most 1 action over the life of the grant. Used so far: 1. This call needs 1.\"},\"seq\":6,\"tenant\":\"a/b%c\",\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"auth0|6501\",\"v\":1}"
+  ],
+  "acme": [
+   "{\"agent\":\"agent-books\",\"alg\":\"sha256\",\"by\":\"admin@acme\",\"chain\":\"acme\",\"detail\":{\"limits\":[],\"rules\":[{\"action\":[\"*\"],\"effect\":\"allow\"},{\"action\":[\"payroll.*\"],\"effect\":\"deny\"}]},\"grant\":\"gr_0075\",\"hash\":\"0252200b1b49b1746daccc435e85cfd63a82b30776a14dc02ee731c59554bbe2\",\"id\":\"ev_0076\",\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"seq\":1,\"tenant\":\"acme\",\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"grant.created\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"acme\",\"grant\":\"gr_0075\",\"hash\":\"9fa219ffb0ac19b17e0a356cd1b5f83fa321e665cd350994f7737b7d74964661\",\"id\":\"ev_0079\",\"input\":{\"amount\":99999},\"inputDigest\":\"3f3141a01b98e65e6a12b9dbf8c3de91e6cd29eca91829772cf356151925b3fe\",\"prev\":\"0252200b1b49b1746daccc435e85cfd63a82b30776a14dc02ee731c59554bbe2\",\"rule\":1,\"seq\":2,\"tenant\":\"acme\",\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"action.allowed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payments.create\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"acme\",\"grant\":\"gr_0075\",\"hash\":\"a6963a8e2d1a5a17359e7c3bb0d5de2348b6568036ca046dfcce307fbe6da1b8\",\"id\":\"ev_0080\",\"inputDigest\":\"3f3141a01b98e65e6a12b9dbf8c3de91e6cd29eca91829772cf356151925b3fe\",\"prev\":\"9fa219ffb0ac19b17e0a356cd1b5f83fa321e665cd350994f7737b7d74964661\",\"ref\":\"ev_0079\",\"seq\":3,\"tenant\":\"acme\",\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"action.completed\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"payroll.run\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"acme\",\"grant\":\"gr_0075\",\"hash\":\"478d459a9811a1b8219e01497db29ee26682f065620bb651da3bdba3b5fc4b2e\",\"id\":\"ev_0081\",\"input\":{},\"inputDigest\":\"8fc7d64cc706d36e437ba84ecb260f7843037d0f0251334c9c368f6ef3e9022d\",\"prev\":\"a6963a8e2d1a5a17359e7c3bb0d5de2348b6568036ca046dfcce307fbe6da1b8\",\"reason\":{\"code\":\"rule_denied\",\"message\":\"Rule 2 of the grant refuses \\\"payroll.run\\\".\",\"rule\":2},\"seq\":4,\"tenant\":\"acme\",\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"agent\":\"agent-books\",\"alg\":\"sha256\",\"by\":\"security@books.example\",\"chain\":\"acme\",\"grant\":\"gr_0075\",\"hash\":\"05d2ffbc07e31a91c081dd63d0759f617500fdd002dd558f1bc80de3b1f4aa05\",\"id\":\"ev_0104\",\"note\":\"The agent was compromised.\",\"prev\":\"478d459a9811a1b8219e01497db29ee26682f065620bb651da3bdba3b5fc4b2e\",\"seq\":5,\"tenant\":\"acme\",\"time\":\"2026-12-13T00:00:00.000Z\",\"type\":\"grant.revoked\",\"user\":\"user-ada\",\"v\":1}",
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"acme\",\"grant\":\"gr_0075\",\"hash\":\"2c665e8a7119785dbbf7f28b38b7224c243ac73fc0896479cffe70c07b0d17e5\",\"id\":\"ev_0106\",\"input\":{},\"inputDigest\":\"8f1b9571c77434e7bffa5939ae51f88fad5f71d6589f736db1d7404ba14d49cd\",\"prev\":\"05d2ffbc07e31a91c081dd63d0759f617500fdd002dd558f1bc80de3b1f4aa05\",\"reason\":{\"code\":\"grant_revoked\",\"message\":\"The grant of agent \\\"agent-books\\\" was revoked.\"},\"seq\":6,\"tenant\":\"acme\",\"time\":\"2026-12-13T00:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-ada\",\"v\":1}"
+  ],
+  "globex": [
+   "{\"action\":\"invoices.read\",\"agent\":\"agent-books\",\"alg\":\"sha256\",\"chain\":\"globex\",\"hash\":\"07049ae454ebb1e39603c4a6672d96f9ecca1e3015640c245c80231760466a00\",\"id\":\"ev_0082\",\"input\":{},\"inputDigest\":\"8f1b9571c77434e7bffa5939ae51f88fad5f71d6589f736db1d7404ba14d49cd\",\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"reason\":{\"code\":\"no_grant\",\"message\":\"Agent \\\"agent-books\\\" has no grant to act for user \\\"user-ada\\\".\"},\"seq\":1,\"tenant\":\"globex\",\"time\":\"2026-12-12T02:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-ada\",\"v\":1}"
+  ]
+ },
+ "store": {
+  "grant//agent-books/user-ada": {
+   "agentId": "agent-books",
+   "createdAt": "2026-12-13T00:00:00.000Z",
+   "createdBy": "user-ada",
+   "id": "gr_0102",
+   "limits": [],
+   "rules": [
+    {
+     "action": [
+      "invoices.read"
+     ],
+     "effect": "allow"
+    }
+   ],
+   "status": "revoked",
+   "statusAt": "2026-12-13T00:00:00.000Z",
+   "statusBy": "security@books.example",
+   "statusReason": "The agent was compromised.",
+   "updatedAt": "2026-12-13T00:00:00.000Z",
+   "userId": "user-ada",
+   "v": 1
+  },
+  "grant-id/gr_0075": {
+   "key": "grant/acme/agent-books/user-ada"
+  },
+  "grant/acme/agent-books/user-ada": {
+   "agentId": "agent-books",
+   "createdAt": "2026-12-12T02:00:00.000Z",
+   "createdBy": "admin@acme",
+   "id": "gr_0075",
+   "limits": [],
+   "rules": [
+    {
+     "action": [
+      "*"
+     ],
+     "effect": "allow"
+    },
+    {
+     "action": [
+      "payroll.*"
+     ],
+     "effect": "deny"
+    }
+   ],
+   "status": "revoked",
+   "statusAt": "2026-12-13T00:00:00.000Z",
+   "statusBy": "security@books.example",
+   "statusReason": "The agent was compromised.",
+   "tenantId": "acme",
+   "updatedAt": "2026-12-13T00:00:00.000Z",
+   "userId": "user-ada",
+   "v": 1
+  },
+  "grant-id/gr_0077": {
+   "key": "grant/a%2Fb%25c/https:%2F%2Fagents.example%2Fbooks/auth0|6501"
+  },
+  "grant/a%2Fb%25c/https:%2F%2Fagents.example%2Fbooks/auth0|6501": {
+   "agentId": "https://agents.example/books",
+   "createdAt": "2026-12-12T02:00:00.000Z",
+   "createdBy": "auth0|6501",
+   "id": "gr_0077",
+   "limits": [
+    {
+     "action": [
+      "*"
+     ],
+     "max": 1,
+     "per": "grant"
+    }
+   ],
+   "rules": [
+    {
+     "action": [
+      "invoices.read"
+     ],
+     "effect": "approve"
+    }
+   ],
+   "status": "active",
+   "tenantId": "a/b%c",
+   "updatedAt": "2026-12-12T02:00:00.000Z",
+   "userId": "auth0|6501",
+   "v": 1
+  },
+  "usage/gr_0077": {
+   "counters": {
+    "d9e650da7fca08f2": {
+     "used": "1000000",
+     "window": "all"
+    }
+   },
+   "v": 1
+  },
+  "grant-id/gr_0102": {
+   "key": "grant//agent-books/user-ada"
+  }
+ }
+}

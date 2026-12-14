@@ -1,0 +1,605 @@
+{
+ "name": "signed",
+ "about": "The same kind of work with a record that is signed with a key, and with no actions defined by the product.",
+ "start": "2027-02-28T22:59:30.000Z",
+ "options": {
+  "recordKey": "a secret that is long enough"
+ },
+ "actions": [],
+ "steps": [
+  {
+   "op": "grants.create",
+   "as": "grant",
+   "input": {
+    "agentId": "agent-1",
+    "userId": "user-1",
+    "rules": [
+     {
+      "action": "anything.at.all",
+      "effect": "allow"
+     },
+     {
+      "action": "risky.*",
+      "effect": "approve"
+     }
+    ],
+    "limits": [
+     {
+      "max": 2,
+      "per": "minute"
+     },
+     {
+      "max": 3,
+      "per": "hour"
+     }
+    ]
+   },
+   "options": {
+    "by": "admin-1"
+   },
+   "expect": {
+    "ok": {
+     "v": 1,
+     "id": "gr_0001",
+     "agentId": "agent-1",
+     "userId": "user-1",
+     "rules": [
+      {
+       "action": [
+        "anything.at.all"
+       ],
+       "effect": "allow"
+      },
+      {
+       "action": [
+        "risky.*"
+       ],
+       "effect": "approve"
+      }
+     ],
+     "limits": [
+      {
+       "action": [
+        "*"
+       ],
+       "max": 2,
+       "per": "minute"
+      },
+      {
+       "action": [
+        "*"
+       ],
+       "max": 3,
+       "per": "hour"
+      }
+     ],
+     "status": "active",
+     "createdAt": "2027-02-28T22:59:30.000Z",
+     "createdBy": "admin-1",
+     "updatedAt": "2027-02-28T22:59:30.000Z"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-1",
+     "userId": "user-1"
+    },
+    "action": "anything.at.all"
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "anything.at.all",
+     "principal": {
+      "agentId": "agent-1",
+      "userId": "user-1"
+     },
+     "grantId": "gr_0001",
+     "rule": 1,
+     "entryId": "ev_0003"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-1",
+     "userId": "user-1"
+    },
+    "action": "anything.at.all"
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "anything.at.all",
+     "principal": {
+      "agentId": "agent-1",
+      "userId": "user-1"
+     },
+     "grantId": "gr_0001",
+     "rule": 1,
+     "entryId": "ev_0005"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-1",
+     "userId": "user-1"
+    },
+    "action": "anything.at.all"
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "anything.at.all",
+     "code": "limit_exceeded",
+     "message": "Limit 1 of the grant is reached: at most 2 actions per minute. Used so far: 2. This call needs 1.",
+     "grantId": "gr_0001",
+     "limit": 1
+    }
+   }
+  },
+  {
+   "op": "clock",
+   "forward": 30,
+   "expect": {
+    "ok": "2027-02-28T23:00:00.000Z"
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-1",
+     "userId": "user-1"
+    },
+    "action": "anything.at.all"
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "anything.at.all",
+     "principal": {
+      "agentId": "agent-1",
+      "userId": "user-1"
+     },
+     "grantId": "gr_0001",
+     "rule": 1,
+     "entryId": "ev_0008"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-1",
+     "userId": "user-1"
+    },
+    "action": "anything.at.all"
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "anything.at.all",
+     "principal": {
+      "agentId": "agent-1",
+      "userId": "user-1"
+     },
+     "grantId": "gr_0001",
+     "rule": 1,
+     "entryId": "ev_0010"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-1",
+     "userId": "user-1"
+    },
+    "action": "anything.at.all"
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "anything.at.all",
+     "code": "limit_exceeded",
+     "message": "Limit 1 of the grant is reached: at most 2 actions per minute. Used so far: 2. This call needs 1.",
+     "grantId": "gr_0001",
+     "limit": 1
+    }
+   }
+  },
+  {
+   "op": "clock",
+   "forward": 60,
+   "expect": {
+    "ok": "2027-02-28T23:01:00.000Z"
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-1",
+     "userId": "user-1"
+    },
+    "action": "anything.at.all"
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "anything.at.all",
+     "principal": {
+      "agentId": "agent-1",
+      "userId": "user-1"
+     },
+     "grantId": "gr_0001",
+     "rule": 1,
+     "entryId": "ev_0013"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-1",
+     "userId": "user-1"
+    },
+    "action": "anything.at.all"
+   },
+   "expect": {
+    "ok": {
+     "status": "denied",
+     "action": "anything.at.all",
+     "code": "limit_exceeded",
+     "message": "Limit 2 of the grant is reached: at most 3 actions per hour. Used so far: 3. This call needs 1.",
+     "grantId": "gr_0001",
+     "limit": 2
+    }
+   }
+  },
+  {
+   "op": "grants.usage",
+   "id": {
+    "$ref": "grant.id"
+   },
+   "expect": {
+    "ok": [
+     {
+      "limit": 1,
+      "description": "at most 2 actions per minute",
+      "window": "2027-02-28T23:01",
+      "used": 1,
+      "max": 2,
+      "remaining": 1
+     },
+     {
+      "limit": 2,
+      "description": "at most 3 actions per hour",
+      "window": "2027-02-28T23",
+      "used": 3,
+      "max": 3,
+      "remaining": 0
+     }
+    ]
+   }
+  },
+  {
+   "op": "clock",
+   "forward": 3540,
+   "expect": {
+    "ok": "2027-03-01T00:00:00.000Z"
+   }
+  },
+  {
+   "op": "authorize",
+   "as": "risky",
+   "request": {
+    "principal": {
+     "agentId": "agent-1",
+     "userId": "user-1"
+    },
+    "action": "risky.thing",
+    "input": [
+     1,
+     2,
+     3
+    ]
+   },
+   "expect": {
+    "ok": {
+     "status": "pending",
+     "action": "risky.thing",
+     "message": "Rule 2 of the grant asks for a person's approval of \"risky.thing\". Request ap_0016 is waiting for a decision until 2027-03-02T00:00:00.000Z.",
+     "approval": {
+      "v": 1,
+      "id": "ap_0016",
+      "grantId": "gr_0001",
+      "agentId": "agent-1",
+      "userId": "user-1",
+      "action": "risky.thing",
+      "input": [
+       1,
+       2,
+       3
+      ],
+      "inputDigest": "3746f075963582b6e4bd997157441e5decb65ad112424205a0e3b46bf00cdae6",
+      "rule": 2,
+      "reason": "Rule 2 of the grant asks for a person's approval of \"risky.thing\".",
+      "status": "pending",
+      "requestedAt": "2027-03-01T00:00:00.000Z",
+      "expiresAt": "2027-03-02T00:00:00.000Z"
+     }
+    }
+   }
+  },
+  {
+   "op": "clock",
+   "forward": 86399.999,
+   "expect": {
+    "ok": "2027-03-01T23:59:59.999Z"
+   }
+  },
+  {
+   "op": "approvals.approve",
+   "id": {
+    "$ref": "risky.approval.id"
+   },
+   "options": {
+    "by": "user-1"
+   },
+   "expect": {
+    "ok": {
+     "action": "risky.thing",
+     "agentId": "agent-1",
+     "expiresAt": "2027-03-02T00:00:00.000Z",
+     "grantId": "gr_0001",
+     "id": "ap_0016",
+     "input": [
+      1,
+      2,
+      3
+     ],
+     "inputDigest": "3746f075963582b6e4bd997157441e5decb65ad112424205a0e3b46bf00cdae6",
+     "reason": "Rule 2 of the grant asks for a person's approval of \"risky.thing\".",
+     "requestedAt": "2027-03-01T00:00:00.000Z",
+     "rule": 2,
+     "status": "approved",
+     "userId": "user-1",
+     "v": 1,
+     "decidedAt": "2027-03-01T23:59:59.999Z",
+     "decidedBy": "user-1"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-1",
+     "userId": "user-1"
+    },
+    "action": "risky.thing",
+    "input": [
+     1,
+     2,
+     3
+    ]
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "risky.thing",
+     "principal": {
+      "agentId": "agent-1",
+      "userId": "user-1"
+     },
+     "grantId": "gr_0001",
+     "rule": 2,
+     "approvalId": "ap_0016",
+     "entryId": "ev_0019"
+    }
+   }
+  },
+  {
+   "op": "authorize",
+   "request": {
+    "principal": {
+     "agentId": "agent-1",
+     "userId": "user-1"
+    },
+    "action": "anything.at.all",
+    "input": null
+   },
+   "then": "complete",
+   "expect": {
+    "ok": {
+     "status": "allowed",
+     "action": "anything.at.all",
+     "principal": {
+      "agentId": "agent-1",
+      "userId": "user-1"
+     },
+     "grantId": "gr_0001",
+     "rule": 1,
+     "entryId": "ev_0021"
+    }
+   }
+  },
+  {
+   "op": "grants.usage",
+   "id": {
+    "$ref": "grant.id"
+   },
+   "expect": {
+    "ok": [
+     {
+      "limit": 1,
+      "description": "at most 2 actions per minute",
+      "window": "2027-03-01T23:59",
+      "used": 2,
+      "max": 2,
+      "remaining": 0
+     },
+     {
+      "limit": 2,
+      "description": "at most 3 actions per hour",
+      "window": "2027-03-01T23",
+      "used": 2,
+      "max": 3,
+      "remaining": 1
+     }
+    ]
+   }
+  },
+  {
+   "op": "record.verify",
+   "expect": {
+    "ok": {
+     "ok": true,
+     "chain": "",
+     "checked": 20,
+     "firstSeq": 1,
+     "problems": [],
+     "head": {
+      "seq": 20,
+      "hash": "a555845f3cdfd4ef3b6dfae8d3e97f2a90bd202fcf835acb59cd468f81d921c5"
+     }
+    }
+   }
+  },
+  {
+   "op": "record.checkpoint",
+   "expect": {
+    "ok": {
+     "seq": 20,
+     "hash": "a555845f3cdfd4ef3b6dfae8d3e97f2a90bd202fcf835acb59cd468f81d921c5"
+    }
+   }
+  }
+ ],
+ "records": {
+  "": [
+   "{\"agent\":\"agent-1\",\"alg\":\"hmac-sha256\",\"by\":\"admin-1\",\"chain\":\"\",\"detail\":{\"limits\":[{\"action\":[\"*\"],\"max\":2,\"per\":\"minute\"},{\"action\":[\"*\"],\"max\":3,\"per\":\"hour\"}],\"rules\":[{\"action\":[\"anything.at.all\"],\"effect\":\"allow\"},{\"action\":[\"risky.*\"],\"effect\":\"approve\"}]},\"grant\":\"gr_0001\",\"hash\":\"7f9a067b4c681272a515377ff4fc1f0ebdf1989b3356c748e27ab53f50150ab4\",\"id\":\"ev_0002\",\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"seq\":1,\"time\":\"2027-02-28T22:59:30.000Z\",\"type\":\"grant.created\",\"user\":\"user-1\",\"v\":1}",
+   "{\"action\":\"anything.at.all\",\"agent\":\"agent-1\",\"alg\":\"hmac-sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"d557764a57b1651dd2ca4a89d14e372f5a5f1b98dc1304e2176dbd1010d6c51e\",\"id\":\"ev_0003\",\"input\":{},\"inputDigest\":\"dbe1ca0f384f1a1a04f7422b7fe3e555739339cb147b79ce752f5e61645d2615\",\"prev\":\"7f9a067b4c681272a515377ff4fc1f0ebdf1989b3356c748e27ab53f50150ab4\",\"rule\":1,\"seq\":2,\"time\":\"2027-02-28T22:59:30.000Z\",\"type\":\"action.allowed\",\"user\":\"user-1\",\"v\":1}",
+   "{\"action\":\"anything.at.all\",\"agent\":\"agent-1\",\"alg\":\"hmac-sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"7a371f412aebf720a528f10c35104163327d7c496aef83a306e6381545557d00\",\"id\":\"ev_0004\",\"inputDigest\":\"dbe1ca0f384f1a1a04f7422b7fe3e555739339cb147b79ce752f5e61645d2615\",\"prev\":\"d557764a57b1651dd2ca4a89d14e372f5a5f1b98dc1304e2176dbd1010d6c51e\",\"ref\":\"ev_0003\",\"seq\":3,\"time\":\"2027-02-28T22:59:30.000Z\",\"type\":\"action.completed\",\"user\":\"user-1\",\"v\":1}",
+   "{\"action\":\"anything.at.all\",\"agent\":\"agent-1\",\"alg\":\"hmac-sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"0f900e5b49bd7cd2ac6adcd698c774588be89c6bfd0f773261361d7ca41d5ff3\",\"id\":\"ev_0005\",\"input\":{},\"inputDigest\":\"dbe1ca0f384f1a1a04f7422b7fe3e555739339cb147b79ce752f5e61645d2615\",\"prev\":\"7a371f412aebf720a528f10c35104163327d7c496aef83a306e6381545557d00\",\"rule\":1,\"seq\":4,\"time\":\"2027-02-28T22:59:30.000Z\",\"type\":\"action.allowed\",\"user\":\"user-1\",\"v\":1}",
+   "{\"action\":\"anything.at.all\",\"agent\":\"agent-1\",\"alg\":\"hmac-sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"b348a4daa80ab45bf8251fd7437efa9c5708112c2581ec4f5e96c21cefd3d96e\",\"id\":\"ev_0006\",\"inputDigest\":\"dbe1ca0f384f1a1a04f7422b7fe3e555739339cb147b79ce752f5e61645d2615\",\"prev\":\"0f900e5b49bd7cd2ac6adcd698c774588be89c6bfd0f773261361d7ca41d5ff3\",\"ref\":\"ev_0005\",\"seq\":5,\"time\":\"2027-02-28T22:59:30.000Z\",\"type\":\"action.completed\",\"user\":\"user-1\",\"v\":1}",
+   "{\"action\":\"anything.at.all\",\"agent\":\"agent-1\",\"alg\":\"hmac-sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"f876414503688e8ffb9fb9c3c1b94dc0dfbfcef7efd926a2235b2cc72b22720e\",\"id\":\"ev_0007\",\"input\":{},\"inputDigest\":\"dbe1ca0f384f1a1a04f7422b7fe3e555739339cb147b79ce752f5e61645d2615\",\"prev\":\"b348a4daa80ab45bf8251fd7437efa9c5708112c2581ec4f5e96c21cefd3d96e\",\"reason\":{\"code\":\"limit_exceeded\",\"limit\":1,\"message\":\"Limit 1 of the grant is reached: at most 2 actions per minute. Used so far: 2. This call needs 1.\"},\"seq\":6,\"time\":\"2027-02-28T22:59:30.000Z\",\"type\":\"action.denied\",\"user\":\"user-1\",\"v\":1}",
+   "{\"action\":\"anything.at.all\",\"agent\":\"agent-1\",\"alg\":\"hmac-sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"00a9ccb0ab8b25ff9401284957296ff85b89b52b8f76d6b5de43be89cbe6ab1d\",\"id\":\"ev_0008\",\"input\":{},\"inputDigest\":\"dbe1ca0f384f1a1a04f7422b7fe3e555739339cb147b79ce752f5e61645d2615\",\"prev\":\"f876414503688e8ffb9fb9c3c1b94dc0dfbfcef7efd926a2235b2cc72b22720e\",\"rule\":1,\"seq\":7,\"time\":\"2027-02-28T23:00:00.000Z\",\"type\":\"action.allowed\",\"user\":\"user-1\",\"v\":1}",
+   "{\"action\":\"anything.at.all\",\"agent\":\"agent-1\",\"alg\":\"hmac-sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"e6705ac90685ce003e0e345c8fe4618e9b4eef1127a00f90a416f7cbcd582b3f\",\"id\":\"ev_0009\",\"inputDigest\":\"dbe1ca0f384f1a1a04f7422b7fe3e555739339cb147b79ce752f5e61645d2615\",\"prev\":\"00a9ccb0ab8b25ff9401284957296ff85b89b52b8f76d6b5de43be89cbe6ab1d\",\"ref\":\"ev_0008\",\"seq\":8,\"time\":\"2027-02-28T23:00:00.000Z\",\"type\":\"action.completed\",\"user\":\"user-1\",\"v\":1}",
+   "{\"action\":\"anything.at.all\",\"agent\":\"agent-1\",\"alg\":\"hmac-sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"f342d00897a13c1f0587d2d043b6d852d9fd583c885041717b995a75e82bd527\",\"id\":\"ev_0010\",\"input\":{},\"inputDigest\":\"dbe1ca0f384f1a1a04f7422b7fe3e555739339cb147b79ce752f5e61645d2615\",\"prev\":\"e6705ac90685ce003e0e345c8fe4618e9b4eef1127a00f90a416f7cbcd582b3f\",\"rule\":1,\"seq\":9,\"time\":\"2027-02-28T23:00:00.000Z\",\"type\":\"action.allowed\",\"user\":\"user-1\",\"v\":1}",
+   "{\"action\":\"anything.at.all\",\"agent\":\"agent-1\",\"alg\":\"hmac-sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"952f1db437c1cca43602cf41e45e12fb71a0754f82e9e088792e906d2fb9e665\",\"id\":\"ev_0011\",\"inputDigest\":\"dbe1ca0f384f1a1a04f7422b7fe3e555739339cb147b79ce752f5e61645d2615\",\"prev\":\"f342d00897a13c1f0587d2d043b6d852d9fd583c885041717b995a75e82bd527\",\"ref\":\"ev_0010\",\"seq\":10,\"time\":\"2027-02-28T23:00:00.000Z\",\"type\":\"action.completed\",\"user\":\"user-1\",\"v\":1}",
+   "{\"action\":\"anything.at.all\",\"agent\":\"agent-1\",\"alg\":\"hmac-sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"c698768916ba91b8e0420eda344d6da00f14848ca0141a5692a05cd28dd1dfc7\",\"id\":\"ev_0012\",\"input\":{},\"inputDigest\":\"dbe1ca0f384f1a1a04f7422b7fe3e555739339cb147b79ce752f5e61645d2615\",\"prev\":\"952f1db437c1cca43602cf41e45e12fb71a0754f82e9e088792e906d2fb9e665\",\"reason\":{\"code\":\"limit_exceeded\",\"limit\":1,\"message\":\"Limit 1 of the grant is reached: at most 2 actions per minute. Used so far: 2. This call needs 1.\"},\"seq\":11,\"time\":\"2027-02-28T23:00:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-1\",\"v\":1}",
+   "{\"action\":\"anything.at.all\",\"agent\":\"agent-1\",\"alg\":\"hmac-sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"3def838ffbf6a9cee9e549369588bd8054a4e3dfb9605b89e8827e456a4fdaae\",\"id\":\"ev_0013\",\"input\":{},\"inputDigest\":\"dbe1ca0f384f1a1a04f7422b7fe3e555739339cb147b79ce752f5e61645d2615\",\"prev\":\"c698768916ba91b8e0420eda344d6da00f14848ca0141a5692a05cd28dd1dfc7\",\"rule\":1,\"seq\":12,\"time\":\"2027-02-28T23:01:00.000Z\",\"type\":\"action.allowed\",\"user\":\"user-1\",\"v\":1}",
+   "{\"action\":\"anything.at.all\",\"agent\":\"agent-1\",\"alg\":\"hmac-sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"95409695a06dd799a5327b0291fb7df21e88274e7da46a9a60e9c208ba901644\",\"id\":\"ev_0014\",\"inputDigest\":\"dbe1ca0f384f1a1a04f7422b7fe3e555739339cb147b79ce752f5e61645d2615\",\"prev\":\"3def838ffbf6a9cee9e549369588bd8054a4e3dfb9605b89e8827e456a4fdaae\",\"ref\":\"ev_0013\",\"seq\":13,\"time\":\"2027-02-28T23:01:00.000Z\",\"type\":\"action.completed\",\"user\":\"user-1\",\"v\":1}",
+   "{\"action\":\"anything.at.all\",\"agent\":\"agent-1\",\"alg\":\"hmac-sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"d37d392abf70afbc1ffdd75ac8cd5f51d2192f3f6c255fa4afa4996eb1bfa7c4\",\"id\":\"ev_0015\",\"input\":{},\"inputDigest\":\"dbe1ca0f384f1a1a04f7422b7fe3e555739339cb147b79ce752f5e61645d2615\",\"prev\":\"95409695a06dd799a5327b0291fb7df21e88274e7da46a9a60e9c208ba901644\",\"reason\":{\"code\":\"limit_exceeded\",\"limit\":2,\"message\":\"Limit 2 of the grant is reached: at most 3 actions per hour. Used so far: 3. This call needs 1.\"},\"seq\":14,\"time\":\"2027-02-28T23:01:00.000Z\",\"type\":\"action.denied\",\"user\":\"user-1\",\"v\":1}",
+   "{\"action\":\"risky.thing\",\"agent\":\"agent-1\",\"alg\":\"hmac-sha256\",\"approval\":\"ap_0016\",\"chain\":\"\",\"detail\":{\"expiresAt\":\"2027-03-02T00:00:00.000Z\"},\"grant\":\"gr_0001\",\"hash\":\"38957ccfaced97a6e82fa948fc7c23c32159d735e174ca305619b91ed1d53577\",\"id\":\"ev_0017\",\"input\":[1,2,3],\"inputDigest\":\"3746f075963582b6e4bd997157441e5decb65ad112424205a0e3b46bf00cdae6\",\"prev\":\"d37d392abf70afbc1ffdd75ac8cd5f51d2192f3f6c255fa4afa4996eb1bfa7c4\",\"reason\":{\"code\":\"approval_required\",\"message\":\"Rule 2 of the grant asks for a person's approval of \\\"risky.thing\\\".\",\"rule\":2},\"seq\":15,\"time\":\"2027-03-01T00:00:00.000Z\",\"type\":\"approval.requested\",\"user\":\"user-1\",\"v\":1}",
+   "{\"action\":\"risky.thing\",\"agent\":\"agent-1\",\"alg\":\"hmac-sha256\",\"approval\":\"ap_0016\",\"by\":\"user-1\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"2107081fc1c49f89072fbe0f8c491d92fcd342cbf8a687d7f9c59c6d04c1d3b2\",\"id\":\"ev_0018\",\"inputDigest\":\"3746f075963582b6e4bd997157441e5decb65ad112424205a0e3b46bf00cdae6\",\"prev\":\"38957ccfaced97a6e82fa948fc7c23c32159d735e174ca305619b91ed1d53577\",\"seq\":16,\"time\":\"2027-03-01T23:59:59.999Z\",\"type\":\"approval.approved\",\"user\":\"user-1\",\"v\":1}",
+   "{\"action\":\"risky.thing\",\"agent\":\"agent-1\",\"alg\":\"hmac-sha256\",\"approval\":\"ap_0016\",\"approvedBy\":\"user-1\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"6a95dec278c2f17876cd5cb7df477869e30da705c8aa9d097d27aaf1a8f80cdc\",\"id\":\"ev_0019\",\"input\":[1,2,3],\"inputDigest\":\"3746f075963582b6e4bd997157441e5decb65ad112424205a0e3b46bf00cdae6\",\"prev\":\"2107081fc1c49f89072fbe0f8c491d92fcd342cbf8a687d7f9c59c6d04c1d3b2\",\"rule\":2,\"seq\":17,\"time\":\"2027-03-01T23:59:59.999Z\",\"type\":\"action.allowed\",\"user\":\"user-1\",\"v\":1}",
+   "{\"action\":\"risky.thing\",\"agent\":\"agent-1\",\"alg\":\"hmac-sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"746baff0f37cf818c2034ab639d10d285e565c6afb8c156047f6fd31ae0683a9\",\"id\":\"ev_0020\",\"inputDigest\":\"3746f075963582b6e4bd997157441e5decb65ad112424205a0e3b46bf00cdae6\",\"prev\":\"6a95dec278c2f17876cd5cb7df477869e30da705c8aa9d097d27aaf1a8f80cdc\",\"ref\":\"ev_0019\",\"seq\":18,\"time\":\"2027-03-01T23:59:59.999Z\",\"type\":\"action.completed\",\"user\":\"user-1\",\"v\":1}",
+   "{\"action\":\"anything.at.all\",\"agent\":\"agent-1\",\"alg\":\"hmac-sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"0fbd5d07ca5d65420e05e794535c0fbcee89180b75d511a0d5757bb1144ce3f7\",\"id\":\"ev_0021\",\"input\":{},\"inputDigest\":\"dbe1ca0f384f1a1a04f7422b7fe3e555739339cb147b79ce752f5e61645d2615\",\"prev\":\"746baff0f37cf818c2034ab639d10d285e565c6afb8c156047f6fd31ae0683a9\",\"rule\":1,\"seq\":19,\"time\":\"2027-03-01T23:59:59.999Z\",\"type\":\"action.allowed\",\"user\":\"user-1\",\"v\":1}",
+   "{\"action\":\"anything.at.all\",\"agent\":\"agent-1\",\"alg\":\"hmac-sha256\",\"chain\":\"\",\"grant\":\"gr_0001\",\"hash\":\"a555845f3cdfd4ef3b6dfae8d3e97f2a90bd202fcf835acb59cd468f81d921c5\",\"id\":\"ev_0022\",\"inputDigest\":\"dbe1ca0f384f1a1a04f7422b7fe3e555739339cb147b79ce752f5e61645d2615\",\"prev\":\"0fbd5d07ca5d65420e05e794535c0fbcee89180b75d511a0d5757bb1144ce3f7\",\"ref\":\"ev_0021\",\"seq\":20,\"time\":\"2027-03-01T23:59:59.999Z\",\"type\":\"action.completed\",\"user\":\"user-1\",\"v\":1}"
+  ]
+ },
+ "store": {
+  "grant-id/gr_0001": {
+   "key": "grant//agent-1/user-1"
+  },
+  "grant//agent-1/user-1": {
+   "agentId": "agent-1",
+   "createdAt": "2027-02-28T22:59:30.000Z",
+   "createdBy": "admin-1",
+   "id": "gr_0001",
+   "limits": [
+    {
+     "action": [
+      "*"
+     ],
+     "max": 2,
+     "per": "minute"
+    },
+    {
+     "action": [
+      "*"
+     ],
+     "max": 3,
+     "per": "hour"
+    }
+   ],
+   "rules": [
+    {
+     "action": [
+      "anything.at.all"
+     ],
+     "effect": "allow"
+    },
+    {
+     "action": [
+      "risky.*"
+     ],
+     "effect": "approve"
+    }
+   ],
+   "status": "active",
+   "updatedAt": "2027-02-28T22:59:30.000Z",
+   "userId": "user-1",
+   "v": 1
+  },
+  "usage/gr_0001": {
+   "counters": {
+    "a4232e5ed5d1d4ac": {
+     "used": "2000000",
+     "window": "2027-03-01T23:59"
+    },
+    "f19e7ec52e7000a3": {
+     "used": "2000000",
+     "window": "2027-03-01T23"
+    }
+   },
+   "v": 1
+  },
+  "approval-id/ap_0016": {
+   "key": "approval//gr_0001/3746f075963582b6e4bd997157441e5decb65ad112424205a0e3b46bf00cdae6"
+  },
+  "approval//gr_0001/3746f075963582b6e4bd997157441e5decb65ad112424205a0e3b46bf00cdae6": {
+   "action": "risky.thing",
+   "agentId": "agent-1",
+   "decidedAt": "2027-03-01T23:59:59.999Z",
+   "decidedBy": "user-1",
+   "expiresAt": "2027-03-02T00:00:00.000Z",
+   "grantId": "gr_0001",
+   "id": "ap_0016",
+   "input": [
+    1,
+    2,
+    3
+   ],
+   "inputDigest": "3746f075963582b6e4bd997157441e5decb65ad112424205a0e3b46bf00cdae6",
+   "reason": "Rule 2 of the grant asks for a person's approval of \"risky.thing\".",
+   "requestedAt": "2027-03-01T00:00:00.000Z",
+   "rule": 2,
+   "status": "used",
+   "usedAt": "2027-03-01T23:59:59.999Z",
+   "userId": "user-1",
+   "v": 1
+  }
+ }
+}

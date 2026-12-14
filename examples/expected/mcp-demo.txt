@@ -1,0 +1,32 @@
+The agent uses the tools. ">" is a result, "!" an error result that tells the agent nothing was done.
+
+  list_invoices {}
+    > INV-1042: 120.00 EUR to Hartmann GmbH
+    > INV-1043: 1200.00 EUR to Nordwind Logistik
+    > INV-1044: 1900.00 EUR to Hartmann GmbH
+  pay_supplier {"supplier":"Hartmann GmbH","amount":120}
+    > Paid 120.00 EUR to Hartmann GmbH.
+  delete_invoice {"id":"INV-1042"}
+    ! Refused. Rule 4 of the grant refuses "invoices.delete". Note on the rule: Agents never delete invoices. The action was not carried out.
+  pay_supplier {"supplier":"Nordwind Logistik","amount":1200}
+    ! Not carried out: this action needs a person's approval first. Rule 3 of the grant asks for a person's approval of "payments.create". Request ap_... is waiting for a decision until <time>. A person can decide it here: https://books.example/approvals/ap_... Once it is approved, call this tool again with exactly the same arguments.
+
+Ada approves the request in the product.
+
+  approved: Pay 1200.00 EUR to Nordwind Logistik
+
+The agent calls the tool again with the same arguments, as it was told to.
+
+  pay_supplier {"supplier":"Nordwind Logistik","amount":1200}
+    > Paid 1200.00 EUR to Nordwind Logistik.
+
+Ada switches the agent off.
+
+  list_invoices {}
+    ! Refused. The grant of agent "books-assistant" was revoked. The action was not carried out.
+
+A caller without a valid token does not reach the tools at all.
+
+  HTTP 401
+
+The record: 12 entries, intact.

@@ -1,0 +1,63 @@
+{
+  "name": "leash-kit",
+  "version": "0.1.0",
+  "description": "Limits, approvals, a tamper-evident record and an off switch for AI agents that act inside your product.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "keywords": [
+    "ai-agents",
+    "mcp",
+    "model-context-protocol",
+    "authorization",
+    "permissions",
+    "approvals",
+    "human-in-the-loop",
+    "audit-log"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./mcp": {
+      "types": "./dist/mcp.d.ts",
+      "default": "./dist/mcp.js"
+    },
+    "./sqlite": {
+      "types": "./dist/stores/sqlite.d.ts",
+      "default": "./dist/stores/sqlite.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "default": "./dist/testing.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "leash-kit": "dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/clean.mjs dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "pretest": "node scripts/clean.mjs build && tsc -p tsconfig.json",
+    "test": "node --test \"build/test/**/*.test.js\"",
+    "vectors": "node scripts/clean.mjs build && tsc -p tsconfig.json && node build/test/make-vectors.js",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@modelcontextprotocol/server": "2.5.0",
+    "@types/node": "^22.13.0",
+    "typescript": "~7.0.2",
+    "zod": "^4.6.7"
+  }
+}

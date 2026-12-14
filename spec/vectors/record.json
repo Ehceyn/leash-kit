@@ -1,0 +1,4701 @@
+{
+ "about": "Lists of record entries and what checking them must report. \"key\" is the text of the key to check with; \"options\" may hold the checkpoints \"expect\" and \"after\".",
+ "cases": [
+  {
+   "name": "an intact record",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "id": "ev_0005",
+     "input": {
+      "id": 5,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.625
+     },
+     "inputDigest": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+     "prev": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "rule": 1,
+     "seq": 5,
+     "time": "2026-12-11T09:00:05.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe",
+     "id": "ev_0006",
+     "input": {
+      "id": 6,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.75
+     },
+     "inputDigest": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+     "prev": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 6,
+     "time": "2026-12-11T09:00:06.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "result": {
+    "ok": true,
+    "chain": "",
+    "checked": 6,
+    "firstSeq": 1,
+    "problems": [],
+    "head": {
+     "seq": 6,
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe"
+    }
+   }
+  },
+  {
+   "name": "an empty record",
+   "entries": [],
+   "result": {
+    "ok": true,
+    "chain": "",
+    "checked": 0,
+    "firstSeq": 0,
+    "problems": []
+   }
+  },
+  {
+   "name": "an intact record of a tenant",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "acme",
+     "grant": "gr_0001",
+     "hash": "5e1fe3b8c15a3bc19fc137e02e90e11623d367e71a3a0b373fff9b2aa4b880f5",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "tenant": "acme",
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "acme",
+     "grant": "gr_0001",
+     "hash": "93cc31099d569fda124de38a05bacdb91aff7c0af6f7ac00f2b5bcd8422b5dd7",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "5e1fe3b8c15a3bc19fc137e02e90e11623d367e71a3a0b373fff9b2aa4b880f5",
+     "rule": 1,
+     "seq": 2,
+     "tenant": "acme",
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "acme",
+     "hash": "a2470cef661330bd42caadd311dde885be99f8a46d8d19db40ef0ae7ea492ab2",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "93cc31099d569fda124de38a05bacdb91aff7c0af6f7ac00f2b5bcd8422b5dd7",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "tenant": "acme",
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "result": {
+    "ok": true,
+    "chain": "acme",
+    "checked": 3,
+    "firstSeq": 1,
+    "problems": [],
+    "head": {
+     "seq": 3,
+     "hash": "a2470cef661330bd42caadd311dde885be99f8a46d8d19db40ef0ae7ea492ab2"
+    }
+   }
+  },
+  {
+   "name": "an intact record, with a checkpoint of its last entry",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "id": "ev_0005",
+     "input": {
+      "id": 5,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.625
+     },
+     "inputDigest": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+     "prev": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "rule": 1,
+     "seq": 5,
+     "time": "2026-12-11T09:00:05.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe",
+     "id": "ev_0006",
+     "input": {
+      "id": 6,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.75
+     },
+     "inputDigest": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+     "prev": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 6,
+     "time": "2026-12-11T09:00:06.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "options": {
+    "expect": {
+     "seq": 6,
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe"
+    }
+   },
+   "result": {
+    "ok": true,
+    "chain": "",
+    "checked": 6,
+    "firstSeq": 1,
+    "problems": [],
+    "head": {
+     "seq": 6,
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe"
+    }
+   }
+  },
+  {
+   "name": "an intact record, with a checkpoint from earlier",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "id": "ev_0005",
+     "input": {
+      "id": 5,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.625
+     },
+     "inputDigest": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+     "prev": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "rule": 1,
+     "seq": 5,
+     "time": "2026-12-11T09:00:05.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe",
+     "id": "ev_0006",
+     "input": {
+      "id": 6,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.75
+     },
+     "inputDigest": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+     "prev": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 6,
+     "time": "2026-12-11T09:00:06.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "options": {
+    "expect": {
+     "seq": 3,
+     "hash": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca"
+    }
+   },
+   "result": {
+    "ok": true,
+    "chain": "",
+    "checked": 6,
+    "firstSeq": 1,
+    "problems": [],
+    "head": {
+     "seq": 6,
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe"
+    }
+   }
+  },
+  {
+   "name": "one field of an entry was changed",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.delete",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "id": "ev_0005",
+     "input": {
+      "id": 5,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.625
+     },
+     "inputDigest": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+     "prev": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "rule": 1,
+     "seq": 5,
+     "time": "2026-12-11T09:00:05.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe",
+     "id": "ev_0006",
+     "input": {
+      "id": 6,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.75
+     },
+     "inputDigest": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+     "prev": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 6,
+     "time": "2026-12-11T09:00:06.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 6,
+    "firstSeq": 1,
+    "problems": [
+     {
+      "seq": 3,
+      "problem": "the hash does not match the content: the entry was changed"
+     }
+    ],
+    "head": {
+     "seq": 6,
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe"
+    }
+   }
+  },
+  {
+   "name": "a number inside an entry was changed",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.250001
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "id": "ev_0005",
+     "input": {
+      "id": 5,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.625
+     },
+     "inputDigest": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+     "prev": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "rule": 1,
+     "seq": 5,
+     "time": "2026-12-11T09:00:05.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe",
+     "id": "ev_0006",
+     "input": {
+      "id": 6,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.75
+     },
+     "inputDigest": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+     "prev": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 6,
+     "time": "2026-12-11T09:00:06.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 6,
+    "firstSeq": 1,
+    "problems": [
+     {
+      "seq": 2,
+      "problem": "the hash does not match the content: the entry was changed"
+     }
+    ],
+    "head": {
+     "seq": 6,
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe"
+    }
+   }
+  },
+  {
+   "name": "a field was added to an entry",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1,
+     "extra": true
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "id": "ev_0005",
+     "input": {
+      "id": 5,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.625
+     },
+     "inputDigest": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+     "prev": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "rule": 1,
+     "seq": 5,
+     "time": "2026-12-11T09:00:05.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe",
+     "id": "ev_0006",
+     "input": {
+      "id": 6,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.75
+     },
+     "inputDigest": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+     "prev": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 6,
+     "time": "2026-12-11T09:00:06.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 6,
+    "firstSeq": 1,
+    "problems": [
+     {
+      "seq": 4,
+      "problem": "the hash does not match the content: the entry was changed"
+     }
+    ],
+    "head": {
+     "seq": 6,
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe"
+    }
+   }
+  },
+  {
+   "name": "a field was removed from an entry",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "id": "ev_0005",
+     "input": {
+      "id": 5,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.625
+     },
+     "inputDigest": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+     "prev": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "rule": 1,
+     "seq": 5,
+     "time": "2026-12-11T09:00:05.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe",
+     "id": "ev_0006",
+     "input": {
+      "id": 6,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.75
+     },
+     "inputDigest": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+     "prev": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 6,
+     "time": "2026-12-11T09:00:06.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 6,
+    "firstSeq": 1,
+    "problems": [
+     {
+      "seq": 1,
+      "problem": "the hash does not match the content: the entry was changed"
+     }
+    ],
+    "head": {
+     "seq": 6,
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe"
+    }
+   }
+  },
+  {
+   "name": "an entry was removed from the middle",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "id": "ev_0005",
+     "input": {
+      "id": 5,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.625
+     },
+     "inputDigest": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+     "prev": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "rule": 1,
+     "seq": 5,
+     "time": "2026-12-11T09:00:05.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe",
+     "id": "ev_0006",
+     "input": {
+      "id": 6,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.75
+     },
+     "inputDigest": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+     "prev": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 6,
+     "time": "2026-12-11T09:00:06.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 5,
+    "firstSeq": 1,
+    "problems": [
+     {
+      "seq": 4,
+      "problem": "position 3 was expected here: an entry is missing, repeated or out of order"
+     },
+     {
+      "seq": 4,
+      "problem": "the entry does not point at the entry before it: something was changed, removed or inserted"
+     }
+    ],
+    "head": {
+     "seq": 6,
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe"
+    }
+   }
+  },
+  {
+   "name": "the first entry was removed",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "id": "ev_0005",
+     "input": {
+      "id": 5,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.625
+     },
+     "inputDigest": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+     "prev": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "rule": 1,
+     "seq": 5,
+     "time": "2026-12-11T09:00:05.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe",
+     "id": "ev_0006",
+     "input": {
+      "id": 6,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.75
+     },
+     "inputDigest": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+     "prev": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 6,
+     "time": "2026-12-11T09:00:06.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 5,
+    "firstSeq": 2,
+    "problems": [
+     {
+      "seq": 2,
+      "problem": "the entries start at position 2, so their link to the entries before them was not checked"
+     }
+    ],
+    "head": {
+     "seq": 6,
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe"
+    }
+   }
+  },
+  {
+   "name": "two entries were swapped",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "id": "ev_0005",
+     "input": {
+      "id": 5,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.625
+     },
+     "inputDigest": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+     "prev": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "rule": 1,
+     "seq": 5,
+     "time": "2026-12-11T09:00:05.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe",
+     "id": "ev_0006",
+     "input": {
+      "id": 6,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.75
+     },
+     "inputDigest": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+     "prev": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 6,
+     "time": "2026-12-11T09:00:06.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 6,
+    "firstSeq": 1,
+    "problems": [
+     {
+      "seq": 3,
+      "problem": "position 2 was expected here: an entry is missing, repeated or out of order"
+     },
+     {
+      "seq": 3,
+      "problem": "the entry does not point at the entry before it: something was changed, removed or inserted"
+     },
+     {
+      "seq": 2,
+      "problem": "position 4 was expected here: an entry is missing, repeated or out of order"
+     },
+     {
+      "seq": 2,
+      "problem": "the entry does not point at the entry before it: something was changed, removed or inserted"
+     },
+     {
+      "seq": 4,
+      "problem": "position 3 was expected here: an entry is missing, repeated or out of order"
+     },
+     {
+      "seq": 4,
+      "problem": "the entry does not point at the entry before it: something was changed, removed or inserted"
+     }
+    ],
+    "head": {
+     "seq": 6,
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe"
+    }
+   }
+  },
+  {
+   "name": "an entry appears twice",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "id": "ev_0005",
+     "input": {
+      "id": 5,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.625
+     },
+     "inputDigest": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+     "prev": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "rule": 1,
+     "seq": 5,
+     "time": "2026-12-11T09:00:05.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe",
+     "id": "ev_0006",
+     "input": {
+      "id": 6,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.75
+     },
+     "inputDigest": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+     "prev": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 6,
+     "time": "2026-12-11T09:00:06.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 7,
+    "firstSeq": 1,
+    "problems": [
+     {
+      "seq": 3,
+      "problem": "position 4 was expected here: an entry is missing, repeated or out of order"
+     },
+     {
+      "seq": 3,
+      "problem": "the entry does not point at the entry before it: something was changed, removed or inserted"
+     }
+    ],
+    "head": {
+     "seq": 6,
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe"
+    }
+   }
+  },
+  {
+   "name": "entries were removed from the end, and nothing shows it",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "result": {
+    "ok": true,
+    "chain": "",
+    "checked": 4,
+    "firstSeq": 1,
+    "problems": [],
+    "head": {
+     "seq": 4,
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb"
+    }
+   }
+  },
+  {
+   "name": "entries were removed from the end, and a checkpoint shows it",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "options": {
+    "expect": {
+     "seq": 6,
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe"
+    }
+   },
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 4,
+    "firstSeq": 1,
+    "problems": [
+     {
+      "seq": 0,
+      "problem": "the record ends at position 4, before the checkpoint at 6: entries were removed from the end"
+     }
+    ],
+    "head": {
+     "seq": 4,
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb"
+    }
+   }
+  },
+  {
+   "name": "the record was rewritten with new hashes, and nothing shows it",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.delete",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "80eb297aaa413084dddaf833a24c2d6edf6055ece2ec90862bb75b8dc337b23c",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "45a10d87857c27baf8aa751c1988629031d2a9bb57212c11c2e7f18f785be040",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "80eb297aaa413084dddaf833a24c2d6edf6055ece2ec90862bb75b8dc337b23c",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "c84fa94d3b0e201a2ec02bb63818e75e7bf617766f088737554cd3b57aacb06f",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "45a10d87857c27baf8aa751c1988629031d2a9bb57212c11c2e7f18f785be040",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "df37afcbd073a6ce782d7eb0ad20789aeb779ab0cf922a3554d0fab788f5ef21",
+     "id": "ev_0005",
+     "input": {
+      "id": 5,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.625
+     },
+     "inputDigest": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+     "prev": "c84fa94d3b0e201a2ec02bb63818e75e7bf617766f088737554cd3b57aacb06f",
+     "rule": 1,
+     "seq": 5,
+     "time": "2026-12-11T09:00:05.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "760450b8a5b62de2ca0ee5a8729c5901173867c9d68b0f4a079ea639c4a8104d",
+     "id": "ev_0006",
+     "input": {
+      "id": 6,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.75
+     },
+     "inputDigest": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+     "prev": "df37afcbd073a6ce782d7eb0ad20789aeb779ab0cf922a3554d0fab788f5ef21",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 6,
+     "time": "2026-12-11T09:00:06.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "result": {
+    "ok": true,
+    "chain": "",
+    "checked": 6,
+    "firstSeq": 1,
+    "problems": [],
+    "head": {
+     "seq": 6,
+     "hash": "760450b8a5b62de2ca0ee5a8729c5901173867c9d68b0f4a079ea639c4a8104d"
+    }
+   }
+  },
+  {
+   "name": "the record was rewritten with new hashes, and a checkpoint shows it",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.delete",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "80eb297aaa413084dddaf833a24c2d6edf6055ece2ec90862bb75b8dc337b23c",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "45a10d87857c27baf8aa751c1988629031d2a9bb57212c11c2e7f18f785be040",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "80eb297aaa413084dddaf833a24c2d6edf6055ece2ec90862bb75b8dc337b23c",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "c84fa94d3b0e201a2ec02bb63818e75e7bf617766f088737554cd3b57aacb06f",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "45a10d87857c27baf8aa751c1988629031d2a9bb57212c11c2e7f18f785be040",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "df37afcbd073a6ce782d7eb0ad20789aeb779ab0cf922a3554d0fab788f5ef21",
+     "id": "ev_0005",
+     "input": {
+      "id": 5,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.625
+     },
+     "inputDigest": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+     "prev": "c84fa94d3b0e201a2ec02bb63818e75e7bf617766f088737554cd3b57aacb06f",
+     "rule": 1,
+     "seq": 5,
+     "time": "2026-12-11T09:00:05.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "760450b8a5b62de2ca0ee5a8729c5901173867c9d68b0f4a079ea639c4a8104d",
+     "id": "ev_0006",
+     "input": {
+      "id": 6,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.75
+     },
+     "inputDigest": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+     "prev": "df37afcbd073a6ce782d7eb0ad20789aeb779ab0cf922a3554d0fab788f5ef21",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 6,
+     "time": "2026-12-11T09:00:06.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "options": {
+    "expect": {
+     "seq": 6,
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe"
+    }
+   },
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 6,
+    "firstSeq": 1,
+    "problems": [
+     {
+      "seq": 6,
+      "problem": "the entry differs from the checkpoint: the record was rewritten after the checkpoint was taken"
+     }
+    ],
+    "head": {
+     "seq": 6,
+     "hash": "760450b8a5b62de2ca0ee5a8729c5901173867c9d68b0f4a079ea639c4a8104d"
+    }
+   }
+  },
+  {
+   "name": "the record was rewritten with new hashes, and an earlier checkpoint shows it",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.delete",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "80eb297aaa413084dddaf833a24c2d6edf6055ece2ec90862bb75b8dc337b23c",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "45a10d87857c27baf8aa751c1988629031d2a9bb57212c11c2e7f18f785be040",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "80eb297aaa413084dddaf833a24c2d6edf6055ece2ec90862bb75b8dc337b23c",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "c84fa94d3b0e201a2ec02bb63818e75e7bf617766f088737554cd3b57aacb06f",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "45a10d87857c27baf8aa751c1988629031d2a9bb57212c11c2e7f18f785be040",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "df37afcbd073a6ce782d7eb0ad20789aeb779ab0cf922a3554d0fab788f5ef21",
+     "id": "ev_0005",
+     "input": {
+      "id": 5,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.625
+     },
+     "inputDigest": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+     "prev": "c84fa94d3b0e201a2ec02bb63818e75e7bf617766f088737554cd3b57aacb06f",
+     "rule": 1,
+     "seq": 5,
+     "time": "2026-12-11T09:00:05.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "760450b8a5b62de2ca0ee5a8729c5901173867c9d68b0f4a079ea639c4a8104d",
+     "id": "ev_0006",
+     "input": {
+      "id": 6,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.75
+     },
+     "inputDigest": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+     "prev": "df37afcbd073a6ce782d7eb0ad20789aeb779ab0cf922a3554d0fab788f5ef21",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 6,
+     "time": "2026-12-11T09:00:06.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "options": {
+    "expect": {
+     "seq": 3,
+     "hash": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca"
+    }
+   },
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 6,
+    "firstSeq": 1,
+    "problems": [
+     {
+      "seq": 3,
+      "problem": "the entry differs from the checkpoint: the record was rewritten after the checkpoint was taken"
+     }
+    ],
+    "head": {
+     "seq": 6,
+     "hash": "760450b8a5b62de2ca0ee5a8729c5901173867c9d68b0f4a079ea639c4a8104d"
+    }
+   }
+  },
+  {
+   "name": "a slice from the middle, with nothing to tie it to",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "id": "ev_0005",
+     "input": {
+      "id": 5,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.625
+     },
+     "inputDigest": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+     "prev": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "rule": 1,
+     "seq": 5,
+     "time": "2026-12-11T09:00:05.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 3,
+    "firstSeq": 3,
+    "problems": [
+     {
+      "seq": 3,
+      "problem": "the entries start at position 3, so their link to the entries before them was not checked"
+     }
+    ],
+    "head": {
+     "seq": 5,
+     "hash": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9"
+    }
+   }
+  },
+  {
+   "name": "a slice from the middle, tied to the checkpoint before it",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "id": "ev_0005",
+     "input": {
+      "id": 5,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.625
+     },
+     "inputDigest": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+     "prev": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "rule": 1,
+     "seq": 5,
+     "time": "2026-12-11T09:00:05.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "options": {
+    "after": {
+     "seq": 2,
+     "hash": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7"
+    }
+   },
+   "result": {
+    "ok": true,
+    "chain": "",
+    "checked": 3,
+    "firstSeq": 3,
+    "problems": [],
+    "head": {
+     "seq": 5,
+     "hash": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9"
+    }
+   }
+  },
+  {
+   "name": "a slice from the middle, with a checkpoint that does not fit",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "id": "ev_0005",
+     "input": {
+      "id": 5,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.625
+     },
+     "inputDigest": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+     "prev": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "rule": 1,
+     "seq": 5,
+     "time": "2026-12-11T09:00:05.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "options": {
+    "after": {
+     "seq": 2,
+     "hash": "abababababababababababababababababababababababababababababababab"
+    }
+   },
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 3,
+    "firstSeq": 3,
+    "problems": [
+     {
+      "seq": 3,
+      "problem": "the entry does not follow the checkpoint given as \"after\""
+     }
+    ],
+    "head": {
+     "seq": 5,
+     "hash": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9"
+    }
+   }
+  },
+  {
+   "name": "a slice with a checkpoint from the wrong position",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "id": "ev_0005",
+     "input": {
+      "id": 5,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.625
+     },
+     "inputDigest": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+     "prev": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "rule": 1,
+     "seq": 5,
+     "time": "2026-12-11T09:00:05.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "options": {
+    "after": {
+     "seq": 1,
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8"
+    }
+   },
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 3,
+    "firstSeq": 3,
+    "problems": [
+     {
+      "seq": 3,
+      "problem": "the entry does not follow the checkpoint given as \"after\""
+     }
+    ],
+    "head": {
+     "seq": 5,
+     "hash": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9"
+    }
+   }
+  },
+  {
+   "name": "entries of two records mixed",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "acme",
+     "hash": "a2470cef661330bd42caadd311dde885be99f8a46d8d19db40ef0ae7ea492ab2",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "93cc31099d569fda124de38a05bacdb91aff7c0af6f7ac00f2b5bcd8422b5dd7",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "tenant": "acme",
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 3,
+    "firstSeq": 1,
+    "problems": [
+     {
+      "seq": 3,
+      "problem": "the entry does not point at the entry before it: something was changed, removed or inserted"
+     },
+     {
+      "seq": 3,
+      "problem": "the entry belongs to a different record"
+     }
+    ],
+    "head": {
+     "seq": 3,
+     "hash": "a2470cef661330bd42caadd311dde885be99f8a46d8d19db40ef0ae7ea492ab2"
+    }
+   }
+  },
+  {
+   "name": "a signed record, checked with its key",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "hmac-sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "7dcc99f4b542a35da580932a87fd015a30b20f8abb51a5a0714082e04f4d947e",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "hmac-sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "d39cf3ee61d0f7c800ed68c4d04da99ce5fcc91afc326ab6729569d0d2be203f",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "7dcc99f4b542a35da580932a87fd015a30b20f8abb51a5a0714082e04f4d947e",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "hmac-sha256",
+     "chain": "",
+     "hash": "14347d9d25136fd2b83fa7042cbeab6b8e3fba9fdd5105677e560df760e8c64a",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "d39cf3ee61d0f7c800ed68c4d04da99ce5fcc91afc326ab6729569d0d2be203f",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "hmac-sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "9ef2dede2a9ec83fd8593fd9f65fbb36fd499ecf41e9efc5501ca309e98ba208",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "14347d9d25136fd2b83fa7042cbeab6b8e3fba9fdd5105677e560df760e8c64a",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "key": "a secret that is long enough",
+   "result": {
+    "ok": true,
+    "chain": "",
+    "checked": 4,
+    "firstSeq": 1,
+    "problems": [],
+    "head": {
+     "seq": 4,
+     "hash": "9ef2dede2a9ec83fd8593fd9f65fbb36fd499ecf41e9efc5501ca309e98ba208"
+    }
+   }
+  },
+  {
+   "name": "a signed record, checked with another key",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "hmac-sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "7dcc99f4b542a35da580932a87fd015a30b20f8abb51a5a0714082e04f4d947e",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "hmac-sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "d39cf3ee61d0f7c800ed68c4d04da99ce5fcc91afc326ab6729569d0d2be203f",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "7dcc99f4b542a35da580932a87fd015a30b20f8abb51a5a0714082e04f4d947e",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "hmac-sha256",
+     "chain": "",
+     "hash": "14347d9d25136fd2b83fa7042cbeab6b8e3fba9fdd5105677e560df760e8c64a",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "d39cf3ee61d0f7c800ed68c4d04da99ce5fcc91afc326ab6729569d0d2be203f",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "hmac-sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "9ef2dede2a9ec83fd8593fd9f65fbb36fd499ecf41e9efc5501ca309e98ba208",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "14347d9d25136fd2b83fa7042cbeab6b8e3fba9fdd5105677e560df760e8c64a",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "key": "another secret, just as long",
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 4,
+    "firstSeq": 1,
+    "problems": [
+     {
+      "seq": 1,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 2,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 3,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 4,
+      "problem": "the hash does not match the content: the entry was changed"
+     }
+    ],
+    "head": {
+     "seq": 4,
+     "hash": "9ef2dede2a9ec83fd8593fd9f65fbb36fd499ecf41e9efc5501ca309e98ba208"
+    }
+   }
+  },
+  {
+   "name": "a signed record, checked without a key",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "hmac-sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "7dcc99f4b542a35da580932a87fd015a30b20f8abb51a5a0714082e04f4d947e",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "hmac-sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "d39cf3ee61d0f7c800ed68c4d04da99ce5fcc91afc326ab6729569d0d2be203f",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "7dcc99f4b542a35da580932a87fd015a30b20f8abb51a5a0714082e04f4d947e",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "hmac-sha256",
+     "chain": "",
+     "hash": "14347d9d25136fd2b83fa7042cbeab6b8e3fba9fdd5105677e560df760e8c64a",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "d39cf3ee61d0f7c800ed68c4d04da99ce5fcc91afc326ab6729569d0d2be203f",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "hmac-sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "9ef2dede2a9ec83fd8593fd9f65fbb36fd499ecf41e9efc5501ca309e98ba208",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "14347d9d25136fd2b83fa7042cbeab6b8e3fba9fdd5105677e560df760e8c64a",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 4,
+    "firstSeq": 1,
+    "problems": [
+     {
+      "seq": 1,
+      "problem": "the entry is signed with a key, and no key was given to check it with"
+     },
+     {
+      "seq": 2,
+      "problem": "the entry is signed with a key, and no key was given to check it with"
+     },
+     {
+      "seq": 3,
+      "problem": "the entry is signed with a key, and no key was given to check it with"
+     },
+     {
+      "seq": 4,
+      "problem": "the entry is signed with a key, and no key was given to check it with"
+     }
+    ],
+    "head": {
+     "seq": 4,
+     "hash": "9ef2dede2a9ec83fd8593fd9f65fbb36fd499ecf41e9efc5501ca309e98ba208"
+    }
+   }
+  },
+  {
+   "name": "an unsigned record, checked with a key",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "id": "ev_0005",
+     "input": {
+      "id": 5,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.625
+     },
+     "inputDigest": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+     "prev": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "rule": 1,
+     "seq": 5,
+     "time": "2026-12-11T09:00:05.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe",
+     "id": "ev_0006",
+     "input": {
+      "id": 6,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.75
+     },
+     "inputDigest": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+     "prev": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 6,
+     "time": "2026-12-11T09:00:06.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "key": "a secret that is long enough",
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 6,
+    "firstSeq": 1,
+    "problems": [
+     {
+      "seq": 1,
+      "problem": "the entry is not signed with the key, although a key was given"
+     },
+     {
+      "seq": 2,
+      "problem": "the entry is not signed with the key, although a key was given"
+     },
+     {
+      "seq": 3,
+      "problem": "the entry is not signed with the key, although a key was given"
+     },
+     {
+      "seq": 4,
+      "problem": "the entry is not signed with the key, although a key was given"
+     },
+     {
+      "seq": 5,
+      "problem": "the entry is not signed with the key, although a key was given"
+     },
+     {
+      "seq": 6,
+      "problem": "the entry is not signed with the key, although a key was given"
+     }
+    ],
+    "head": {
+     "seq": 6,
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe"
+    }
+   }
+  },
+  {
+   "name": "a signed record rewritten as an unsigned one, checked with the key",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "key": "a secret that is long enough",
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 4,
+    "firstSeq": 1,
+    "problems": [
+     {
+      "seq": 1,
+      "problem": "the entry is not signed with the key, although a key was given"
+     },
+     {
+      "seq": 2,
+      "problem": "the entry is not signed with the key, although a key was given"
+     },
+     {
+      "seq": 3,
+      "problem": "the entry is not signed with the key, although a key was given"
+     },
+     {
+      "seq": 4,
+      "problem": "the entry is not signed with the key, although a key was given"
+     }
+    ],
+    "head": {
+     "seq": 4,
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb"
+    }
+   }
+  },
+  {
+   "name": "things that are not entries",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    null,
+    "entry",
+    42,
+    [],
+    {}
+   ],
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 6,
+    "firstSeq": 1,
+    "problems": [
+     {
+      "seq": 2,
+      "problem": "the entry is not a JSON object"
+     },
+     {
+      "seq": 2,
+      "problem": "the entry is not a JSON object"
+     },
+     {
+      "seq": 2,
+      "problem": "the entry is not a JSON object"
+     },
+     {
+      "seq": 2,
+      "problem": "the entry is not a JSON object"
+     },
+     {
+      "seq": 2,
+      "problem": "the entry has no valid position (\"seq\")"
+     }
+    ],
+    "head": {
+     "seq": 1,
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8"
+    }
+   }
+  },
+  {
+   "name": "a position that is not a number",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": "2",
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 2,
+    "firstSeq": 1,
+    "problems": [
+     {
+      "seq": 2,
+      "problem": "the entry has no valid position (\"seq\")"
+     }
+    ],
+    "head": {
+     "seq": 1,
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8"
+    }
+   }
+  },
+  {
+   "name": "a hash in capital letters",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "A37E01B5504887B5A433097530856A4A764846C3A3FB82AD8C423B0D29D8D6F7",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 2,
+    "firstSeq": 1,
+    "problems": [
+     {
+      "seq": 2,
+      "problem": "the entry has no valid hash"
+     },
+     {
+      "seq": 2,
+      "problem": "the hash does not match the content: the entry was changed"
+     }
+    ],
+    "head": {
+     "seq": 2,
+     "hash": "A37E01B5504887B5A433097530856A4A764846C3A3FB82AD8C423B0D29D8D6F7"
+    }
+   }
+  },
+  {
+   "name": "an entry of a version this library does not know",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 2
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "user-ada",
+     "v": 1
+    }
+   ],
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 2,
+    "firstSeq": 1,
+    "problems": [
+     {
+      "seq": 1,
+      "problem": "the entry has an unknown format version (2)"
+     },
+     {
+      "seq": 1,
+      "problem": "the hash does not match the content: the entry was changed"
+     }
+    ],
+    "head": {
+     "seq": 2,
+     "hash": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7"
+    }
+   }
+  },
+  {
+   "name": "more problems than are listed",
+   "entries": [
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "id": "ev_0001",
+     "input": {
+      "id": 1,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.125
+     },
+     "inputDigest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+     "rule": 1,
+     "seq": 1,
+     "time": "2026-12-11T09:00:01.000Z",
+     "type": "action.allowed",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "id": "ev_0002",
+     "input": {
+      "id": 2,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.25
+     },
+     "inputDigest": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "prev": "531bf6f1f890599d69ee277d6592f5fe551b64376b6fbb43477eafc67eb7bcf8",
+     "rule": 1,
+     "seq": 2,
+     "time": "2026-12-11T09:00:02.000Z",
+     "type": "action.allowed",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "id": "ev_0003",
+     "input": {
+      "id": 3,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.375
+     },
+     "inputDigest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "prev": "a37e01b5504887b5a433097530856a4a764846c3a3fb82ad8c423b0d29d8d6f7",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 3,
+     "time": "2026-12-11T09:00:03.000Z",
+     "type": "action.denied",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "id": "ev_0004",
+     "input": {
+      "id": 4,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.5
+     },
+     "inputDigest": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+     "prev": "2e2f8261f2805aaa29b98dbd8cd097221e4f4587c3675349b3624a907397bbca",
+     "rule": 1,
+     "seq": 4,
+     "time": "2026-12-11T09:00:04.000Z",
+     "type": "action.allowed",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "id": "ev_0005",
+     "input": {
+      "id": 5,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.625
+     },
+     "inputDigest": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+     "prev": "4e56fd9a4768a6c962d9c5a02aeaa0a8e7ff798e82fe72db3f627d5cce0603cb",
+     "rule": 1,
+     "seq": 5,
+     "time": "2026-12-11T09:00:05.000Z",
+     "type": "action.allowed",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe",
+     "id": "ev_0006",
+     "input": {
+      "id": 6,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.75
+     },
+     "inputDigest": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+     "prev": "01eb8ddba8ee3ac76b25346d2c9add185fd0edc54eb204c67b5f41b96f8a8ee9",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 6,
+     "time": "2026-12-11T09:00:06.000Z",
+     "type": "action.denied",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "f043af19ea800814bf9529b411628727f741674934fb37ceffeee7dc9bf8ff31",
+     "id": "ev_0007",
+     "input": {
+      "id": 7,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 0.875
+     },
+     "inputDigest": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+     "prev": "2630df25f36218574b510fabaf6d53f9f1f6f4e6a4b32741db3cb0c959e2ddbe",
+     "rule": 1,
+     "seq": 7,
+     "time": "2026-12-11T09:00:07.000Z",
+     "type": "action.allowed",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "4f23d9bcc3ba7b9d9a6468bf5bbbfad3f408458a111c81c06a784a6d67ee196b",
+     "id": "ev_0008",
+     "input": {
+      "id": 8,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 1
+     },
+     "inputDigest": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+     "prev": "f043af19ea800814bf9529b411628727f741674934fb37ceffeee7dc9bf8ff31",
+     "rule": 1,
+     "seq": 8,
+     "time": "2026-12-11T09:00:08.000Z",
+     "type": "action.allowed",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "ce6dbebad46265187b4b38db943be7e2f70f1863259883a58434564c6d66b486",
+     "id": "ev_0009",
+     "input": {
+      "id": 9,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 1.125
+     },
+     "inputDigest": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+     "prev": "4f23d9bcc3ba7b9d9a6468bf5bbbfad3f408458a111c81c06a784a6d67ee196b",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 9,
+     "time": "2026-12-11T09:00:09.000Z",
+     "type": "action.denied",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "69f168edf5fb264367e38c446c81bb2c1acee87bd92386d354de73815e36a056",
+     "id": "ev_0010",
+     "input": {
+      "id": 10,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 1.25
+     },
+     "inputDigest": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5",
+     "prev": "ce6dbebad46265187b4b38db943be7e2f70f1863259883a58434564c6d66b486",
+     "rule": 1,
+     "seq": 10,
+     "time": "2026-12-11T09:00:10.000Z",
+     "type": "action.allowed",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "b46cbdda1ef649e3aa41b3b2266b9fcc069bf24edee868fcbc392a3843af09ee",
+     "id": "ev_0011",
+     "input": {
+      "id": 11,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 1.375
+     },
+     "inputDigest": "4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8",
+     "prev": "69f168edf5fb264367e38c446c81bb2c1acee87bd92386d354de73815e36a056",
+     "rule": 1,
+     "seq": 11,
+     "time": "2026-12-11T09:00:11.000Z",
+     "type": "action.allowed",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "057b3d84970f4d9ccacf8663184e1e75fd35d38f33119ce425a798d9da8cf84f",
+     "id": "ev_0012",
+     "input": {
+      "id": 12,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 1.5
+     },
+     "inputDigest": "6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918",
+     "prev": "b46cbdda1ef649e3aa41b3b2266b9fcc069bf24edee868fcbc392a3843af09ee",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 12,
+     "time": "2026-12-11T09:00:12.000Z",
+     "type": "action.denied",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "a2965567eabf16202fbd3cba03e453a9f5133abbdf46a61a76fc309ca2fce357",
+     "id": "ev_0013",
+     "input": {
+      "id": 13,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 1.625
+     },
+     "inputDigest": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+     "prev": "057b3d84970f4d9ccacf8663184e1e75fd35d38f33119ce425a798d9da8cf84f",
+     "rule": 1,
+     "seq": 13,
+     "time": "2026-12-11T09:00:13.000Z",
+     "type": "action.allowed",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "31c3176c3d376049cf0a111619a84e12bd30214805b3f7f94a33e7b8c19a0d59",
+     "id": "ev_0014",
+     "input": {
+      "id": 14,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 1.75
+     },
+     "inputDigest": "8527a891e224136950ff32ca212b45bc93f69fbb801c3b1ebedac52775f99e61",
+     "prev": "a2965567eabf16202fbd3cba03e453a9f5133abbdf46a61a76fc309ca2fce357",
+     "rule": 1,
+     "seq": 14,
+     "time": "2026-12-11T09:00:14.000Z",
+     "type": "action.allowed",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "200652e943b5fcd913541038452080d56eb7e08448866893c057f4e6d03fae08",
+     "id": "ev_0015",
+     "input": {
+      "id": 15,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 1.875
+     },
+     "inputDigest": "e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb",
+     "prev": "31c3176c3d376049cf0a111619a84e12bd30214805b3f7f94a33e7b8c19a0d59",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 15,
+     "time": "2026-12-11T09:00:15.000Z",
+     "type": "action.denied",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "2950e1cf6100351cd053f24aa09960a80fc2b13f4d1898c1dbf762cc894aa098",
+     "id": "ev_0016",
+     "input": {
+      "id": 16,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 2
+     },
+     "inputDigest": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+     "prev": "200652e943b5fcd913541038452080d56eb7e08448866893c057f4e6d03fae08",
+     "rule": 1,
+     "seq": 16,
+     "time": "2026-12-11T09:00:16.000Z",
+     "type": "action.allowed",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "a0ddc4c33956de95103027807aaf1997e438e520481be51705f8dad78e690b2a",
+     "id": "ev_0017",
+     "input": {
+      "id": 17,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 2.125
+     },
+     "inputDigest": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+     "prev": "2950e1cf6100351cd053f24aa09960a80fc2b13f4d1898c1dbf762cc894aa098",
+     "rule": 1,
+     "seq": 17,
+     "time": "2026-12-11T09:00:17.000Z",
+     "type": "action.allowed",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "61893eb95a0a946b72063cc6075cbc6a45a02099fe90234cdba744157b041a1a",
+     "id": "ev_0018",
+     "input": {
+      "id": 18,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 2.25
+     },
+     "inputDigest": "4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a",
+     "prev": "a0ddc4c33956de95103027807aaf1997e438e520481be51705f8dad78e690b2a",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 18,
+     "time": "2026-12-11T09:00:18.000Z",
+     "type": "action.denied",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "feb3d8f765ed5e67903e5be0f34b8a6232369d0eecc6e5490f6d82c12e9cbc36",
+     "id": "ev_0019",
+     "input": {
+      "id": 19,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 2.375
+     },
+     "inputDigest": "9400f1b21cb527d7fa3d3eabba93557a18ebe7a2ca4e471cfe5e4c5b4ca7f767",
+     "prev": "61893eb95a0a946b72063cc6075cbc6a45a02099fe90234cdba744157b041a1a",
+     "rule": 1,
+     "seq": 19,
+     "time": "2026-12-11T09:00:19.000Z",
+     "type": "action.allowed",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "a9895506959e47b38a853a4d2e4aae8f0d395dbb2c4a01e1174044e985627862",
+     "id": "ev_0020",
+     "input": {
+      "id": 20,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 2.5
+     },
+     "inputDigest": "f5ca38f748a1d6eaf726b8a42fb575c3c71f1864a8143301782de13da2d9202b",
+     "prev": "feb3d8f765ed5e67903e5be0f34b8a6232369d0eecc6e5490f6d82c12e9cbc36",
+     "rule": 1,
+     "seq": 20,
+     "time": "2026-12-11T09:00:20.000Z",
+     "type": "action.allowed",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "4565bd556a257fe9e5fd93503c8eaf869d90b5aefc6d3c26cefefaba951741c0",
+     "id": "ev_0021",
+     "input": {
+      "id": 21,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 2.625
+     },
+     "inputDigest": "6f4b6612125fb3a0daecd2799dfd6c9c299424fd920f9b308110a2c1fbd8f443",
+     "prev": "a9895506959e47b38a853a4d2e4aae8f0d395dbb2c4a01e1174044e985627862",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 21,
+     "time": "2026-12-11T09:00:21.000Z",
+     "type": "action.denied",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "7b23d428044c7b6714fba82c89113983cb6e3c60271fc0d28299e571d44678d3",
+     "id": "ev_0022",
+     "input": {
+      "id": 22,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 2.75
+     },
+     "inputDigest": "785f3ec7eb32f30b90cd0fcf3657d388b5ff4297f2f9716ff66e9b69c05ddd09",
+     "prev": "4565bd556a257fe9e5fd93503c8eaf869d90b5aefc6d3c26cefefaba951741c0",
+     "rule": 1,
+     "seq": 22,
+     "time": "2026-12-11T09:00:22.000Z",
+     "type": "action.allowed",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "28acde11def57722acda6f503a33bab75006fb82fc197cc3f0b9dfc18c1681bd",
+     "id": "ev_0023",
+     "input": {
+      "id": 23,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 2.875
+     },
+     "inputDigest": "535fa30d7e25dd8a49f1536779734ec8286108d115da5045d77f3b4185d8f790",
+     "prev": "7b23d428044c7b6714fba82c89113983cb6e3c60271fc0d28299e571d44678d3",
+     "rule": 1,
+     "seq": 23,
+     "time": "2026-12-11T09:00:23.000Z",
+     "type": "action.allowed",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "50d71b5e3143b5651406d456e67bafb866cfea249702308105322ecfc500f398",
+     "id": "ev_0024",
+     "input": {
+      "id": 24,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 3
+     },
+     "inputDigest": "c2356069e9d1e79ca924378153cfbbfb4d4416b1f99d41a2940bfdb66c5319db",
+     "prev": "28acde11def57722acda6f503a33bab75006fb82fc197cc3f0b9dfc18c1681bd",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 24,
+     "time": "2026-12-11T09:00:24.000Z",
+     "type": "action.denied",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "218191129fd29d499a136cf474758eb7a064f760cf8cd7ca0bc5dfa05a6e8280",
+     "id": "ev_0025",
+     "input": {
+      "id": 25,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 3.125
+     },
+     "inputDigest": "b7a56873cd771f2c446d369b649430b65a756ba278ff97ec81bb6f55b2e73569",
+     "prev": "50d71b5e3143b5651406d456e67bafb866cfea249702308105322ecfc500f398",
+     "rule": 1,
+     "seq": 25,
+     "time": "2026-12-11T09:00:25.000Z",
+     "type": "action.allowed",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "b397026995430c0ac5ea6bd72d4da310ed7efa3b1810949cf3acc17dd3e3d63d",
+     "id": "ev_0026",
+     "input": {
+      "id": 26,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 3.25
+     },
+     "inputDigest": "5f9c4ab08cac7457e9111a30e4664920607ea2c115a1433d7be98e97e64244ca",
+     "prev": "218191129fd29d499a136cf474758eb7a064f760cf8cd7ca0bc5dfa05a6e8280",
+     "rule": 1,
+     "seq": 26,
+     "time": "2026-12-11T09:00:26.000Z",
+     "type": "action.allowed",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "94a10e1086402008f33d7294414bdb206135e9a37253a925a3acd88b34ed542c",
+     "id": "ev_0027",
+     "input": {
+      "id": 27,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 3.375
+     },
+     "inputDigest": "670671cd97404156226e507973f2ab8330d3022ca96e0c93bdbdb320c41adcaf",
+     "prev": "b397026995430c0ac5ea6bd72d4da310ed7efa3b1810949cf3acc17dd3e3d63d",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 27,
+     "time": "2026-12-11T09:00:27.000Z",
+     "type": "action.denied",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "97e88706c29faceb9c7140828970847430f127deeb02ffa6ec551537e68eed09",
+     "id": "ev_0028",
+     "input": {
+      "id": 28,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 3.5
+     },
+     "inputDigest": "59e19706d51d39f66711c2653cd7eb1291c94d9b55eb14bda74ce4dc636d015a",
+     "prev": "94a10e1086402008f33d7294414bdb206135e9a37253a925a3acd88b34ed542c",
+     "rule": 1,
+     "seq": 28,
+     "time": "2026-12-11T09:00:28.000Z",
+     "type": "action.allowed",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "grant": "gr_0001",
+     "hash": "ab0555bea11399d59332951e5108fff5f7276c030ce3437767210aa3392e43a9",
+     "id": "ev_0029",
+     "input": {
+      "id": 29,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 3.625
+     },
+     "inputDigest": "35135aaa6cc23891b40cb3f378c53a17a1127210ce60e125ccf03efcfdaec458",
+     "prev": "97e88706c29faceb9c7140828970847430f127deeb02ffa6ec551537e68eed09",
+     "rule": 1,
+     "seq": 29,
+     "time": "2026-12-11T09:00:29.000Z",
+     "type": "action.allowed",
+     "user": "someone-else",
+     "v": 1
+    },
+    {
+     "action": "invoices.read",
+     "agent": "agent-books",
+     "alg": "sha256",
+     "chain": "",
+     "hash": "fe85d8c199de2d52e03f9156e65dad053759b034130ed3902730557a01b5d886",
+     "id": "ev_0030",
+     "input": {
+      "id": 30,
+      "note": "caf\u00e9 \ud83d\ude00",
+      "ratio": 3.75
+     },
+     "inputDigest": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+     "prev": "ab0555bea11399d59332951e5108fff5f7276c030ce3437767210aa3392e43a9",
+     "reason": {
+      "code": "not_allowed",
+      "message": "No rule of the grant allows \"invoices.read\"."
+     },
+     "seq": 30,
+     "time": "2026-12-11T09:00:30.000Z",
+     "type": "action.denied",
+     "user": "someone-else",
+     "v": 1
+    }
+   ],
+   "result": {
+    "ok": false,
+    "chain": "",
+    "checked": 30,
+    "firstSeq": 1,
+    "problems": [
+     {
+      "seq": 1,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 2,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 3,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 4,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 5,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 6,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 7,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 8,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 9,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 10,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 11,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 12,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 13,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 14,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 15,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 16,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 17,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 18,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 19,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 20,
+      "problem": "the hash does not match the content: the entry was changed"
+     },
+     {
+      "seq": 0,
+      "problem": "10 further problems are not listed"
+     }
+    ],
+    "head": {
+     "seq": 30,
+     "hash": "fe85d8c199de2d52e03f9156e65dad053759b034130ed3902730557a01b5d886"
+    }
+   }
+  }
+ ]
+}

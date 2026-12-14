@@ -1,0 +1,134 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typescript:
+    name: TypeScript (Node ${{ matrix.node }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: ['22', '24']
+    defaults:
+      run:
+        working-directory: typescript
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: typescript/package-lock.json
+
+      - run: npm ci
+
+      - name: Types
+        run: npm run typecheck
+
+      # Among the tests: the shared vectors in spec/vectors must be exactly
+      # what this library writes.
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: The package holds what it should
+        if: runner.os == 'Linux'
+        run: npm pack --dry-run
+
+  python:
+    name: Python ${{ matrix.python }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ['3.10', '3.11', '3.12', '3.13', '3.14']
+        include:
+          - os: windows-latest
+            python: '3.10'
+          - os: windows-latest
+            python: '3.14'
+          - os: macos-latest
+            python: '3.14'
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+
+      # Some tests run the two libraries against one database file, each
+      # carrying on where the other stopped. They need the TypeScript library.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: typescript/package-lock.json
+
+      - name: Build the TypeScript library
+        working-directory: typescript
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install
+        working-directory: python
+        run: python -m pip install -e ".[dev]"
+
+      - name: Test
+        working-directory: python
+        env:
+          # Without this, the tests that need Node are skipped when it is missing. Here that would be a mistake.
+          LEASH_KIT_REQUIRE_NODE: '1'
+        run: python -m pytest
+
+  examples:
+    name: Examples and documented calls
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - name: Build the TypeScript library
+        working-directory: typescript
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install what the examples need
+        run: |
+          npm ci --prefix examples/typescript
+          python -m pip install ./python -r examples/python/requirements.txt
+
+      - name: The TypeScript examples are well typed
+        working-directory: examples/typescript
+        run: npm run typecheck
+
+      # Every demo, in both languages, must print exactly what is kept in
+      # examples/expected, and every call the documentation shows must work.
+      - name: Run them
+        env:
+          PYTHON: python
+        run: node examples/check.mjs

@@ -1,0 +1,29 @@
+# Weekly pull requests for newer versions of what the tests and the examples
+# use, and of the GitHub Actions in the workflows. The libraries themselves
+# have no dependencies.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /typescript
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: npm
+    directory: /examples/typescript
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: pip
+    directory: /python
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: pip
+    directory: /examples/python
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
