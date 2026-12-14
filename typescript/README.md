@@ -10,8 +10,9 @@ dependencies. A Python library with the same behaviour can share its
 database.
 
 This page is the reference for the package. The repository has the
-[overview](../README.md), the [guide](../docs/guide.md) and
-[examples](../examples/README.md).
+[overview](https://github.com/Ehceyn/leash-kit#readme), the
+[guide](https://github.com/Ehceyn/leash-kit/blob/main/docs/guide.md) and
+[examples](https://github.com/Ehceyn/leash-kit/blob/main/examples/README.md).
 
 ## Install
 
