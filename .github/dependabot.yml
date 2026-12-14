@@ -7,11 +7,20 @@ updates:
     directory: /typescript
     schedule:
       interval: weekly
+    ignore:
+      # The types of Node follow the oldest Node the library supports (22), so
+      # that the compiler refuses anything that version does not have. They
+      # move to a newer major version when the supported Node does.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: npm
     directory: /examples/typescript
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: pip
     directory: /python
