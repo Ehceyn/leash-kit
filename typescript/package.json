@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "description": "Limits, approvals, a tamper-evident record and an off switch for AI agents that act inside your product.",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ehceyn/leash-kit.git",
+    "directory": "typescript"
+  },
+  "homepage": "https://github.com/Ehceyn/leash-kit#readme",
+  "bugs": {
+    "url": "https://github.com/Ehceyn/leash-kit/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=22.13"

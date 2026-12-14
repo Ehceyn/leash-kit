@@ -29,6 +29,11 @@ dependencies = []
 mcp = ["mcp>=2,<3"]
 dev = ["pytest>=8", "mcp>=2,<3", "trio>=0.25"]
 
+[project.urls]
+Homepage = "https://github.com/Ehceyn/leash-kit#readme"
+Repository = "https://github.com/Ehceyn/leash-kit"
+Issues = "https://github.com/Ehceyn/leash-kit/issues"
+
 [project.scripts]
 leash-kit = "leash_kit.cli:run"
 
