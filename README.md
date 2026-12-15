@@ -22,8 +22,8 @@ It runs entirely inside your own systems. There is no service to sign up for
 and nothing leaves your servers. There are two libraries, for TypeScript and
 for Python, that behave the same and can share one database.
 
-> **Status: version 0.1.1, not yet published.** The packages are not on npm
-> or PyPI yet. Until they are, install from a checkout: see
+> **Version 0.1.1.** On [npm](https://www.npmjs.com/package/leash-kit) and
+> on [PyPI](https://pypi.org/project/leash-kit/) as `leash-kit`: see
 > [Install](#install).
 
 ## What it looks like
@@ -256,14 +256,12 @@ changes.
 Node 22.13 or newer, or Python 3.10 or newer. Neither library needs any
 other package. The MCP adapters use the MCP SDK you already have.
 
-Once the packages are published:
-
 ```
 npm install leash-kit
 pip install leash-kit            # pip install "leash-kit[mcp]" brings the MCP SDK too
 ```
 
-Until then, from a checkout of this repository:
+Or build it from a checkout of this repository:
 
 ```
 cd typescript && npm install && npm pack     # builds, and writes leash-kit-0.1.1.tgz
