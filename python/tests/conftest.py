@@ -10,8 +10,17 @@ import pytest
 
 from leash_kit.canonical import canonicalize
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
-VECTORS = ROOT / "spec" / "vectors"
+PYTHON = pathlib.Path(__file__).resolve().parents[1]
+ROOT = PYTHON.parent
+
+
+def _vectors() -> pathlib.Path:
+    """In the repository the vectors are in ``spec/``, beside ``python/``. A source archive carries its own copy."""
+    own = PYTHON / "spec" / "vectors"
+    return own if own.is_dir() else ROOT / "spec" / "vectors"
+
+
+VECTORS = _vectors()
 
 
 def load(name: str) -> Any:

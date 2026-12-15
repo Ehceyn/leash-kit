@@ -97,6 +97,42 @@ jobs:
           LEASH_KIT_REQUIRE_NODE: '1'
         run: python -m pytest
 
+  python-archive:
+    name: Python source archive
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - name: Build it
+        run: |
+          python -m pip install build
+          python -m build --sdist --outdir archive python
+
+      # The archive carries the tests, so it must carry the vectors they read.
+      # Away from the repository there is no spec/vectors beside it to find.
+      - name: Unpack it away from the repository
+        run: |
+          mkdir "$RUNNER_TEMP/unpacked"
+          tar -xzf archive/leash_kit-*.tar.gz -C "$RUNNER_TEMP/unpacked" --strip-components=1
+          diff -r spec/vectors "$RUNNER_TEMP/unpacked/spec/vectors"
+
+      - name: Build from the unpacked archive, and get the same files
+        run: |
+          cd "$RUNNER_TEMP/unpacked"
+          python -m build --outdir "$RUNNER_TEMP/again"
+          diff <(tar -tzf "$GITHUB_WORKSPACE"/archive/leash_kit-*.tar.gz | sort) <(tar -tzf "$RUNNER_TEMP"/again/leash_kit-*.tar.gz | sort)
+
+      # The tests that need the TypeScript library are skipped here: it is not in the archive.
+      - name: Run the tests in it
+        run: |
+          cd "$RUNNER_TEMP/unpacked"
+          python -m pip install ".[dev]"
+          python -m pytest
+
   examples:
     name: Examples and documented calls
     runs-on: ubuntu-latest

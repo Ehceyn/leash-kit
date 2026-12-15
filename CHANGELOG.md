@@ -1,5 +1,11 @@
 # Changes
 
+## Not yet released
+
+- The Python source archive now carries the test vectors (`spec/vectors`), so
+  the tests packed in it run on their own. In 0.1.0, 26 of them could not find
+  the vectors outside the repository. The library and the wheel are unchanged.
+
 ## 0.1.0
 
 The first version. Two libraries, for TypeScript and for Python, that behave

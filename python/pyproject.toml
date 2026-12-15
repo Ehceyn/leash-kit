@@ -41,7 +41,11 @@ leash-kit = "leash_kit.cli:run"
 packages = ["src/leash_kit"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "README.md", "LICENSE"]
+# "spec" holds the test vectors. In the repository they are beside python/, not in it:
+# hatch_build.py brings them in. In an unpacked archive they are already here.
+include = ["src", "tests", "spec", "README.md", "LICENSE"]
+
+[tool.hatch.build.targets.sdist.hooks.custom]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
