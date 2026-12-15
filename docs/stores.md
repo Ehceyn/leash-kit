@@ -18,10 +18,8 @@ The exact layout of what is stored is in
 
 ### PostgresStore
 
-A PostgreSQL database that any number of servers share.
-
-> Newer than version 0.1.1: until the next release it is only in the
-> repository. Build from a checkout to use it.
+A PostgreSQL database that any number of servers share. New in version
+0.2.0.
 
 ```ts
 import pg from 'pg';

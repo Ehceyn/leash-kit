@@ -22,10 +22,9 @@ It runs entirely inside your own systems. There is no service to sign up for
 and nothing leaves your servers. There are two libraries, for TypeScript and
 for Python, that behave the same and can share one database.
 
-> **Version 0.1.1.** On [npm](https://www.npmjs.com/package/leash-kit) and
+> **Version 0.2.0.** On [npm](https://www.npmjs.com/package/leash-kit) and
 > on [PyPI](https://pypi.org/project/leash-kit/) as `leash-kit`: see
-> [Install](#install). The store for PostgreSQL is newer than that version:
-> until the next release it is only in this repository.
+> [Install](#install).
 
 ## What it looks like
 
@@ -262,11 +261,14 @@ npm install leash-kit
 pip install leash-kit            # pip install "leash-kit[mcp]" brings the MCP SDK too
 ```
 
+If a registry does not have the newest version yet, its files are on the
+[releases page](https://github.com/Ehceyn/leash-kit/releases).
+
 Or build it from a checkout of this repository:
 
 ```
-cd typescript && npm install && npm pack     # builds, and writes leash-kit-0.1.1.tgz
-npm install /path/to/leash-kit-0.1.1.tgz     # in your own project
+cd typescript && npm install && npm pack     # builds, and writes leash-kit-0.2.0.tgz
+npm install /path/to/leash-kit-0.2.0.tgz     # in your own project
 
 pip install /path/to/this/repository/python  # pip install "/path/to/this/repository/python[mcp]" brings the MCP SDK too
 ```

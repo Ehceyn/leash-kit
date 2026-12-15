@@ -1,6 +1,6 @@
 # Changes
 
-## Not released yet
+## 0.2.0
 
 - **A store for PostgreSQL**, in both libraries: `PostgresStore`. For a
   product that runs on more than one server. It takes the connection pool

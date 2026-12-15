@@ -1,6 +1,6 @@
 {
   "name": "leash-kit",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Limits, approvals, a tamper-evident record and an off switch for AI agents that act inside your product.",
   "license": "Apache-2.0",
   "repository": {

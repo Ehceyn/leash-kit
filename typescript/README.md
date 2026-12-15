@@ -5,9 +5,9 @@ work inside it, with limits: a grant that says what an agent may do, a
 person to ask before risky actions, a record of every action that shows if
 it was edited, and an off switch.
 
-It runs inside your own server. It makes no network connection and has no
-dependencies. A Python library with the same behaviour can share its
-database.
+It runs inside your own server. It makes no network connection of its own
+and has no dependencies. A Python library with the same behaviour can share
+its database.
 
 This page is the reference for the package. The repository has the
 [overview](https://github.com/Ehceyn/leash-kit#readme), the
@@ -159,8 +159,7 @@ the SQLite that ships with Node. `SQLITE_SCHEMA` is the tables it creates.
 that runs on more than one server. `pool` is a `Pool` from the `pg` package,
 which you install yourself, or anything else with the same `query` method.
 `await store.setup()` creates the tables; `POSTGRES_SCHEMA` is those tables,
-for your own migrations. Newer than version 0.1.1: until the next release it
-is only in the repository. See
+for your own migrations. New in version 0.2.0. See
 [docs/stores.md](https://github.com/Ehceyn/leash-kit/blob/main/docs/stores.md).
 
 ### `leash-kit/testing`
