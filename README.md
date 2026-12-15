@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/banner-dark.svg">
+  <img src="brand/banner-light.svg" width="100%" alt="leash-kit. Limits, approvals, a record and an off switch for AI agents.">
+</picture>
+
 # leash-kit
 
 leash-kit is a library a software company adds to its product so that its
