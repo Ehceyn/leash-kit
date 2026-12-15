@@ -220,7 +220,7 @@ const leash = new Leash({ store, recordKey: process.env.LEASH_RECORD_KEY });
 The key is at least 16 bytes; 32 random bytes is a good key. Keep it apart
 from the database, where you keep your other secrets.
 
-**There is no changing the key in 0.1.0.** A record is checked with one key.
+**There is no changing the key in this version.** A record is checked with one key.
 Choose whether to sign before the first entry, and keep the key for as long
 as you keep the record.
 
@@ -269,7 +269,7 @@ What `args` returns does not pass through `redact`. Leave secrets out of it.
 
 - The record grows by one or two entries per call, and a few more when a
   person is asked. Plan for its size as you do for any log.
-- **The kit never trims the record, and 0.1.0 has no way to trim it.** Do
+- **The kit never trims the record, and this version has no way to trim it.** Do
   not delete entries from the store: a record that no longer starts at
   entry 1, or has a hole, does not pass the check of the stored record. You
   can export a record, check the export and archive the file at any time;

@@ -19,7 +19,7 @@ from .sqlite import SQLITE_SCHEMA, SqliteStore
 from .store import MemoryStore, Store, StoredItem
 from .types import Allowed, Approval, Decision, Denied, Done, Grant, LimitUsage, Pending, Principal
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "GENESIS",

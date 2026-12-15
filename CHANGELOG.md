@@ -1,10 +1,13 @@
 # Changes
 
-## Not yet released
+## 0.1.1
 
 - The Python source archive now carries the test vectors (`spec/vectors`), so
   the tests packed in it run on their own. In 0.1.0, 26 of them could not find
-  the vectors outside the repository. The library and the wheel are unchanged.
+  the vectors outside the repository.
+
+Both libraries behave exactly as in 0.1.0. Nothing in them changed but the
+version number.
 
 ## 0.1.0
 
