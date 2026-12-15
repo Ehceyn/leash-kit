@@ -2,17 +2,33 @@
 //
 //   node node_side.mjs <folder of the built library> <command> <database> <data.json> <export file>
 //
-// It does to a SQLite file what the Python half does, and prints what it found as JSON.
+// It does to a database what the Python half does, and prints what it found as JSON.
+// The database is a SQLite file, or the address of a PostgreSQL server.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const [dist, command, dbFile, dataFile, exportFile] = process.argv.slice(2);
+const [dist, command, database, dataFile, exportFile] = process.argv.slice(2);
 const { Leash, callDigest } = await import(pathToFileURL(join(dist, 'index.js')).href);
-const { SqliteStore } = await import(pathToFileURL(join(dist, 'stores', 'sqlite.js')).href);
+
+async function open(address) {
+  if (/^postgres(ql)?:\/\//.test(address)) {
+    const { PostgresStore } = await import(pathToFileURL(join(dist, 'stores', 'postgres.js')).href);
+    // The library does not need the pg package: a product brings its own. The TypeScript project has it for its tests.
+    const pg = createRequire(join(dist, '..', 'package.json'))('pg');
+    const pool = new pg.Pool({ connectionString: address, max: 4 });
+    const store = new PostgresStore(pool);
+    await store.setup();
+    return { store, close: () => pool.end() };
+  }
+  const { SqliteStore } = await import(pathToFileURL(join(dist, 'stores', 'sqlite.js')).href);
+  const store = new SqliteStore(address);
+  return { store, close: () => store.close() };
+}
 
 const data = JSON.parse(readFileSync(dataFile, 'utf8'));
-const store = new SqliteStore(dbFile);
+const { store, close } = await open(database);
 const leash = new Leash({ store, recordKey: data.key });
 const tenantId = data.grant.tenantId;
 const who = { agentId: data.grant.agentId, userId: data.grant.userId, tenantId };
@@ -70,5 +86,5 @@ if (command === 'start') {
 } else {
   throw new Error(`unknown command ${command}`);
 }
-store.close();
+await close();
 process.stdout.write(JSON.stringify(out));

@@ -14,6 +14,7 @@ from .identity import principal_from_claims
 from .leash import Leash
 from .limits import describe_limit
 from .policy import Verdict, check_limits, check_rules, evaluate_rules
+from .postgres import POSTGRES_SCHEMA, PostgresStore
 from .record import GENESIS, Checkpoint, RecordLog, Verifier, VerifyProblem, VerifyResult, verify_entries
 from .sqlite import SQLITE_SCHEMA, SqliteStore
 from .store import MemoryStore, Store, StoredItem
@@ -24,6 +25,7 @@ __version__ = "0.1.1"
 __all__ = [
     "GENESIS",
     "KEEP",
+    "POSTGRES_SCHEMA",
     "SQLITE_SCHEMA",
     "Allowed",
     "Approval",
@@ -40,6 +42,7 @@ __all__ = [
     "LimitUsage",
     "MemoryStore",
     "Pending",
+    "PostgresStore",
     "Principal",
     "RecordLog",
     "SqliteStore",

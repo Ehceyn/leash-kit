@@ -24,7 +24,8 @@
     "permissions",
     "approvals",
     "human-in-the-loop",
-    "audit-log"
+    "audit-log",
+    "postgresql"
   ],
   "exports": {
     ".": {
@@ -38,6 +39,10 @@
     "./sqlite": {
       "types": "./dist/stores/sqlite.d.ts",
       "default": "./dist/stores/sqlite.js"
+    },
+    "./postgres": {
+      "types": "./dist/stores/postgres.d.ts",
+      "default": "./dist/stores/postgres.js"
     },
     "./testing": {
       "types": "./dist/testing.d.ts",
@@ -66,6 +71,8 @@
     "@modelcontextprotocol/sdk": "1.32.2",
     "@modelcontextprotocol/server": "2.5.0",
     "@types/node": "^22.13.0",
+    "@types/pg": "8.23.1",
+    "pg": "8.23.1",
     "typescript": "~7.0.2",
     "zod": "^4.6.7"
   }

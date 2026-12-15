@@ -8,6 +8,7 @@ import { isObject } from '../src/canonical.js';
 import { LeashError } from '../src/errors.js';
 import { Leash } from '../src/leash.js';
 import { MemoryStore } from '../src/stores/memory.js';
+import type { Store } from '../src/store.js';
 import type { ActionOptions, Json, JsonObject } from '../src/types.js';
 
 export interface ActionSpec {
@@ -76,8 +77,8 @@ function actionOptions(spec: ActionSpec): ActionOptions {
   return options;
 }
 
-export async function runScenario(scenario: Scenario): Promise<ScenarioOutcome> {
-  const store = new MemoryStore();
+/** Runs a scenario on a fresh store: one in memory, unless another is given. */
+export async function runScenario(scenario: Scenario, store: Store = new MemoryStore()): Promise<ScenarioOutcome> {
   let time = Date.parse(scenario.start);
   let counter = 0;
   const problems: string[] = [];

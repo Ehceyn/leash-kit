@@ -1,5 +1,23 @@
 # Changes
 
+## Not released yet
+
+- **A store for PostgreSQL**, in both libraries: `PostgresStore`. For a
+  product that runs on more than one server. It takes the connection pool
+  the product already has (`pg` in TypeScript, psycopg 3 in Python), so the
+  kit still installs no database driver. Any number of servers, in either
+  language, can share one database. Tested on PostgreSQL 15 to 19.
+  - TypeScript: `import { PostgresStore } from 'leash-kit/postgres'`.
+  - Python: `from leash_kit import PostgresStore`, and
+    `pip install "leash-kit[postgres]"` for psycopg.
+  - [docs/stores.md](docs/stores.md) has the details, and the database
+    permissions under which the application cannot change the record.
+- The guide for stores no longer carries an untested sketch for PostgreSQL.
+  The statements it shows are the ones the new store runs.
+- The README now says what happens when more than about a hundred calls for
+  one grant with limits arrive at the same instant: the rest fail with
+  `conflict`. This was so in 0.1.0 and 0.1.1 and is unchanged.
+
 ## 0.1.1
 
 - The Python source archive now carries the test vectors (`spec/vectors`), so

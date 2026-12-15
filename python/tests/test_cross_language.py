@@ -1,12 +1,15 @@
 """The TypeScript library and the Python library, taking turns on the same data.
 
-One writes a SQLite file and an exported record; the other reads them, checks
-them and carries on; then the first looks again. Both command lines are run
-over the same files and must print the same bytes.
+One writes a database and an exported record; the other reads them, checks
+them and carries on; then the first looks again. The database is a SQLite
+file, and then a PostgreSQL server. Both command lines are run over the same
+files and must print the same bytes.
 
 These tests need Node and the built TypeScript library (``npm run build`` in
 ``typescript/``). Without them they are skipped, unless the environment
 variable ``LEASH_KIT_REQUIRE_NODE`` is set: then their absence is an error.
+The ones on PostgreSQL also need a server (see postgres_server.py) and the
+packages that ``npm ci`` installs in ``typescript/``.
 """
 
 from __future__ import annotations
@@ -20,8 +23,9 @@ import sys
 
 import pytest
 
-from leash_kit import Leash, Principal, SqliteStore, call_digest
+from leash_kit import Leash, PostgresStore, Principal, SqliteStore, call_digest
 
+import postgres_server
 from conftest import ROOT, same
 from helpers import python, python_env
 
@@ -47,6 +51,41 @@ if os.environ.get("LEASH_KIT_REQUIRE_NODE") and not _node_is_usable():
     raise RuntimeError("LEASH_KIT_REQUIRE_NODE is set, and Node 22.13 or later with typescript/dist was not found")
 
 pytestmark = pytest.mark.skipif(not _node_is_usable(), reason="needs Node 22.13 or later and typescript/dist")
+
+
+@pytest.fixture(params=["sqlite", "postgres"])
+def databases(request, tmp_path):
+    """Gives a fresh database for a name: a SQLite file, or a schema of its own on a PostgreSQL server."""
+    if request.param == "sqlite":
+        return lambda name: str(tmp_path / (name + ".db"))
+    if postgres_server.URL is None:
+        pytest.skip("set LEASH_KIT_POSTGRES_URL to run this")
+    if not (ROOT / "typescript" / "node_modules" / "pg").is_dir():
+        if os.environ.get("LEASH_KIT_REQUIRE_NODE") and os.environ.get("LEASH_KIT_REQUIRE_POSTGRES"):
+            raise RuntimeError("the pg package is not in typescript/node_modules: run npm ci there")
+        pytest.skip("needs the pg package in typescript/node_modules")
+    server = request.getfixturevalue("postgres")
+    made: dict[str, str] = {}
+
+    def database(name: str) -> str:
+        if name not in made:
+            made[name] = server.address(server.schema())
+        return made[name]
+
+    return database
+
+
+def open_store(database: str):
+    """The store on a database, and what closes it. As in node_side.mjs."""
+    if database.startswith(("postgres://", "postgresql://")):
+        from psycopg_pool import ConnectionPool
+
+        pool = ConnectionPool(database, min_size=1, max_size=4, kwargs={"autocommit": True}, open=True)
+        store = PostgresStore(pool)
+        store.setup()
+        return store, pool.close
+    store = SqliteStore(database)
+    return store, store.close
 
 AWKWARD = "Zo\xeb \u20ac\u2028 \U0001f511 \"quoted\" \\ tab\t"
 
@@ -123,7 +162,7 @@ def python_side(command: str, db_file: str, data_file: str, export_file: str):
     grant_data = data["grant"]
     tenant_id = grant_data["tenantId"]
     who = Principal(grant_data["agentId"], grant_data["userId"], tenant_id)
-    store = SqliteStore(db_file)
+    store, close = open_store(db_file)
     leash = Leash(store, record_key=data["key"])
 
     def calls(items):
@@ -174,7 +213,7 @@ def python_side(command: str, db_file: str, data_file: str, export_file: str):
         assert command == "look"
         return state([])
     finally:
-        store.close()
+        close()
 
 
 SIDES = {"node": node_side, "python": python_side}
@@ -185,8 +224,8 @@ def outcomes(results):
 
 
 @pytest.mark.parametrize("first, second", [("node", "python"), ("python", "node")])
-def test_one_side_carries_on_where_the_other_stopped(tmp_path, first, second):
-    db_file = str(tmp_path / "shared.db")
+def test_one_side_carries_on_where_the_other_stopped(tmp_path, databases, first, second):
+    db_file = databases("shared")
     data_file = write_data(tmp_path)
 
     def export(name: str) -> str:
@@ -207,7 +246,7 @@ def test_one_side_carries_on_where_the_other_stopped(tmp_path, first, second):
     ]
     assert started["verify"]["ok"] is True
 
-    # 2. The other side reads the same file, and finds exactly the same things in it.
+    # 2. The other side reads the same database, and finds exactly the same things in it.
     seen = SIDES[second]("look", db_file, data_file, export("seen"))
     for part in ("grant", "usage", "approvals", "checkpoint", "verify", "digests"):
         same(seen[part], started[part])
@@ -245,10 +284,10 @@ def test_one_side_carries_on_where_the_other_stopped(tmp_path, first, second):
     assert text("after").startswith(text("started")), "what was on record before is still there, unchanged"
 
 
-def test_both_sides_decide_the_same_way_from_the_same_start(tmp_path):
+def test_both_sides_decide_the_same_way_from_the_same_start(tmp_path, databases):
     results = {}
     for side in ("node", "python"):
-        db_file = str(tmp_path / (side + ".db"))
+        db_file = databases(side)
         started = SIDES[side]("start", db_file, write_data(tmp_path), str(tmp_path / (side + "-1.jsonl")))
         continued = SIDES[side]("continue", db_file, write_data(tmp_path), str(tmp_path / (side + "-2.jsonl")))
         results[side] = {
@@ -345,18 +384,26 @@ def test_both_command_lines_say_the_same_about_the_same_files(tmp_path):
         assert b"\r" not in from_python.stdout
 
 
-def test_node_and_python_processes_share_one_file_and_hold_the_limit_together(tmp_path):
-    db_file = str(tmp_path / "busy.db")
+def test_node_and_python_processes_share_one_database_and_hold_the_limit_together(tmp_path, databases):
+    db_file = databases("busy")
     grant = dict(GRANT, rules=[{"action": "*", "effect": "allow"}], limits=[{"max": 20, "per": "grant"}])
     data_file = write_data(tmp_path, grant=grant, first=[], second=[], rounds=12)
     python_side("start", db_file, data_file, str(tmp_path / "start.jsonl"))
 
     work = (
         "import json, sys\n"
-        "from leash_kit import Leash, Principal, SqliteStore\n"
+        "from leash_kit import Leash, PostgresStore, Principal, SqliteStore\n"
         "data = json.load(open(sys.argv[2], encoding='utf-8'))\n"
         "grant = data['grant']\n"
-        "leash = Leash(SqliteStore(sys.argv[1]), record_key=data['key'])\n"
+        "if sys.argv[1].startswith('postgres'):\n"
+        "    from psycopg_pool import ConnectionPool\n"
+        "    pool = ConnectionPool(sys.argv[1], kwargs={'autocommit': True}, open=True)\n"
+        "    store, close = PostgresStore(pool), pool.close\n"
+        "    store.setup()\n"
+        "else:\n"
+        "    store = SqliteStore(sys.argv[1])\n"
+        "    close = store.close\n"
+        "leash = Leash(store, record_key=data['key'])\n"
         "who = Principal(grant['agentId'], grant['userId'], grant['tenantId'])\n"
         "count = 0\n"
         "for n in range(data['rounds']):\n"
@@ -364,6 +411,7 @@ def test_node_and_python_processes_share_one_file_and_hold_the_limit_together(tm
         "    if decision.status == 'allowed':\n"
         "        decision.complete()\n"
         "        count += 1\n"
+        "close()\n"
         "print(json.dumps({'count': count}))\n"
     )
     workers = []

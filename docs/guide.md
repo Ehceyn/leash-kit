@@ -65,8 +65,8 @@ typing mistake such as `invoices.raed` is caught when the grant is made and
 not when the agent is turned away. Define all of them or none: guarding a
 tool does not define its action for you.
 
-`SqliteStore` is right for one machine. For several machines, see
-[stores.md](stores.md).
+`SqliteStore` is right for one machine. For several machines there is
+`PostgresStore`: see [stores.md](stores.md).
 
 ## 3. Put each tool behind the guard
 

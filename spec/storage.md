@@ -225,9 +225,66 @@ INSERT OR IGNORE INTO leash_meta (name, value) VALUES ('version', 0);
 
 Several threads and several processes on one machine, in either language,
 can share one file. SQLite's locking does not work reliably on network file
-systems; for several machines, write a store on a database server.
+systems; for several machines, use a store on a database server (section 7).
 
-## 7. Writing your own store
+## 7. PostgreSQL
+
+`PostgresStore` in both libraries works on these tables. Its `setup` creates
+them, and the same text is exported as `POSTGRES_SCHEMA` for a product that
+creates its tables in migrations.
+
+```sql
+CREATE SEQUENCE IF NOT EXISTS leash_version;
+CREATE TABLE IF NOT EXISTS leash_items (
+  key     text COLLATE "C" PRIMARY KEY,
+  value   text NOT NULL,
+  version bigint NOT NULL
+);
+CREATE TABLE IF NOT EXISTS leash_record (
+  chain text COLLATE "C" NOT NULL,
+  seq   bigint NOT NULL CHECK (seq >= 1),
+  entry text NOT NULL,
+  PRIMARY KEY (chain, seq)
+);
+CREATE TABLE IF NOT EXISTS leash_meta (
+  name  text PRIMARY KEY,
+  value bigint NOT NULL
+);
+INSERT INTO leash_meta (name, value) VALUES ('schema', 1) ON CONFLICT (name) DO NOTHING;
+```
+
+- `value` and `entry` hold canonical text (section 1 of
+  [record-format.md](record-format.md)), as in SQLite. They are `text` and
+  not `jsonb`: `jsonb` cannot hold every string JSON can, and does not keep
+  the text as it was written.
+- Keys and chain names are compared byte by byte (`COLLATE "C"`), whatever
+  the collation of the database. The database's encoding must be UTF8, so
+  that the order of the bytes is the order of the code points.
+- Versions come from the sequence `leash_version`: one counter for the whole
+  database. A version that was drawn and not used is skipped. The sequence
+  must never be set back: a version would repeat.
+- PostgreSQL's `text` cannot hold the character U+0000. Keys and chain names
+  never contain it (section 2). In a value it is written as the six
+  characters `\u0000`, as canonical text writes every control character.
+- The `schema` row of `leash_meta` is the number of this layout, 1. `setup`
+  refuses tables with another number.
+- Every operation is one statement, so it is complete or absent whatever the
+  connection's transaction settings are:
+  - `put` with expected version 0 is an `INSERT ... ON CONFLICT (key) DO
+    NOTHING`. Any other `put` is an `UPDATE ... WHERE key = $1 AND version
+    = $3`. `delete` is a `DELETE` with the same condition. Each succeeded
+    when it changed one row.
+  - `append` is one `INSERT` that selects its row only when the position is
+    one more than the chain's last. The primary key settles two entries
+    offered for the same position.
+- At the isolation levels "repeatable read" and "serializable" the database
+  can cancel a write that lost to another (SQLSTATE 40001). The store
+  answers that the write did not happen. Any other error is let through.
+
+Any number of servers, in either language, can share one database. They must
+connect to the primary: a write has to be visible to the next read.
+
+## 8. Writing your own store
 
 A table for items with a version column and a table for entries with a
 primary key on `(chain, seq)` is all it takes. In SQL, `put` is

@@ -45,3 +45,17 @@ def same(actual: Any, expected: Any) -> None:
 @pytest.fixture
 def vectors():
     return load
+
+
+@pytest.fixture
+def postgres():
+    """A PostgreSQL server to test against. See postgres_server.py for what it needs."""
+    import postgres_server
+
+    if postgres_server.URL is None:
+        pytest.skip("set LEASH_KIT_POSTGRES_URL to run this")
+    server = postgres_server.Server(postgres_server.URL)
+    try:
+        yield server
+    finally:
+        server.clean_up()

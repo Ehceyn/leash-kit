@@ -6,9 +6,13 @@
  *   node guide-check.ts
  */
 import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
+
+import pg from 'pg';
 
 import { Leash, LeashError, MemoryStore, NotJsonError, httpAnswerFor, principalFromClaims, toJson, verifyEntries, type Approval, type Principal, type RecordEntry } from 'leash-kit';
 import { guardTool, principalFromAuthInfo, toolResultFor } from 'leash-kit/mcp';
+import { POSTGRES_SCHEMA, PostgresStore } from 'leash-kit/postgres';
 import { SqliteStore } from 'leash-kit/sqlite';
 import { checkStore } from 'leash-kit/testing';
 
@@ -195,6 +199,39 @@ assert.throws(() => toJson(2n ** 53n + 1n), NotJsonError);
 
 await checkStore(() => new MemoryStore());
 await checkStore(() => new SqliteStore(':memory:', { busyTimeoutMs: 1000 }));
+
+// The store on PostgreSQL needs a server. Give its address in LEASH_KIT_POSTGRES_URL. Without it
+// this part is left out, unless LEASH_KIT_REQUIRE_POSTGRES is set: then its absence is an error.
+const databaseUrl = process.env.LEASH_KIT_POSTGRES_URL;
+if (databaseUrl === undefined) {
+  if (process.env.LEASH_KIT_REQUIRE_POSTGRES) throw new Error('LEASH_KIT_REQUIRE_POSTGRES is set, and LEASH_KIT_POSTGRES_URL is not');
+} else {
+  // It works in a schema of its own, which is dropped afterwards.
+  const schema = `leash_guide_${randomBytes(6).toString('hex')}`;
+  const owner = new pg.Pool({ connectionString: databaseUrl, max: 1 });
+  await owner.query(`CREATE SCHEMA ${schema}`);
+  const pool = new pg.Pool({ connectionString: databaseUrl, options: `-c search_path=${schema}` });
+  try {
+    const store = new PostgresStore(pool);
+    await store.setup(); // creates the tables if they are not there yet
+    await store.setup();
+    // In migrations: the same tables, as text. Applying it again changes nothing.
+    await pool.query(POSTGRES_SCHEMA);
+
+    const onPostgres = new Leash({ store });
+    const reader: Principal = { agentId: 'books-assistant', userId: 'ada' };
+    await onPostgres.grants.create({ ...reader, rules: [{ action: 'invoices.read', effect: 'allow' }], limits: [{ max: 1, per: 'grant' }] });
+    const read = await onPostgres.run({ principal: reader, action: 'invoices.read', input: {} }, () => 'read');
+    assert.equal(read.status, 'done');
+    const again = await onPostgres.authorize({ principal: reader, action: 'invoices.read', input: {} });
+    assert.equal(again.status, 'denied');
+    assert.equal((await onPostgres.record.verify()).ok, true);
+  } finally {
+    await pool.end();
+    await owner.query(`DROP SCHEMA ${schema} CASCADE`);
+    await owner.end();
+  }
+}
 
 assert.deepEqual(problems, []);
 console.log('ok');

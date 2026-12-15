@@ -8,13 +8,14 @@ most welcome kind.
 
 ### 1. A store for another database
 
-The kit ships stores for SQLite and for memory. Anything that runs on
-several machines needs a store on a database server, and there is none yet.
+The kit ships stores for PostgreSQL, for SQLite and for memory. A product
+that keeps its data in MySQL, SQL Server, DynamoDB or another database
+needs one more.
 
-[docs/stores.md](docs/stores.md) says what a store must do, with a sketch
-for PostgreSQL. A store is accepted when it passes the check that ships with
-the kit (`checkStore` in TypeScript, `check_store` in Python) against the
-real database, in a test that others can run.
+[docs/stores.md](docs/stores.md) says what a store must do, and the
+PostgreSQL store shows one way to do it. A store is accepted when it passes
+the check that ships with the kit (`checkStore` in TypeScript, `check_store`
+in Python) against the real database, in a test that others can run.
 
 ### 2. A correction to the login provider table
 
@@ -49,9 +50,23 @@ pip install -e ".[dev]"
 pytest
 ```
 
-Some Python tests run the two libraries against one database file. They
-need Node and a built TypeScript library (`npm run build`), and are skipped
+Some Python tests run the two libraries against one database. They need
+Node and a built TypeScript library (`npm run build`), and are skipped
 without them. Set `LEASH_KIT_REQUIRE_NODE=1` to make that an error instead.
+
+**The tests of the PostgreSQL store** need a PostgreSQL server, 15 or
+newer. Give its address to either test suite:
+
+```
+LEASH_KIT_POSTGRES_URL=postgres://postgres:password@127.0.0.1:5432/postgres npm test
+LEASH_KIT_POSTGRES_URL=postgres://postgres:password@127.0.0.1:5432/postgres pytest
+```
+
+The role must be allowed to create schemas and roles. Every test works in a
+schema of its own, named `leash_test_` and some random letters, and drops it
+afterwards; nothing else in the database is touched. Use a server you keep
+for tests all the same. Without the variable these tests are skipped. Set
+`LEASH_KIT_REQUIRE_POSTGRES=1` to make that an error instead.
 
 **The examples**, after building the TypeScript library and running
 `npm install` in `examples/typescript/`:
@@ -75,7 +90,7 @@ Both libraries have the same parts under the same names
 | `grants`, `approvals` | Grants and approval requests. |
 | `identity` | Reading the caller from token claims. |
 | `mcp`, `http` | The adapters. |
-| `store`, and `stores/` (TypeScript) or `sqlite` (Python) | The store interface, and the stores that ship. |
+| `store`, and `stores/` (TypeScript) or `sqlite` and `postgres` (Python) | The store interface, and the stores that ship. |
 | `testing` | The check for stores. |
 | `cli` | `leash-kit verify`. |
 

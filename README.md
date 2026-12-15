@@ -24,7 +24,8 @@ for Python, that behave the same and can share one database.
 
 > **Version 0.1.1.** On [npm](https://www.npmjs.com/package/leash-kit) and
 > on [PyPI](https://pypi.org/project/leash-kit/) as `leash-kit`: see
-> [Install](#install).
+> [Install](#install). The store for PostgreSQL is newer than that version:
+> until the next release it is only in this repository.
 
 ## What it looks like
 
@@ -272,15 +273,17 @@ pip install /path/to/this/repository/python  # pip install "/path/to/this/reposi
 
 ## Where it keeps its data
 
-In a **store**. Two come with the kit:
+In a **store**. Three come with the kit:
 
+- `PostgresStore`: a PostgreSQL database. For a product that runs on more
+  than one server. You give it the connection pool you already have.
 - `SqliteStore`: one SQLite file. Good for one machine, with any number of
   processes.
 - `MemoryStore`: for tests and trying things out.
 
-For anything larger, a store is eight small functions on top of the database
-you already run. [docs/stores.md](docs/stores.md) shows what they must do,
-and the kit ships a check that tells you whether yours does it.
+For another database, a store is eight small functions on top of it.
+[docs/stores.md](docs/stores.md) describes all three, shows what a store
+must do, and the kit ships a check that tells you whether yours does it.
 
 ## Your login system
 
@@ -323,6 +326,11 @@ their tokens, and the setting each needs.
 - **It does not stop an agent from asking too often.** Refused calls, and
   calls that wait for a person, do not count towards limits. Put an ordinary
   rate limit in front of your server.
+- **A grant with limits takes about a hundred calls at the same instant.**
+  Calls for one grant that has limits are counted one after another. When
+  more than about a hundred arrive at the very same moment, the rest fail
+  with the error `conflict`, and nothing was carried out for them. They are
+  safe to try again.
 - **It has no screens.** Listing grants, deciding requests and switching
   agents off are function calls. The pages around them are yours.
 - **It does not make an agent safe.** Within its grant an agent can still
@@ -337,8 +345,8 @@ Nothing. The libraries make no network connection and have no dependencies.
 
 ```
 spec/         the format: record, rules and limits, storage, and test vectors
-typescript/   the TypeScript library (Node 22.13+), 224 tests
-python/       the Python library (3.10+), 379 tests
+typescript/   the TypeScript library (Node 22.13+), 245 tests
+python/       the Python library (3.10+), 414 tests
 examples/     a walkthrough, a guarded MCP server and a guarded HTTP API, in both languages
 docs/         the guide and the reference
 ```
@@ -346,8 +354,9 @@ docs/         the guide and the reference
 The two libraries are held together by [spec/](spec/README.md): test vectors
 that both must reproduce, down to the bytes of every stored value and every
 hash. Further tests run a Node process and a Python process against one
-SQLite file, each carrying on where the other stopped, and compare what they
-leave behind. The MCP adapters are tested against the real SDKs.
+SQLite file, and against one PostgreSQL database, each carrying on where the
+other stopped, and compare what they leave behind. The MCP adapters are
+tested against the real SDKs.
 
 What decides a call is small and has no I/O: `policy` (the rules) and
 `limits` in each library. Everything that must hold under load rests on one

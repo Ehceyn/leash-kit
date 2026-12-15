@@ -8,6 +8,8 @@ but "ok".
 import asyncio
 import datetime
 import json
+import os
+import secrets
 import threading
 import time
 
@@ -18,6 +20,7 @@ from leash_kit import (
     Leash,
     LeashError,
     MemoryStore,
+    PostgresStore,
     Principal,
     SqliteStore,
     http_answer_for,
@@ -262,6 +265,46 @@ except TypeError:
 
 check_store(MemoryStore)
 check_store(lambda: SqliteStore(":memory:", busy_timeout_ms=1000))
+
+# The store on PostgreSQL needs a server. Give its address in LEASH_KIT_POSTGRES_URL. Without it
+# this part is left out, unless LEASH_KIT_REQUIRE_POSTGRES is set: then its absence is an error.
+database_url = os.environ.get("LEASH_KIT_POSTGRES_URL")
+if database_url is None:
+    if os.environ.get("LEASH_KIT_REQUIRE_POSTGRES"):
+        raise RuntimeError("LEASH_KIT_REQUIRE_POSTGRES is set, and LEASH_KIT_POSTGRES_URL is not")
+else:
+    import psycopg
+    from psycopg_pool import ConnectionPool
+
+    from leash_kit import POSTGRES_SCHEMA
+
+    # It works in a schema of its own, which is dropped afterwards.
+    schema = "leash_guide_" + secrets.token_hex(6)
+    with psycopg.connect(database_url, autocommit=True) as owner:
+        owner.execute("CREATE SCHEMA " + schema)
+        pool = ConnectionPool(database_url, kwargs={"autocommit": True, "options": "-c search_path=" + schema}, open=True)
+        try:
+            store = PostgresStore(pool)
+            store.setup()  # creates the tables if they are not there yet
+            store.setup()
+            # In migrations: the same tables, as text. Applying it again changes nothing.
+            with pool.connection() as connection:
+                connection.execute(POSTGRES_SCHEMA)
+
+            on_postgres = Leash(store)
+            reader = Principal("books-assistant", "ada")
+            on_postgres.grants.create(
+                agent_id="books-assistant",
+                user_id="ada",
+                rules=[{"action": "invoices.read", "effect": "allow"}],
+                limits=[{"max": 1, "per": "grant"}],
+            )
+            assert on_postgres.run(reader, "invoices.read", {}, lambda: "read").status == "done"
+            assert on_postgres.authorize(reader, "invoices.read", {}).status == "denied"
+            assert on_postgres.record.verify().ok is True
+        finally:
+            pool.close()
+            owner.execute("DROP SCHEMA %s CASCADE" % schema)
 
 assert problems == [], problems
 print("ok")

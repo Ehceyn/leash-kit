@@ -140,6 +140,7 @@ for example when the store is down. That is never "allowed".
 | `check_rules`, `check_limits`, `evaluate_rules`, `describe_limit` | The rules and limits on their own, for a settings page that wants to check or explain a grant before saving it. |
 | `canonicalize`, `to_json`, `call_digest`, `GENESIS` | The pieces of the record format. |
 | `SqliteStore(path, busy_timeout_ms=)`, `SQLITE_SCHEMA` | A store in one SQLite file. |
+| `PostgresStore(pool)`, `POSTGRES_SCHEMA` | A store in a PostgreSQL database, for a product that runs on more than one server. `pool` is a `ConnectionPool` from psycopg 3: `pip install "leash-kit[postgres]"`. `store.setup()` creates the tables. Newer than version 0.1.1: until the next release it is only in the repository. See [docs/stores.md](https://github.com/Ehceyn/leash-kit/blob/main/docs/stores.md). |
 | `MemoryStore` | A store for tests and demos. |
 | `Store`, `StoredItem` | What a store of your own must provide. |
 | `LeashError` | What the kit raises about grants, requests, callers and the store. `code` is one of `invalid_request`, `invalid_grant`, `grant_exists`, `not_found`, `wrong_state`, `identity`, `conflict`, `store`. A `TypeError` means the kit was called in a way it cannot be, such as `run` with an async handler. |

@@ -153,6 +153,16 @@ for example when the store is down. That is never "allowed".
 `new SqliteStore(path, { busyTimeoutMs })`: a store in one SQLite file, using
 the SQLite that ships with Node. `SQLITE_SCHEMA` is the tables it creates.
 
+### `leash-kit/postgres`
+
+`new PostgresStore(pool)`: a store in a PostgreSQL database, for a product
+that runs on more than one server. `pool` is a `Pool` from the `pg` package,
+which you install yourself, or anything else with the same `query` method.
+`await store.setup()` creates the tables; `POSTGRES_SCHEMA` is those tables,
+for your own migrations. Newer than version 0.1.1: until the next release it
+is only in the repository. See
+[docs/stores.md](https://github.com/Ehceyn/leash-kit/blob/main/docs/stores.md).
+
 ### `leash-kit/testing`
 
 `checkStore(() => new MyStore())`: checks that a store of your own keeps
