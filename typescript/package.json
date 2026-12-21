@@ -68,7 +68,7 @@
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "2.5.0",
-    "@modelcontextprotocol/sdk": "1.32.2",
+    "@modelcontextprotocol/sdk": "1.32.3",
     "@modelcontextprotocol/server": "2.5.0",
     "@types/node": "^22.13.0",
     "@types/pg": "8.23.1",
